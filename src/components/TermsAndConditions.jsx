@@ -41,6 +41,20 @@ export const TermsAndConditions = () => {
           </ul>
         </section>
 
+        {/* WARRANTY REGISTRATION ACCURACY & VALIDITY NOTICE */}
+        <section id="warranty-registration-terms" className="p-5 bg-amber-50/80 border border-amber-200 rounded-2xl space-y-2.5 text-xs">
+          <div className="flex items-center gap-2 text-amber-950 font-black text-sm uppercase tracking-wide">
+            <AlertCircle className="w-5 h-5 text-amber-600 shrink-0" />
+            <span>Warranty Registration Accuracy &amp; Invalidity Terms</span>
+          </div>
+          <p className="text-amber-950 font-semibold leading-relaxed">
+            Customers must fill out the VOEUX® Warranty Registration Portal form carefully and accurately. Any information typed incorrectly — including customer name, email address, phone number, date of purchase, product model, invoice/order details, or store outlet — can lead to complete invalidity of the VOEUX® warranty.
+          </p>
+          <p className="text-amber-900 leading-relaxed">
+            Warranty claims are verified strictly against the original purchase invoice and registered portal records. Mismatched, incomplete, or inaccurate registration details may result in rejection or voiding of warranty coverage.
+          </p>
+        </section>
+
         {/* Overview */}
         <section className="space-y-3">
           <h2 className="text-sm font-bold text-gray-900 uppercase tracking-wide">
@@ -123,8 +137,8 @@ export const TermsAndConditions = () => {
           </div>
 
           <div className="space-y-1.5">
-            <h3 className="font-bold text-gray-900 text-xs uppercase tracking-wide">SECTION 13 - DISCLAIMER OF WARRANTIES; LIMITATION OF LIABILITY</h3>
-            <p>In no case shall VOEUX®, our directors, officers, employees, or affiliates be liable for any direct, indirect, or consequential damages arising from your use of the service or products.</p>
+            <h3 className="font-bold text-gray-900 text-xs uppercase tracking-wide">SECTION 13 - DISCLAIMER OF WARRANTIES; WARRANTY VALIDITY &amp; LIMITATION OF LIABILITY</h3>
+            <p>In no case shall VOEUX®, our directors, officers, employees, or affiliates be liable for any direct, indirect, or consequential damages arising from your use of the service or products. All VOEUX® warranty registrations require accurate customer and purchase details; any information entered incorrectly on the VOEUX® Warranty Registration Portal can lead to invalidity of the warranty.</p>
           </div>
 
           <div className="space-y-1.5">
