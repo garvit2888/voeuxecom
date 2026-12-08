@@ -199,6 +199,9 @@ export const WarrantyPortal = () => {
           <p className="text-gray-500 text-xs font-medium">
             VOEUX® Electronics • Official 1-Year Domestic Warranty Activation
           </p>
+          <p className="text-gray-500 text-[11px] leading-relaxed">
+            Please fill out all details carefully and accurately. Any information typed incorrectly (such as customer name, email address, date of purchase, product model, or store outlet) can lead to invalidity of your VOEUX® warranty.
+          </p>
         </div>
 
         {/* Minimalist 1-Year Extended Warranty Plan Option */}
