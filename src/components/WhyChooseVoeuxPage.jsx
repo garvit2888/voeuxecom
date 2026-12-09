@@ -1,5 +1,6 @@
 import React from 'react';
 import { useShop } from '../context/ShopContext';
+import { PRODUCTS } from '../data/products';
 import { PcbQualitySection } from './PcbQualitySection';
 import { ArrowRight, Sparkles, ShieldCheck } from 'lucide-react';
 
@@ -42,7 +43,13 @@ const PCB_COMPONENTS = [
 ];
 
 export const WhyChooseVoeuxPage = () => {
-  const { setActivePage, openVirtualFit } = useShop();
+  const { setActivePage, setSelectedProductModal, openVirtualFit, productsList } = useShop();
+  const catalog = productsList || PRODUCTS;
+  const openProductById = (id) => {
+    const found = catalog.find((p) => p.id === id);
+    if (found) setSelectedProductModal(found);
+    else setActivePage('car-speakers');
+  };
 
   return (
     <div className="min-h-screen bg-black text-white">
@@ -138,6 +145,90 @@ export const WhyChooseVoeuxPage = () => {
         </div>
       </section>
 
+      {/* ==================== SECTION 3: ACOUSTIC ENGINEERING — 6" & 6.5" COAXIAL CAR SPEAKERS ==================== */}
+      <section className="w-full bg-black text-white py-16 sm:py-24 px-4 sm:px-8 border-b border-white/10">
+        <div className="max-w-6xl mx-auto space-y-20">
+          {/* Header */}
+          <div className="max-w-3xl mx-auto text-center">
+            <div className="inline-flex items-center gap-3 text-[10px] sm:text-[11px] uppercase tracking-[0.3em] text-[#7c85ff] mb-4">
+              <span className="w-6 h-[1px] bg-[#3B429F]" />
+              <span>ACOUSTIC ENGINEERING</span>
+              <span className="w-6 h-[1px] bg-[#3B429F]" />
+            </div>
+            <h2 className="text-2xl sm:text-4xl md:text-5xl font-light uppercase tracking-[0.12em] text-white leading-tight">
+              COAXIAL CAR SPEAKER ARCHITECTURE
+            </h2>
+            <p className="mt-4 text-xs sm:text-base font-clean text-white/65 leading-relaxed">
+              The same engineering discipline powers our car speakers — pairing Dual Voice Coil motors, high-compliance rubber surrounds, polypropylene cones, and heavy-duty ferrite magnets for distortion-free highs and punchy door bass.
+            </p>
+          </div>
+
+          {/* 6-Inch VE-CS606 */}
+          <div className="space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-white/15 pb-4">
+              <div className="text-left">
+                <p className="text-[10px] uppercase tracking-[0.26em] text-[#7c85ff] font-semibold">
+                  01 / 6-INCH (16 CM) COAXIAL · 380W PEAK · 91 dB
+                </p>
+                <h3 className="mt-1 text-xl sm:text-2xl font-light uppercase tracking-[0.1em] text-white">
+                  VOEUX® VE-CS606 — 6&quot; 2-Way Coaxial Car Speakers
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => openProductById('voeux-svx001-6inch-speakers')}
+                className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-white/80 hover:text-[#7c85ff] transition-colors cursor-pointer shrink-0"
+              >
+                <span>View 6&quot; Speakers</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
+
+            <div className="w-full overflow-hidden border border-white/15 bg-black">
+              <img
+                src="/images/voeux_speaker_6inch_diagram.jpg"
+                alt="VOEUX VE-CS606 6-Inch 2-Way Coaxial Car Speakers Engineering Diagram"
+                className="w-full h-auto block object-contain mx-auto"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          </div>
+
+          {/* 6.5-Inch VE-CS606PT2 */}
+          <div className="space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-white/15 pb-4">
+              <div className="text-left">
+                <p className="text-[10px] uppercase tracking-[0.26em] text-[#7c85ff] font-semibold">
+                  02 / 6.5-INCH (16.51 CM) COAXIAL · 460W PEAK / 75W RMS · 93 dB
+                </p>
+                <h3 className="mt-1 text-xl sm:text-2xl font-light uppercase tracking-[0.1em] text-white">
+                  VOEUX® VE-CS606PT2 — 6.5&quot; 2-Way Coaxial Car Speakers
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => openProductById('voeux-svx005-6-5inch-speakers')}
+                className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-white/80 hover:text-[#7c85ff] transition-colors cursor-pointer shrink-0"
+              >
+                <span>View 6.5&quot; Speakers</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
+
+            <div className="w-full overflow-hidden border border-white/15 bg-black">
+              <img
+                src="/images/voeux_speaker_6_5inch_diagram.jpg"
+                alt="VOEUX VE-CS606PT2 6.5-Inch 2-Way Coaxial Car Speakers Engineering Diagram"
+                className="w-full h-auto block object-contain mx-auto"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* ==================== SECTION 3: THE VOEUX PROMISE (CLEAN EDITORIAL FOOTER CTA) ==================== */}
       <section className="max-w-5xl mx-auto px-5 sm:px-8 py-16 sm:py-20 text-center">
         <div className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.22em] text-emerald-400 mb-4">
@@ -172,3 +263,4 @@ export const WhyChooseVoeuxPage = () => {
     </div>
   );
 };
+
