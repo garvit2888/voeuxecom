@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useShop } from '../context/ShopContext';
+import { PcbQualitySection } from './PcbQualitySection';
 import { CAR_MODELS } from '../data/products';
 import { ProductCard } from './ProductCard';
 import { DiwaliPriceDisplay } from './DiwaliPriceDisplay';
@@ -455,6 +456,18 @@ export const ProductDetailPage = () => {
               decoding="async"
             />
           </div>
+        </div>
+      )}
+
+      {/* What's Inside Matters to VOEUX® — PCB Quality Comparison for All Android Players */}
+      {product.category === 'android-players' && (
+        <div className="w-full my-6 sm:my-10">
+          <PcbQualitySection
+            onImageClick={(src) => {
+              setZoomImage(src);
+              setIsZoomOpen(true);
+            }}
+          />
         </div>
       )}
 

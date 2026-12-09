@@ -31,6 +31,7 @@ import { InventoryQRPortal } from './components/InventoryQRPortal';
 import { ConfettiOverlay } from './components/ConfettiOverlay';
 import { AdminTestPaymentPage } from './components/AdminTestPaymentPage';
 import { CustomerAssistanceReviews } from './components/CustomerAssistanceReviews';
+import { PcbQualitySection } from './components/PcbQualitySection';
 import { VirtualFitPage, AutomotiveDashboardOutline } from './components/VirtualFitPage';
 import { CarFitmentGuidePage } from './components/CarFitmentGuidePage';
 import { VoeuxBlogIndexPage } from './components/VoeuxBlogIndexPage';
@@ -437,6 +438,9 @@ const MainContent = () => {
 
             {/* VOEUX – Built for Your Drive (About Us Homepage Section) */}
             <AboutUs />
+
+            {/* What's Inside Matters to VOEUX® — PCB Quality Comparison Section */}
+            <PcbQualitySection />
 
             {/* Customer Assistance & Verified Experience Section */}
             <CustomerAssistanceReviews />
