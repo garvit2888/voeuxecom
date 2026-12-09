@@ -217,7 +217,13 @@ const RAW_PRODUCTS = [
     isBestseller: true,
     image: '/images/voeux_carbon_black_ts7.jpg',
     featuresBannerImage: '/images/ts7_product_features.jpg',
-    gallery: ['/images/voeux_carbon_black_ts7.jpg'],
+    gallery: [
+      '/images/voeux_carbon_black_ts7.jpg',
+      '/images/voeux_ts7_9inch_features.jpg',
+      '/images/voeux_ts7_9inch_themes.jpg',
+      '/images/voeux_ts7_9inch_warranty.jpg',
+      '/images/voeux_ts7_9inch_in_the_box.jpg'
+    ],
     shortSpecs: [
       '9 Inch QLED Touchscreen Display',
       '4GB RAM + 64GB Storage (TS7 4-Core)',
