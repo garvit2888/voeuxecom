@@ -481,6 +481,12 @@ const staticPages = [
     title: 'Terms & Conditions, Shipping & Return Policy | VOEUX® Official Store',
     description: 'Official terms of service, shipping policy, and return policy for voeuxtechnologies.in.',
   },
+  {
+    routePath: 'why-choose-voeux',
+    title: 'Why Choose VOEUX® | Automotive-Grade PCB Quality, R&D & Premium Components',
+    description:
+      'Discover what is inside a VOEUX® Android Car Player. Compare VOEUX® automotive-grade multi-layer PCB engineering, Quad-Core SoC, Dedicated DSP Audio Chip, AHD Video Decoder IC & PMIC surge protection vs generic boards.',
+  },
 ];
 
 for (const page of staticPages) {

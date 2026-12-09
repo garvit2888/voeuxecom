@@ -32,6 +32,7 @@ import { ConfettiOverlay } from './components/ConfettiOverlay';
 import { AdminTestPaymentPage } from './components/AdminTestPaymentPage';
 import { CustomerAssistanceReviews } from './components/CustomerAssistanceReviews';
 import { PcbQualitySection } from './components/PcbQualitySection';
+import { WhyChooseVoeuxPage } from './components/WhyChooseVoeuxPage';
 import { VirtualFitPage, AutomotiveDashboardOutline } from './components/VirtualFitPage';
 import { CarFitmentGuidePage } from './components/CarFitmentGuidePage';
 import { VoeuxBlogIndexPage } from './components/VoeuxBlogIndexPage';
@@ -170,6 +171,10 @@ const MainContent = () => {
       'blog': {
         title: 'Voeux.Blog | 52 Indian Car Android Player Fitment & Audio Upgrade Guides',
         desc: 'Read Voeux.Blog car-specific Android Player fitment guides for India’s top 52 cars including Hyundai Creta, Maruti Swift, Tata Nexon, Mahindra Thar, Kia Seltos, Honda City & Toyota Fortuner.'
+      },
+      'why-choose-voeux': {
+        title: 'Why Choose VOEUX® | Automotive-Grade PCB Quality, R&D & Premium Components',
+        desc: 'Discover what is inside a VOEUX® Android Car Player. Compare VOEUX® automotive-grade multi-layer PCB engineering, Quad-Core SoC, Dedicated DSP Audio Chip & PMIC surge protection vs generic low-end boards.'
       }
     };
 
@@ -337,6 +342,8 @@ const MainContent = () => {
         return <VirtualFitPage />;
       case 'blog':
         return <VoeuxBlogIndexPage />;
+      case 'why-choose-voeux':
+        return <WhyChooseVoeuxPage />;
       case 'profile':
       case 'my-orders':
         return <CustomerProfilePage />;

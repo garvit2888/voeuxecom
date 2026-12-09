@@ -31,6 +31,7 @@ export const Navbar = () => {
     { id: 'speakers-soundbars', label: 'Speakers & Soundbars' },
     { id: 'subwoofers', label: 'Subwoofers' },
     { id: 'bundles', label: 'Combo Bundles' },
+    { id: 'why-choose-voeux', label: 'Why Choose VOEUX' },
     { id: 'warranty', label: 'Register Warranty' }
   ];
 
@@ -71,7 +72,7 @@ export const Navbar = () => {
             </div>
 
             {/* Center: Clean Nav Links in One Line */}
-            <div className="flex items-center space-x-8 text-xs font-medium text-slate-200 tracking-tight">
+            <div className="flex items-center space-x-5 xl:space-x-7 text-xs font-medium text-slate-200 tracking-tight">
               {navLinks.map(link => (
                 <button
                   key={link.id}
