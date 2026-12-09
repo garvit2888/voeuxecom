@@ -215,9 +215,10 @@ const RAW_PRODUCTS = [
     isNew: true,
     isTrending: true,
     isBestseller: true,
-    image: '/images/voeux_carbon_black_ts7.jpg',
+    image: '/images/voeux_ts7_9inch_hero.jpg',
     featuresBannerImage: '/images/ts7_product_features.jpg',
     gallery: [
+      '/images/voeux_ts7_9inch_hero.jpg',
       '/images/voeux_carbon_black_ts7.jpg',
       '/images/voeux_ts7_9inch_features.jpg',
       '/images/voeux_ts7_9inch_themes.jpg',
