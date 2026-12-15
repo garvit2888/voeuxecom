@@ -134,7 +134,7 @@ export const ChristmasTopBanner = () => {
         {/* Eyebrow */}
         <div className="inline-flex items-center gap-3 text-[10px] sm:text-xs uppercase tracking-[0.32em] text-red-400 font-semibold">
           <span className="w-6 h-[1px] bg-red-500/70" />
-          <span>CHRISTMAS &bull; END OF YEAR SALE</span>
+          <span>VOEUX® &bull; END OF YEAR SALE</span>
           <span className="w-6 h-[1px] bg-red-500/70" />
         </div>
 
@@ -145,7 +145,7 @@ export const ChristmasTopBanner = () => {
           </div>
 
           <h1 className="flex-1 text-center text-3xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-black tracking-tight uppercase bg-clip-text text-transparent bg-gradient-to-b from-white via-slate-100 to-sky-200 drop-shadow-[0_4px_35px_rgba(220,38,38,0.35)] leading-[1.06]">
-            VOEUX CHRISTMAS<br className="hidden sm:inline" /> END OF YEAR SALE
+            VOEUX END OF YEAR SALE
           </h1>
 
           <div className="shrink-0 flex items-center justify-center filter drop-shadow-[0_0_22px_rgba(34,197,94,0.35)]">

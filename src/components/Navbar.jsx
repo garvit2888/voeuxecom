@@ -48,10 +48,10 @@ export const Navbar = () => {
       {/* Top Header Bar (Desktop Sticky Header & News Ticker) */}
       <header className="sticky top-0 z-40 w-full bg-slate-950 text-white border-b border-slate-800 shadow-md">
         
-        {/* Christmas End of Year Sale News Ticker Banner */}
+        {/* End of Year Sale News Ticker Banner */}
         <div className="bg-gradient-to-r from-[#7F1D1D] via-[#991B1B] to-[#7F1D1D] text-white text-[11px] py-1.5 overflow-hidden relative border-b border-red-950/60">
           <div className="animate-news-ticker tracking-wide font-semibold">
-            ❄️ CHRISTMAS END OF YEAR SALE — USE CODE <span className="text-yellow-300 font-extrabold bg-black/40 px-2 py-0.5 rounded border border-yellow-300/50">VOEUXEOY10</span> FOR 10% OFF ON ALL CAR MULTIMEDIA PLAYERS 🎄 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ❄️ CHRISTMAS END OF YEAR SALE — USE CODE <span className="text-yellow-300 font-extrabold bg-black/40 px-2 py-0.5 rounded border border-yellow-300/50">VOEUXEOY10</span> FOR 10% OFF ON ALL CAR MULTIMEDIA PLAYERS 🎄
+            ❄️ VOEUX END OF YEAR SALE — USE CODE <span className="text-yellow-300 font-extrabold bg-black/40 px-2 py-0.5 rounded border border-yellow-300/50">VOEUXEOY10</span> FOR 10% OFF ON ALL CAR MULTIMEDIA PLAYERS 🎄 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ❄️ VOEUX END OF YEAR SALE — USE CODE <span className="text-yellow-300 font-extrabold bg-black/40 px-2 py-0.5 rounded border border-yellow-300/50">VOEUXEOY10</span> FOR 10% OFF ON ALL CAR MULTIMEDIA PLAYERS 🎄
           </div>
         </div>
 
