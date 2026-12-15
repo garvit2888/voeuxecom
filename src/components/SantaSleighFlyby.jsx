@@ -42,32 +42,15 @@ export const SantaSleighFlyby = ({ intervalMs = 5 * 60 * 1000, durationMs = 1000
     <div
       key={flightKey}
       aria-hidden="true"
-      className="fixed top-[36px] sm:top-[42px] lg:top-[100px] left-0 w-full h-28 sm:h-36 lg:h-44 pointer-events-none z-[9997] overflow-hidden select-none"
+      className="fixed inset-0 w-full h-full pointer-events-none z-[9997] overflow-hidden select-none"
     >
       <style>{`
         @keyframes santaGlideAcross {
           0% {
-            transform: translate3d(-440px, 18px, 0) rotate(-2deg);
-            opacity: 0;
-          }
-          6% {
-            opacity: 1;
-          }
-          28% {
-            transform: translate3d(26vw, -6px, 0) rotate(1.5deg);
-          }
-          55% {
-            transform: translate3d(55vw, 14px, 0) rotate(-1.5deg);
-          }
-          82% {
-            transform: translate3d(84vw, -8px, 0) rotate(1deg);
-          }
-          95% {
-            opacity: 1;
+            transform: translate3d(-440px, 86vh, 0) rotate(-18deg);
           }
           100% {
-            transform: translate3d(calc(100vw + 120px), 6px, 0) rotate(-1deg);
-            opacity: 0;
+            transform: translate3d(calc(100vw + 140px), -200px, 0) rotate(-18deg);
           }
         }
         @keyframes reindeerGallop {
@@ -84,7 +67,7 @@ export const SantaSleighFlyby = ({ intervalMs = 5 * 60 * 1000, durationMs = 1000
         }
         .santa-sleigh-runner {
           animation: santaGlideAcross ${durationMs}ms linear forwards;
-          will-change: transform, opacity;
+          will-change: transform;
         }
         .reindeer-bob-1 {
           animation: reindeerGallop 0.55s ease-in-out infinite;
