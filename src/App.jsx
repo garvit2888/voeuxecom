@@ -33,6 +33,8 @@ import { AdminTestPaymentPage } from './components/AdminTestPaymentPage';
 import { CustomerAssistanceReviews } from './components/CustomerAssistanceReviews';
 import { PcbQualitySection } from './components/PcbQualitySection';
 import { WhyChooseVoeuxPage } from './components/WhyChooseVoeuxPage';
+import { ChristmasTopBanner } from './components/ChristmasTopBanner';
+import { ChristmasSnowfall } from './components/ChristmasSnowfall';
 import { VirtualFitPage, AutomotiveDashboardOutline } from './components/VirtualFitPage';
 import { CarFitmentGuidePage } from './components/CarFitmentGuidePage';
 import { VoeuxBlogIndexPage } from './components/VoeuxBlogIndexPage';
@@ -351,8 +353,13 @@ const MainContent = () => {
       default:
         return (
           <div className="pb-16">
+            {/* Full-screen VOEUX® Christmas End of Year Sale Banner */}
+            <ChristmasTopBanner />
+
             {/* Hero Carousel (160W Soundbar, X80, etc.) */}
-            <Hero />
+            <div id="hero-section">
+              <Hero />
+            </div>
 
             <div className="space-y-16 mt-16">
               {/* Clean Categories Grid */}
@@ -612,6 +619,8 @@ const MainContent = () => {
       )}
 
       <ConfettiOverlay />
+      {/* 15-Second Christmas Snowfall Overlay on Website Load */}
+      <ChristmasSnowfall durationMs={15000} />
       <CartDrawer />
       <CustomerAuthModal />
       <CarSelectorModal />

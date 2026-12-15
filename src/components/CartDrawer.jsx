@@ -77,6 +77,30 @@ export const CartDrawer = () => {
     }
   }, [hasBundleProduct, appliedVoucherCode, addToast]);
 
+  // Dynamically recalculate percentage discounts (VOEUXEOY10 / VOEUX5) whenever cart items or quantities change
+  // so Razorpay always receives the exact live discounted amount with zero stale-discount bugs.
+  useEffect(() => {
+    if (!appliedVoucherCode) return;
+    if (appliedVoucherCode === 'VOEUXEOY10') {
+      const androidSubtotal = (cart || []).reduce((sum, item) => {
+        if (item && item.product && item.product.category === 'android-players') {
+          return sum + Number(item.product.price || 0) * Number(item.quantity || 1);
+        }
+        return sum;
+      }, 0);
+      if (androidSubtotal <= 0) {
+        setAppliedVoucherCode('');
+        setDiscountAmount(0);
+        setCouponCode('');
+        addToast('Code "VOEUXEOY10" removed (valid only on Car Android Multimedia Players).', 'info');
+      } else {
+        setDiscountAmount(Math.round(androidSubtotal * 0.10));
+      }
+    } else if (appliedVoucherCode === 'VOEUX5') {
+      setDiscountAmount(Math.round(cartTotal * 0.05));
+    }
+  }, [cart, cartTotal, appliedVoucherCode, addToast]);
+
   const voeuxCashDiscountAmount = (isVoeuxCashApplied && voeuxCashBalance >= 150) ? Math.min(voeuxCashBalance, Math.max(0, cartTotal - discountAmount)) : 0;
   const finalTotal = Math.max(0, cartTotal - discountAmount - voeuxCashDiscountAmount + shippingFee);
 
@@ -145,6 +169,14 @@ export const CartDrawer = () => {
 
     if (isVoeuxCashApplied) {
       const msg = 'VOEUX Cash cannot be combined with promo codes or vouchers. Remove VOEUX Cash to use a coupon code.';
+      setCouponError(msg);
+      addToast(msg, 'warning');
+      return;
+    }
+
+    // Strict Single-Code Rule: Do not allow stacking another code with VOEUXEOY10 or any active coupon
+    if (appliedVoucherCode) {
+      const msg = `Code "${appliedVoucherCode}" cannot be combined with any other promo code. Remove "${appliedVoucherCode}" first to use a different code.`;
       setCouponError(msg);
       addToast(msg, 'warning');
       return;
@@ -232,7 +264,7 @@ export const CartDrawer = () => {
 
     const options = {
       key: import.meta.env.VITE_RAZORPAY_KEY_ID || 'rzp_live_TXq1ludSll63Cn',
-      amount: finalTotal * 100,
+      amount: Math.max(100, Math.round(finalTotal * 100)),
       currency: 'INR',
       name: 'VOEUX®',
       description: `Order — ${cart.length} item(s)`,
@@ -383,21 +415,21 @@ export const CartDrawer = () => {
                   <form onSubmit={handleApplyCoupon} className="flex gap-2">
                     <input
                       type="text"
-                      placeholder="Enter referral code / coupon"
+                      placeholder={appliedVoucherCode ? `${appliedVoucherCode} active (1 code per order)` : 'Enter code (e.g. VOEUXEOY10)'}
                       value={couponCode}
-                      disabled={isVoeuxCashApplied}
+                      disabled={isVoeuxCashApplied || Boolean(appliedVoucherCode)}
                       onChange={e => {
                         setCouponCode(e.target.value);
                         if (couponError) setCouponError('');
                       }}
-                      className={`flex-1 bg-gray-50 border rounded-xl px-3 py-2 text-xs text-gray-900 focus:bg-white focus:outline-none transition uppercase font-semibold disabled:opacity-60 ${
+                      className={`flex-1 bg-gray-50 border rounded-xl px-3 py-2 text-xs text-gray-900 focus:bg-white focus:outline-none transition uppercase font-semibold disabled:opacity-60 disabled:cursor-not-allowed ${
                         couponError ? 'border-red-400 focus:border-red-500' : 'border-gray-200 focus:border-[#3B429F]'
                       }`}
                     />
                     <button
                       type="submit"
-                      disabled={verifyingCoupon || isVoeuxCashApplied}
-                      className="bg-gray-900 hover:bg-black text-white text-xs font-bold px-4 py-2 rounded-xl transition cursor-pointer disabled:opacity-50"
+                      disabled={verifyingCoupon || isVoeuxCashApplied || Boolean(appliedVoucherCode)}
+                      className="bg-gray-900 hover:bg-black text-white text-xs font-bold px-4 py-2 rounded-xl transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       {verifyingCoupon ? 'Verifying...' : 'Apply'}
                     </button>

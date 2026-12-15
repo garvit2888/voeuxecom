@@ -675,7 +675,21 @@ export const ShopProvider = ({ children }) => {
       }
     }
 
-    // 2. Standard Static Promo Codes (Universal — 1 use per account)
+    // 2. Christmas End of Year Sale Promo Code (10% OFF on all Car Android Multimedia Players)
+    if (code === 'VOEUXEOY10') {
+      const androidPlayersSubtotal = (cart || []).reduce((sum, item) => {
+        if (item && item.product && item.product.category === 'android-players') {
+          return sum + Number(item.product.price || 0) * Number(item.quantity || 1);
+        }
+        return sum;
+      }, 0);
+      if (androidPlayersSubtotal <= 0) {
+        throw new Error('Code "VOEUXEOY10" is valid only on Car Android Multimedia Players. Add an Android Player to your cart to use this code.');
+      }
+      return { valid: true, type: 'PROMO', discountAmount: Math.round(androidPlayersSubtotal * 0.10), code };
+    }
+
+    // 3. Standard Static Promo Codes (Universal — 1 use per account)
     if (code === 'VOEUX5') {
       return { valid: true, type: 'PROMO', discountAmount: Math.round(cartTotal * 0.05), code };
     }
