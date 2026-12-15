@@ -42,9 +42,9 @@ export const ChristmasSnowfall = ({ durationMs = 15000 }) => {
       height = canvas.height = window.innerHeight;
     };
     window.addEventListener('resize', handleResize);
+    window.addEventListener('orientationchange', handleResize);
 
-    const isMobile = width < 640;
-    const flakeCount = isMobile ? 55 : 105;
+    const flakeCount = width < 640 ? 50 : width < 1024 ? 80 : 115;
 
     const flakes = Array.from({ length: flakeCount }, () => ({
       x: Math.random() * width,
@@ -89,6 +89,7 @@ export const ChristmasSnowfall = ({ durationMs = 15000 }) => {
     return () => {
       cancelAnimationFrame(animId);
       window.removeEventListener('resize', handleResize);
+      window.removeEventListener('orientationchange', handleResize);
     };
   }, [visible]);
 

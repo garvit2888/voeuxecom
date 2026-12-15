@@ -105,7 +105,7 @@ export const ChristmasTopBanner = () => {
   };
 
   return (
-    <section className="relative w-full min-h-[100dvh] bg-black text-white flex flex-col justify-between items-center px-3 sm:px-6 pt-4 sm:pt-8 pb-2 overflow-hidden select-none">
+    <section className="relative w-full min-h-[calc(100dvh-30px)] lg:min-h-[calc(100dvh-92px)] bg-black text-white flex flex-col justify-between items-center px-3 sm:px-6 md:px-10 pt-10 sm:pt-12 lg:pt-8 pb-2 overflow-hidden select-none">
       <style>{`
         @keyframes xmasTwinkleA {
           0%, 100% { opacity: 1; filter: drop-shadow(0 0 6px rgba(239, 68, 68, 0.95)); }
@@ -139,17 +139,17 @@ export const ChristmasTopBanner = () => {
         </div>
 
         {/* Blinking Christmas Trees Flanking Central Headline */}
-        <div className="w-full flex items-center justify-center gap-2 sm:gap-6 md:gap-10 px-1 sm:px-2">
+        <div className="w-full flex items-center justify-center gap-1.5 sm:gap-5 md:gap-8 lg:gap-10 px-1 sm:px-2">
           <div className="shrink-0 flex items-center justify-center filter drop-shadow-[0_0_22px_rgba(34,197,94,0.35)]">
-            <ChristmasTreeIcon className="w-16 h-20 sm:w-24 sm:h-30 md:w-32 md:h-40 lg:w-36 lg:h-44" />
+            <ChristmasTreeIcon className="w-12 h-16 sm:w-20 sm:h-26 md:w-28 md:h-36 lg:w-36 lg:h-44" />
           </div>
 
-          <h1 className="flex-1 text-center text-3xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-black tracking-tight uppercase bg-clip-text text-transparent bg-gradient-to-b from-white via-slate-100 to-sky-200 drop-shadow-[0_4px_35px_rgba(220,38,38,0.35)] leading-[1.06]">
+          <h1 className="flex-1 text-center text-[28px] sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-black tracking-tight uppercase bg-clip-text text-transparent bg-gradient-to-b from-white via-slate-100 to-sky-200 drop-shadow-[0_4px_35px_rgba(220,38,38,0.35)] leading-[1.06]">
             VOEUX END OF YEAR SALE
           </h1>
 
           <div className="shrink-0 flex items-center justify-center filter drop-shadow-[0_0_22px_rgba(34,197,94,0.35)]">
-            <ChristmasTreeIcon className="w-16 h-20 sm:w-24 sm:h-30 md:w-32 md:h-40 lg:w-36 lg:h-44" />
+            <ChristmasTreeIcon className="w-12 h-16 sm:w-20 sm:h-26 md:w-28 md:h-36 lg:w-36 lg:h-44" />
           </div>
         </div>
 
@@ -180,8 +180,8 @@ export const ChristmasTopBanner = () => {
         </div>
       </div>
 
-      {/* Scroll Down Indicator (Safely above mobile bottom bar) */}
-      <div className="relative z-10 pb-24 sm:pb-5 pt-2">
+      {/* Scroll Down Indicator (Safely above mobile & tablet floating bottom capsule bar) */}
+      <div className="relative z-10 pb-24 lg:pb-6 pt-2">
         <button
           type="button"
           onClick={scrollToContent}

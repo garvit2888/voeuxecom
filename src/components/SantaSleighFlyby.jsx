@@ -42,7 +42,7 @@ export const SantaSleighFlyby = ({ intervalMs = 5 * 60 * 1000, durationMs = 1000
     <div
       key={flightKey}
       aria-hidden="true"
-      className="fixed top-[88px] sm:top-[100px] left-0 w-full h-36 sm:h-44 pointer-events-none z-[9997] overflow-hidden select-none"
+      className="fixed top-[36px] sm:top-[42px] lg:top-[100px] left-0 w-full h-28 sm:h-36 lg:h-44 pointer-events-none z-[9997] overflow-hidden select-none"
     >
       <style>{`
         @keyframes santaGlideAcross {
@@ -104,7 +104,7 @@ export const SantaSleighFlyby = ({ intervalMs = 5 * 60 * 1000, durationMs = 1000
         }
       `}</style>
 
-      <div className="santa-sleigh-runner inline-block w-[270px] sm:w-[380px]">
+      <div className="santa-sleigh-runner inline-block w-[210px] sm:w-[300px] md:w-[340px] lg:w-[400px]">
         <svg
           viewBox="0 0 420 120"
           fill="none"
@@ -229,3 +229,4 @@ export const SantaSleighFlyby = ({ intervalMs = 5 * 60 * 1000, durationMs = 1000
     </div>
   );
 };
+

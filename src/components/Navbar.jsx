@@ -249,7 +249,7 @@ export const Navbar = () => {
           >
             <div>
               {/* Top X Close Button */}
-              <div className="flex items-center justify-between pb-6">
+              <div className="flex items-center justify-between pb-5">
                 <button
                   onClick={() => setIsMobileMenuOpen(false)}
                   className="p-1 -ml-1 text-white hover:text-indigo-200 transition cursor-pointer"
@@ -257,6 +257,16 @@ export const Navbar = () => {
                 >
                   <X className="w-8 h-8 stroke-[2.5]" />
                 </button>
+              </div>
+
+              {/* Mobile & Tablet End of Year Sale Strip */}
+              <div className="mb-6 p-3 bg-red-950/70 border border-red-500/40 rounded-xl text-left space-y-1">
+                <p className="text-[10px] uppercase tracking-[0.22em] text-red-300 font-bold">
+                  ❄️ VOEUX END OF YEAR SALE
+                </p>
+                <p className="text-xs text-white font-semibold leading-snug">
+                  Use code <span className="text-yellow-300 font-black">VOEUXEOY10</span> for 10% OFF on all Car Multimedia Players
+                </p>
               </div>
 
               {/* SECTION 1: SHOP */}
