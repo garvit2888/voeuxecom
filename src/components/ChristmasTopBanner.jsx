@@ -145,7 +145,7 @@ export const ChristmasTopBanner = () => {
             <ChristmasTreeIcon className="w-36 h-44" />
           </div>
 
-          <h1 className="w-full lg:flex-1 text-center text-[15.5vw] sm:text-[11.5vw] md:text-[10vw] lg:text-7xl xl:text-8xl font-black tracking-[-0.03em] lg:tracking-tight uppercase bg-clip-text text-transparent bg-gradient-to-b from-white via-slate-100 to-sky-200 drop-shadow-[0_6px_40px_rgba(220,38,38,0.4)] leading-[0.94] lg:leading-[1.05]">
+          <h1 className="w-full lg:flex-1 text-center text-[19vw] sm:text-[14vw] md:text-[12.5vw] lg:text-7xl xl:text-8xl font-black tracking-[-0.04em] lg:tracking-tight uppercase bg-clip-text text-transparent bg-gradient-to-b from-white via-slate-100 to-sky-200 drop-shadow-[0_8px_45px_rgba(220,38,38,0.45)] leading-[0.86] lg:leading-[1.05] transform scale-y-[1.35] sm:scale-y-[1.25] lg:scale-y-100 origin-center my-8 sm:my-10 lg:my-0">
             <span className="block lg:inline">VOEUX </span>
             <span className="block lg:inline">END OF </span>
             <span className="block lg:inline">YEAR </span>
