@@ -35,6 +35,7 @@ import { PcbQualitySection } from './components/PcbQualitySection';
 import { WhyChooseVoeuxPage } from './components/WhyChooseVoeuxPage';
 import { ChristmasTopBanner } from './components/ChristmasTopBanner';
 import { ChristmasSnowfall } from './components/ChristmasSnowfall';
+import { SantaSleighFlyby } from './components/SantaSleighFlyby';
 import { VirtualFitPage, AutomotiveDashboardOutline } from './components/VirtualFitPage';
 import { CarFitmentGuidePage } from './components/CarFitmentGuidePage';
 import { VoeuxBlogIndexPage } from './components/VoeuxBlogIndexPage';
@@ -621,6 +622,8 @@ const MainContent = () => {
       <ConfettiOverlay />
       {/* 15-Second Christmas Snowfall Overlay on Website Load */}
       <ChristmasSnowfall durationMs={15000} />
+      {/* Santa Claus in Sleigh with Gifts & Reindeer Flyby (on load + every 5 minutes) */}
+      <SantaSleighFlyby intervalMs={5 * 60 * 1000} durationMs={10000} />
       <CartDrawer />
       <CustomerAuthModal />
       <CarSelectorModal />
