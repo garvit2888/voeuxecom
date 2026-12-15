@@ -130,7 +130,7 @@ export const ChristmasTopBanner = () => {
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[88vw] sm:w-[70vw] h-[52vh] bg-sky-300/10 rounded-full blur-[100px] sm:blur-[140px] pointer-events-none" />
 
       {/* Main Centered Editorial Content */}
-      <div className="container mx-auto px-2 sm:px-4 relative z-10 flex-1 flex flex-col items-center justify-center gap-7 sm:gap-10 my-auto w-full max-w-6xl">
+      <div className="container mx-auto px-3 sm:px-6 relative z-10 flex-1 flex flex-col items-center justify-center gap-6 sm:gap-8 lg:gap-10 my-auto w-full max-w-6xl">
         {/* Eyebrow */}
         <div className="inline-flex items-center gap-3 text-[10px] sm:text-xs uppercase tracking-[0.32em] text-red-400 font-semibold">
           <span className="w-6 h-[1px] bg-red-500/70" />
@@ -138,30 +138,45 @@ export const ChristmasTopBanner = () => {
           <span className="w-6 h-[1px] bg-red-500/70" />
         </div>
 
-        {/* Blinking Christmas Trees Flanking Central Headline */}
-        <div className="w-full flex items-center justify-center gap-1.5 sm:gap-5 md:gap-8 lg:gap-10 px-1 sm:px-2">
-          <div className="shrink-0 flex items-center justify-center filter drop-shadow-[0_0_22px_rgba(34,197,94,0.35)]">
-            <ChristmasTreeIcon className="w-12 h-16 sm:w-20 sm:h-26 md:w-28 md:h-36 lg:w-36 lg:h-44" />
+        {/* Massive iPhone-Wallpaper Scale Headline on Mobile/Tablet + Flanking Blinking Christmas Trees */}
+        <div className="w-full flex flex-col lg:flex-row items-center justify-center gap-5 sm:gap-7 lg:gap-10 px-1 sm:px-2">
+          {/* Left Tree (Desktop) */}
+          <div className="hidden lg:flex shrink-0 items-center justify-center filter drop-shadow-[0_0_22px_rgba(34,197,94,0.35)]">
+            <ChristmasTreeIcon className="w-36 h-44" />
           </div>
 
-          <h1 className="flex-1 text-center text-[28px] sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-black tracking-tight uppercase bg-clip-text text-transparent bg-gradient-to-b from-white via-slate-100 to-sky-200 drop-shadow-[0_4px_35px_rgba(220,38,38,0.35)] leading-[1.06]">
-            VOEUX END OF YEAR SALE
+          <h1 className="w-full lg:flex-1 text-center text-[15.5vw] sm:text-[11.5vw] md:text-[10vw] lg:text-7xl xl:text-8xl font-black tracking-[-0.03em] lg:tracking-tight uppercase bg-clip-text text-transparent bg-gradient-to-b from-white via-slate-100 to-sky-200 drop-shadow-[0_6px_40px_rgba(220,38,38,0.4)] leading-[0.94] lg:leading-[1.05]">
+            <span className="block lg:inline">VOEUX </span>
+            <span className="block lg:inline">END OF </span>
+            <span className="block lg:inline">YEAR </span>
+            <span className="block lg:inline">SALE</span>
           </h1>
 
-          <div className="shrink-0 flex items-center justify-center filter drop-shadow-[0_0_22px_rgba(34,197,94,0.35)]">
-            <ChristmasTreeIcon className="w-12 h-16 sm:w-20 sm:h-26 md:w-28 md:h-36 lg:w-36 lg:h-44" />
+          {/* Right Tree (Desktop) */}
+          <div className="hidden lg:flex shrink-0 items-center justify-center filter drop-shadow-[0_0_22px_rgba(34,197,94,0.35)]">
+            <ChristmasTreeIcon className="w-36 h-44" />
+          </div>
+
+          {/* Twin Blinking Christmas Trees Row (Mobile & Tablet — keeps headline massive edge-to-edge) */}
+          <div className="flex lg:hidden items-center justify-center gap-10 sm:gap-14 pt-1">
+            <div className="filter drop-shadow-[0_0_20px_rgba(34,197,94,0.4)]">
+              <ChristmasTreeIcon className="w-16 h-20 sm:w-24 sm:h-28" />
+            </div>
+            <div className="filter drop-shadow-[0_0_20px_rgba(34,197,94,0.4)]">
+              <ChristmasTreeIcon className="w-16 h-20 sm:w-24 sm:h-28" />
+            </div>
           </div>
         </div>
 
-        {/* Copyable Code Pill + Shop CTA */}
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4 w-full sm:w-auto px-4 sm:px-0">
+        {/* Copyable Code Pill + Shop CTA (Desktop Only — removed on Mobile & Tablet) */}
+        <div className="hidden lg:flex flex-row items-center justify-center gap-4">
           <button
             type="button"
             onClick={handleCopyCode}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-6 py-3.5 border border-red-500/60 bg-red-950/40 hover:bg-red-900/50 text-white transition-all cursor-pointer"
+            className="inline-flex items-center justify-center gap-3 px-6 py-3.5 border border-red-500/60 bg-red-950/40 hover:bg-red-900/50 text-white transition-all cursor-pointer"
           >
             <span className="text-[11px] uppercase tracking-[0.22em] text-red-200">CODE:</span>
-            <span className="text-sm sm:text-base font-black tracking-[0.2em] text-white">VOEUXEOY10</span>
+            <span className="text-base font-black tracking-[0.2em] text-white">VOEUXEOY10</span>
             {copied ? (
               <Check className="w-4 h-4 text-emerald-400" />
             ) : (
@@ -172,7 +187,7 @@ export const ChristmasTopBanner = () => {
           <button
             type="button"
             onClick={() => setActivePage('android-players')}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-3.5 border border-white bg-white text-black hover:bg-[#3B429F] hover:border-[#3B429F] hover:text-white text-xs uppercase tracking-[0.22em] font-semibold transition-all cursor-pointer"
+            className="inline-flex items-center justify-center gap-2.5 px-8 py-3.5 border border-white bg-white text-black hover:bg-[#3B429F] hover:border-[#3B429F] hover:text-white text-xs uppercase tracking-[0.22em] font-semibold transition-all cursor-pointer"
           >
             <span>Shop Android Players</span>
             <ArrowRight className="w-4 h-4" />
