@@ -311,6 +311,12 @@ export const Navbar = () => {
                   >
                     SUBWOOFERS
                   </button>
+                  <button
+                    onClick={() => { setActivePage('why-choose-voeux'); setIsMobileMenuOpen(false); }}
+                    className="block w-full text-left transition font-bold text-cyan-300 hover:text-cyan-200 cursor-pointer pt-1"
+                  >
+                    WHY CHOOSE VOEUX
+                  </button>
                 </div>
               </div>
 
@@ -320,6 +326,18 @@ export const Navbar = () => {
                   CONTACT US
                 </h3>
                 <div className="space-y-3 font-condensed text-xl sm:text-2xl font-normal uppercase text-white tracking-wide">
+                  <button
+                    onClick={() => { setActivePage('virtual-fit'); setIsMobileMenuOpen(false); }}
+                    className="block w-full text-left transition hover:text-indigo-300 cursor-pointer"
+                  >
+                    VIRTUAL FIT
+                  </button>
+                  <button
+                    onClick={() => { setActivePage('blog'); setIsMobileMenuOpen(false); }}
+                    className="block w-full text-left transition hover:text-indigo-300 cursor-pointer"
+                  >
+                    VOEUX.BLOG
+                  </button>
                   <button
                     onClick={() => {
                       setActivePage('home');
