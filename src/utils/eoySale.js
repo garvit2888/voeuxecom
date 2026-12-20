@@ -32,13 +32,13 @@ export const isEoySaleActive = () => {
 
 export const isEoyEligibleProduct = (product) => {
   if (!product) return false;
-  if (product.isBundle || product.category === 'bundles' || String(product.id || '').includes('bundle')) {
-    return false;
-  }
   const cat = String(product.category || '').toLowerCase();
   const id = String(product.id || '').toLowerCase();
 
   return (
+    Boolean(product.isBundle) ||
+    cat === 'bundles' ||
+    id.includes('bundle') ||
     cat === 'android-players' ||
     cat === 'subwoofers' ||
     cat === 'speakers-soundbars' ||
@@ -97,3 +97,4 @@ export const isProductLowStockUrgent = (product) => {
   const baseId = String(product.id || '').split('__')[0];
   return baseId === 'voeux-x80-dual-knob' || baseId === 'voeux-single-knob-piano-4-64';
 };
+

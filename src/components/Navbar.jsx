@@ -60,7 +60,7 @@ export const Navbar = () => {
         {eoyActive ? (
           <div className="bg-gradient-to-r from-[#7F1D1D] via-[#991B1B] to-[#7F1D1D] text-white text-[11px] py-1.5 overflow-hidden relative border-b border-red-950/60">
             <div className="animate-news-ticker tracking-wide font-semibold">
-              ❄️ VOEUX END OF YEAR SALE — USE CODE <span className="text-yellow-300 font-extrabold bg-black/40 px-2 py-0.5 rounded border border-yellow-300/50">VOEUXEOY10</span> FOR 10% OFF ON ANDROID PLAYERS, SOUNDBAR, SUBWOOFER &amp; SPEAKERS 🎄 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ❄️ VOEUX END OF YEAR SALE — USE CODE <span className="text-yellow-300 font-extrabold bg-black/40 px-2 py-0.5 rounded border border-yellow-300/50">VOEUXEOY10</span> FOR 10% OFF ON ANDROID PLAYERS, SOUNDBAR, SUBWOOFER &amp; SPEAKERS 🎄
+              ❄️ VOEUX END OF YEAR SALE — USE CODE <span className="text-yellow-300 font-extrabold bg-black/40 px-2 py-0.5 rounded border border-yellow-300/50">VOEUXEOY10</span> FOR 10% OFF ON ANDROID PLAYERS, COMBO BUNDLES, SOUNDBAR, SUBWOOFER &amp; SPEAKERS 🎄 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ❄️ VOEUX END OF YEAR SALE — USE CODE <span className="text-yellow-300 font-extrabold bg-black/40 px-2 py-0.5 rounded border border-yellow-300/50">VOEUXEOY10</span> FOR 10% OFF ON ANDROID PLAYERS, COMBO BUNDLES, SOUNDBAR, SUBWOOFER &amp; SPEAKERS 🎄
             </div>
           </div>
         ) : (
@@ -282,7 +282,7 @@ export const Navbar = () => {
                     ❄️ VOEUX END OF YEAR SALE
                   </p>
                   <p className="text-xs text-white font-semibold leading-snug">
-                    Use code <span className="text-yellow-300 font-black">VOEUXEOY10</span> for 10% OFF on Android Players, Soundbar, Subwoofer &amp; Speakers
+                    Use code <span className="text-yellow-300 font-black">VOEUXEOY10</span> for 10% OFF on Android Players, Combo Bundles, Soundbar, Subwoofer &amp; Speakers
                   </p>
                 </div>
               )}

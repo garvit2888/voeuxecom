@@ -696,7 +696,7 @@ export const ShopProvider = ({ children }) => {
         return sum;
       }, 0);
       if (eligibleSubtotal <= 0) {
-        throw new Error('Code "VOEUXEOY10" is valid on Car Android Players, Soundbars, Underseat Subwoofers, and Car Speakers.');
+        throw new Error('Code "VOEUXEOY10" is valid on Car Android Players, Soundbars, Underseat Subwoofers, Car Speakers, and Combo Bundles.');
       }
       return { valid: true, type: 'PROMO', discountAmount: Math.round(eligibleSubtotal * 0.10), code };
     }

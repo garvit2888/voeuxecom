@@ -67,14 +67,17 @@ export const CartDrawer = () => {
     ? 399 
     : (hasSpeakerProduct ? 199 : (hasAmpProduct ? 150 : 0));
 
-  // Enforce no-coupon rule if cart contains bundle
+  // Enforce no-coupon rule on bundles EXCEPT for VOEUXEOY10 during active End of Year Sale
   useEffect(() => {
     if (hasBundleProduct && appliedVoucherCode) {
-      setAppliedVoucherCode('');
-      setDiscountAmount(0);
-      setCouponCode('');
-      setCouponError('');
-      addToast('Coupons cannot be applied to orders containing bundles.', 'warning');
+      const allowEoyOnBundle = appliedVoucherCode === 'VOEUXEOY10' && isEoySaleActive();
+      if (!allowEoyOnBundle) {
+        setAppliedVoucherCode('');
+        setDiscountAmount(0);
+        setCouponCode('');
+        setCouponError('');
+        addToast('This coupon code cannot be applied to orders containing bundles.', 'warning');
+      }
     }
   }, [hasBundleProduct, appliedVoucherCode, addToast]);
 
@@ -190,12 +193,16 @@ export const CartDrawer = () => {
       return;
     }
 
-    // 2. Prevent combining bundles with coupons
+    // 2. Prevent combining bundles with coupons EXCEPT VOEUXEOY10 while End of Year Sale is active
+    const normalizedCandidate = (couponCode || '').trim().toUpperCase();
+    const isEoyBundleAllowed = normalizedCandidate === 'VOEUXEOY10' && isEoySaleActive();
     const hasBundle = cart.some(item => item && (item.isBundle || item.noCouponAllowed || (item.product && (item.product.isBundle || item.product.category === 'bundles' || item.product.id?.includes('bundle')))));
-    if (hasBundle) {
-      const msg = '* COUPON CODES ARE NOT APPLICABLE ON THIS BUNDLE';
+    if (hasBundle && !isEoyBundleAllowed) {
+      const msg = isEoySaleActive()
+        ? '* ONLY END OF YEAR SALE CODE "VOEUXEOY10" IS APPLICABLE ON COMBO BUNDLES'
+        : '* COUPON CODES ARE NOT APPLICABLE ON THIS BUNDLE';
       setCouponError(msg);
-      addToast('Coupons cannot be applied to orders containing bundles.', 'warning');
+      addToast(msg, 'warning');
       return;
     }
 
@@ -445,7 +452,6 @@ export const CartDrawer = () => {
 
                   {!appliedVoucherCode &&
                     !isVoeuxCashApplied &&
-                    !hasBundleProduct &&
                     isEoySaleActive() &&
                     cart.some((i) => i && i.product && isEoyEligibleProduct(i.product)) && (
                       <button

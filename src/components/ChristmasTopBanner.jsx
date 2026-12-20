@@ -102,7 +102,7 @@ export const ChristmasTopBanner = () => {
       navigator.clipboard?.writeText('VOEUXEOY10');
     } catch (e) {}
     setCopied(true);
-    addToast('Code VOEUXEOY10 copied! Apply at checkout for 10% OFF all Car Multimedia Players.', 'success');
+    addToast('Code VOEUXEOY10 copied! Apply at checkout for 10% OFF across Android Players, Audio & Combo Bundles.', 'success');
     setTimeout(() => setCopied(false), 2500);
   };
 

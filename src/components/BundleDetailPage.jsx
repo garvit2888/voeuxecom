@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useShop } from '../context/ShopContext';
 import { ArrowLeft, ShoppingCart, MessageSquare, ShieldCheck, RefreshCw, Truck, ChevronDown, Package } from 'lucide-react';
 import { DiwaliPriceDisplay } from './DiwaliPriceDisplay';
-import { isDiwaliSaleActive } from '../utils/diwaliOffers';
+import { getEoyPricing } from '../utils/eoySale';
 
 export const BundleDetailPage = ({ bundle }) => {
   const { setActivePage, addToCart, setIsCartOpen, productsList, user, setIsAuthModalOpen, buyNowCheckout, addToast } = useShop();
@@ -67,8 +67,7 @@ export const BundleDetailPage = ({ bundle }) => {
     }
   }
 
-  const diwaliDiscount = isDiwaliSaleActive() ? 500 : 0;
-  const finalPrice = Math.max(0, basePrice - diwaliDiscount);
+  const finalPrice = basePrice;
 
   const handleAddToCart = () => {
     if (!carMake.trim() || !carModel.trim()) {
@@ -128,7 +127,7 @@ export const BundleDetailPage = ({ bundle }) => {
   };
 
   const getPriceForVariant = (variant) => {
-    return Math.max(0, getBasePriceForVariant(variant) - diwaliDiscount);
+    return getBasePriceForVariant(variant);
   };
 
   const tabs = [
@@ -183,7 +182,6 @@ export const BundleDetailPage = ({ bundle }) => {
                 product={bundle}
                 overridePrice={basePrice}
                 overrideMrp={finalMrp}
-                overrideDiscount={500}
                 size="lg"
               />
             </div>
@@ -192,18 +190,42 @@ export const BundleDetailPage = ({ bundle }) => {
             <div className="space-y-3 bg-gray-50 p-4 rounded-xl border border-gray-200">
               <label className="block text-sm font-bold text-gray-900">Select Speaker Variant</label>
               <div className="grid grid-cols-1 gap-2">
-                <label className={`flex items-center gap-3 p-3 rounded-lg border cursor-pointer transition ${speakerVariant === 'all-6' ? 'bg-indigo-50 border-[#3B429F]' : 'bg-white border-gray-200'}`}>
-                  <input type="radio" name="speaker" value="all-6" checked={speakerVariant === 'all-6'} onChange={(e) => setSpeakerVariant(e.target.value)} className="text-[#3B429F]" />
-                  <span className="text-sm font-semibold text-gray-800">4x 6-Inch Speakers (₹{getPriceForVariant('all-6').toLocaleString('en-IN')})</span>
-                </label>
-                <label className={`flex items-center gap-3 p-3 rounded-lg border cursor-pointer transition ${speakerVariant === 'all-6.5' ? 'bg-indigo-50 border-[#3B429F]' : 'bg-white border-gray-200'}`}>
-                  <input type="radio" name="speaker" value="all-6.5" checked={speakerVariant === 'all-6.5'} onChange={(e) => setSpeakerVariant(e.target.value)} className="text-[#3B429F]" />
-                  <span className="text-sm font-semibold text-gray-800">4x 6.5-Inch Speakers (₹{getPriceForVariant('all-6.5').toLocaleString('en-IN')})</span>
-                </label>
-                <label className={`flex items-center gap-3 p-3 rounded-lg border cursor-pointer transition ${speakerVariant === 'mix' ? 'bg-indigo-50 border-[#3B429F]' : 'bg-white border-gray-200'}`}>
-                  <input type="radio" name="speaker" value="mix" checked={speakerVariant === 'mix'} onChange={(e) => setSpeakerVariant(e.target.value)} className="text-[#3B429F]" />
-                  <span className="text-sm font-semibold text-gray-800">2x 6-Inch + 2x 6.5-Inch Speakers (₹{getPriceForVariant('mix').toLocaleString('en-IN')})</span>
-                </label>
+                {[
+                  { value: 'all-6', label: '4x 6-Inch Speakers' },
+                  { value: 'all-6.5', label: '4x 6.5-Inch Speakers' },
+                  { value: 'mix', label: '2x 6-Inch + 2x 6.5-Inch Speakers' },
+                ].map((opt) => {
+                  const vPrice = getPriceForVariant(opt.value);
+                  const { salePrice: vAfter10, hasSaleDiscount } = getEoyPricing(bundle, vPrice);
+                  return (
+                    <label
+                      key={opt.value}
+                      className={`flex items-center justify-between gap-3 p-3 rounded-lg border cursor-pointer transition ${speakerVariant === opt.value ? 'bg-indigo-50 border-[#3B429F]' : 'bg-white border-gray-200'}`}
+                    >
+                      <span className="flex items-center gap-3">
+                        <input
+                          type="radio"
+                          name="speaker"
+                          value={opt.value}
+                          checked={speakerVariant === opt.value}
+                          onChange={(e) => setSpeakerVariant(e.target.value)}
+                          className="text-[#3B429F]"
+                        />
+                        <span className="text-sm font-semibold text-gray-800">{opt.label}</span>
+                      </span>
+                      <span className="text-xs sm:text-sm font-bold whitespace-nowrap">
+                        {hasSaleDiscount ? (
+                          <span className="inline-flex items-baseline gap-1.5">
+                            <span className="text-gray-400 line-through font-medium">₹{vPrice.toLocaleString('en-IN')}</span>
+                            <span className="text-gray-900 font-extrabold">₹{vAfter10.toLocaleString('en-IN')}</span>
+                          </span>
+                        ) : (
+                          <span className="text-gray-800">₹{vPrice.toLocaleString('en-IN')}</span>
+                        )}
+                      </span>
+                    </label>
+                  );
+                })}
               </div>
             </div>
 
