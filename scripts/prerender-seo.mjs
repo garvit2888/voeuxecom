@@ -269,7 +269,10 @@ for (const product of PRODUCTS) {
       validFrom: '2026-01-01',
       priceValidUntil: '2027-12-31',
       itemCondition: 'https://schema.org/NewCondition',
-      availability: 'https://schema.org/InStock',
+      availability:
+        product.outOfStock || product.stock === 0
+          ? 'https://schema.org/OutOfStock'
+          : 'https://schema.org/InStock',
       hasMerchantReturnPolicy: {
         '@type': 'MerchantReturnPolicy',
         applicableCountry: 'IN',
@@ -544,7 +547,7 @@ const feedItems = PRODUCTS.map((product) => {
       <g:description>${escapeHtml(cleanDesc)}</g:description>
       <g:link>${escapeHtml(link)}</g:link>
       <g:image_link>${escapeHtml(mainImage)}</g:image_link>
-${extraImages.map((img) => `      <g:additional_image_link>${escapeHtml(img)}</g:additional_image_link>`).join('\n')}${extraImages.length ? '\n' : ''}      <g:availability>in_stock</g:availability>
+${extraImages.map((img) => `      <g:additional_image_link>${escapeHtml(img)}</g:additional_image_link>`).join('\n')}${extraImages.length ? '\n' : ''}      <g:availability>${product.outOfStock || product.stock === 0 ? 'out_of_stock' : 'in_stock'}</g:availability>
       <g:price>${regularPrice} INR</g:price>
 ${hasDiscount ? `      <g:sale_price>${salePrice} INR</g:sale_price>\n` : ''}      <g:brand>VOEUX</g:brand>
       <g:mpn>${escapeHtml(product.id)}</g:mpn>

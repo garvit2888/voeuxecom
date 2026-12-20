@@ -2,6 +2,8 @@ import React from 'react';
 import { useShop } from '../context/ShopContext';
 import { PRODUCTS } from '../data/products';
 import { CAR_FITMENT_GUIDES, getCarGuideBySlug } from '../data/carGuides';
+import { DiwaliPriceDisplay } from './DiwaliPriceDisplay';
+import { isProductOutOfStock, isProductLowStockUrgent } from '../utils/eoySale';
 import {
   ArrowLeft,
   ArrowRight,
@@ -185,77 +187,94 @@ export const CarFitmentGuidePage = ({ slug }) => {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
-            {recommendedProducts.map((product) => (
-              <div key={product.id} className="group flex flex-col justify-between">
-                <div>
-                  <div
-                    onClick={() => setSelectedProductModal(product)}
-                    className="w-full h-56 flex items-center justify-center overflow-hidden mb-5 cursor-pointer"
-                  >
-                    <img
-                      src={product.image}
-                      alt={`${product.name} for ${guide.carName}`}
-                      className="max-h-full max-w-full object-contain transform group-hover:scale-105 transition-transform duration-500"
-                    />
-                  </div>
-
-                  <h3
-                    onClick={() => setSelectedProductModal(product)}
-                    className="text-base font-bold text-gray-950 group-hover:text-[#3B429F] transition-colors cursor-pointer leading-snug"
-                  >
-                    {product.name}
-                  </h3>
-
-                  <div className="mt-2 flex items-baseline gap-2.5">
-                    <span className="text-xl font-extrabold text-gray-950">
-                      ₹{Number(product.price).toLocaleString('en-IN')}
-                    </span>
-                    {product.originalPrice && (
-                      <span className="text-xs text-gray-400 line-through">
-                        ₹{Number(product.originalPrice).toLocaleString('en-IN')}
-                      </span>
-                    )}
-                  </div>
-
-                  <ul className="mt-4 pt-4 border-t border-gray-100 space-y-1.5 text-xs text-gray-600">
-                    {(product.shortSpecs || []).slice(0, 4).map((spec, i) => (
-                      <li key={i}>• {spec}</li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="mt-6 pt-4 border-t border-gray-200 flex flex-col gap-2.5">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      addToCart(product);
-                      setIsCartOpen(true);
-                    }}
-                    className="w-full py-3 bg-black hover:bg-[#3B429F] text-white text-[11px] uppercase tracking-[0.22em] font-medium transition-colors cursor-pointer inline-flex items-center justify-center gap-2"
-                  >
-                    <ShoppingCart className="w-3.5 h-3.5" />
-                    <span>Add to Cart</span>
-                  </button>
-
-                  <div className="flex items-center justify-between pt-1 text-[11px] uppercase tracking-[0.18em]">
-                    <button
-                      type="button"
+            {recommendedProducts.map((product) => {
+              const outOfStock = isProductOutOfStock(product);
+              const lowStockUrgent = isProductLowStockUrgent(product);
+              return (
+                <div key={product.id} className="group flex flex-col justify-between">
+                  <div>
+                    <div
                       onClick={() => setSelectedProductModal(product)}
-                      className="text-gray-600 hover:text-black font-medium cursor-pointer"
+                      className="relative w-full h-56 flex items-center justify-center overflow-hidden mb-5 cursor-pointer"
                     >
-                      View Specs
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => openVirtualFit(product)}
-                      className="text-[#3B429F] hover:underline font-semibold cursor-pointer"
+                      {outOfStock && (
+                        <span className="absolute top-2 left-2 z-10 bg-black text-white text-[9px] font-bold uppercase tracking-[0.18em] px-2.5 py-1">
+                          OUT OF STOCK
+                        </span>
+                      )}
+                      <img
+                        src={product.image}
+                        alt={`${product.name} for ${guide.carName}`}
+                        className={`max-h-full max-w-full object-contain transition-transform duration-500 ${
+                          outOfStock ? 'grayscale contrast-105 opacity-75' : 'transform group-hover:scale-105'
+                        }`}
+                      />
+                    </div>
+
+                    <h3
+                      onClick={() => setSelectedProductModal(product)}
+                      className={`text-base font-bold transition-colors cursor-pointer leading-snug ${
+                        outOfStock ? 'text-gray-500' : 'text-gray-950 group-hover:text-[#3B429F]'
+                      }`}
                     >
-                      Try Virtual Fit →
-                    </button>
+                      {product.name}
+                    </h3>
+
+                    <div className="mt-2">
+                      <DiwaliPriceDisplay product={product} size="sm" showBadge={!outOfStock} />
+                      {lowStockUrgent && !outOfStock && (
+                        <p className="text-[11px] text-red-700/85 font-normal tracking-wide mt-1">
+                          Only a few pieces left — hurry up
+                        </p>
+                      )}
+                    </div>
+
+                    <ul className="mt-4 pt-4 border-t border-gray-100 space-y-1.5 text-xs text-gray-600">
+                      {(product.shortSpecs || []).slice(0, 4).map((spec, i) => (
+                        <li key={i}>• {spec}</li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="mt-6 pt-4 border-t border-gray-200 flex flex-col gap-2.5">
+                    {outOfStock ? (
+                      <div className="w-full py-3 bg-gray-200 text-gray-500 text-[11px] uppercase tracking-[0.2em] font-semibold text-center select-none cursor-not-allowed">
+                        Out of Stock
+                      </div>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const added = addToCart(product);
+                          if (added) setIsCartOpen(true);
+                        }}
+                        className="w-full py-3 bg-black hover:bg-[#3B429F] text-white text-[11px] uppercase tracking-[0.22em] font-medium transition-colors cursor-pointer inline-flex items-center justify-center gap-2"
+                      >
+                        <ShoppingCart className="w-3.5 h-3.5" />
+                        <span>Add to Cart</span>
+                      </button>
+                    )}
+
+                    <div className="flex items-center justify-between pt-1 text-[11px] uppercase tracking-[0.18em]">
+                      <button
+                        type="button"
+                        onClick={() => setSelectedProductModal(product)}
+                        className="text-gray-600 hover:text-black font-medium cursor-pointer"
+                      >
+                        View Specs
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => openVirtualFit(product)}
+                        className="text-[#3B429F] hover:underline font-semibold cursor-pointer"
+                      >
+                        Try Virtual Fit →
+                      </button>
+                    </div>
                   </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </section>
 

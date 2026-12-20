@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useShop } from '../context/ShopContext';
 import { CAR_MODELS } from '../data/products';
 import { DiwaliPriceDisplay } from './DiwaliPriceDisplay';
-import { getDiwaliDiscount, isDiwaliSaleActive } from '../utils/diwaliOffers';
+import { isProductOutOfStock, isProductLowStockUrgent } from '../utils/eoySale';
 import { VIRTUAL_FIT_SUPPORTED_IDS } from './VirtualFitPage';
 import {
   X,
@@ -89,15 +89,15 @@ export const ProductDetailModal = () => {
     nameExtra = ` + Camera`;
   }
 
-  const diwaliDiscount = isDiwaliSaleActive() ? getDiwaliDiscount(product) : 0;
+  const outOfStock = isProductOutOfStock(product);
+  const lowStockUrgent = isProductLowStockUrgent(product);
 
   const finalProduct = {
     ...product,
     id: idSuffix ? `${product.id}${idSuffix}` : product.id,
     name: `${product.name}${nameExtra}`,
-    price: Math.max(0, product.price + extraPrice - diwaliDiscount),
+    price: Math.max(0, product.price + extraPrice),
     originalPrice: product.originalPrice + extraPrice,
-    regularPriceBeforeDiwali: product.price + extraPrice
   };
 
   return (
@@ -133,7 +133,18 @@ export const ProductDetailModal = () => {
               onClick={() => setIsZoomOpen(true)}
               className="relative aspect-[4/3] rounded-2xl overflow-hidden flex items-center justify-center group cursor-pointer"
             >
-              <img src={selectedImg} alt={product.name} className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105" />
+              {outOfStock && (
+                <span className="absolute top-3 left-3 z-10 bg-black text-white text-[10px] font-bold uppercase tracking-[0.18em] px-2.5 py-1">
+                  OUT OF STOCK
+                </span>
+              )}
+              <img
+                src={selectedImg}
+                alt={product.name}
+                className={`w-full h-full object-contain transition-transform duration-500 ${
+                  outOfStock ? 'grayscale contrast-105 opacity-80' : 'group-hover:scale-105'
+                }`}
+              />
             </div>
 
             {/* Thumbnail Carousel Bar */}
@@ -146,7 +157,7 @@ export const ProductDetailModal = () => {
                     selectedImg === img ? 'border-[#3B429F] shadow-md ring-2 ring-indigo-200' : 'border-gray-200 opacity-70 hover:opacity-100'
                   }`}
                 >
-                  <img src={img} alt="thumbnail" className="w-full h-full object-cover" />
+                  <img src={img} alt="thumbnail" className={`w-full h-full object-cover ${outOfStock ? 'grayscale opacity-80' : ''}`} />
                 </button>
               ))}
             </div>
@@ -158,11 +169,18 @@ export const ProductDetailModal = () => {
             
             {/* Title & Short Specs */}
             <div className="space-y-1">
-              <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#3B429F]">
-                OFFICIAL VOEUX® PRODUCT
-              </span>
+              <div className="flex items-center gap-2">
+                <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#3B429F]">
+                  OFFICIAL VOEUX® PRODUCT
+                </span>
+                {outOfStock && (
+                  <span className="bg-black text-white text-[9px] font-bold uppercase tracking-[0.18em] px-2 py-0.5">
+                    OUT OF STOCK
+                  </span>
+                )}
+              </div>
               
-              <h1 className="text-xl sm:text-2xl font-extrabold text-gray-900 leading-snug">
+              <h1 className={`text-xl sm:text-2xl font-extrabold leading-snug ${outOfStock ? 'text-gray-500' : 'text-gray-900'}`}>
                 {product.name}
               </h1>
 
@@ -171,17 +189,21 @@ export const ProductDetailModal = () => {
               </p>
             </div>
 
-            {/* Price Row with Diwali Price Display */}
+            {/* Price Row with End of Year 10% OFF Cut Price Display */}
             <div className="space-y-1.5 py-3 border-y border-gray-200">
               <DiwaliPriceDisplay
                 product={product}
                 overridePrice={product.price + extraPrice}
                 overrideMrp={product.originalPrice + extraPrice}
-                overrideDiscount={diwaliDiscount}
                 size="md"
-                showBadge={true}
+                showBadge={!outOfStock}
               />
               <p className="text-[10px] text-gray-500 font-medium">(MRP Inclusive of all taxes)</p>
+              {lowStockUrgent && !outOfStock && (
+                <p className="text-[11px] text-red-700/90 font-normal tracking-wide pt-0.5">
+                  Only a few pieces left — hurry up.
+                </p>
+              )}
             </div>
 
             {/* Frame Checkbox & Car Details (Only for Android Players) */}
@@ -250,50 +272,58 @@ export const ProductDetailModal = () => {
                 </button>
               )}
 
-              <div className="flex gap-2">
-                <button
-                  onClick={() => {
-                    if (!user) {
-                      setSelectedProductModal(null);
-                      setIsAuthModalOpen(true);
-                      return;
-                    }
-                    setSelectedProductModal(null);
-                    buyNowCheckout(finalProduct);
-                  }}
-                  className="flex-1 bg-[#3B429F] hover:bg-[#2B308B] active:bg-[#20246B] text-white text-xs sm:text-sm font-extrabold py-3.5 rounded-xl transition shadow-lg shadow-indigo-900/20 cursor-pointer text-center"
-                >
-                  Buy Now
-                </button>
+              {outOfStock ? (
+                <div className="w-full py-3.5 px-4 bg-gray-200 text-gray-600 text-xs font-bold uppercase tracking-[0.18em] rounded-xl text-center select-none cursor-not-allowed">
+                  Out of Stock — Currently Unavailable
+                </div>
+              ) : (
+                <>
+                  <div className="flex gap-2">
+                    <button
+                      onClick={() => {
+                        if (!user) {
+                          setSelectedProductModal(null);
+                          setIsAuthModalOpen(true);
+                          return;
+                        }
+                        setSelectedProductModal(null);
+                        buyNowCheckout(finalProduct);
+                      }}
+                      className="flex-1 bg-[#3B429F] hover:bg-[#2B308B] active:bg-[#20246B] text-white text-xs sm:text-sm font-extrabold py-3.5 rounded-xl transition shadow-lg shadow-indigo-900/20 cursor-pointer text-center"
+                    >
+                      Buy Now
+                    </button>
 
-                <button
-                  onClick={() => {
-                    const added = addToCart(finalProduct, 1);
-                    if (added) {
-                      setIsCartOpen(true);
-                      setSelectedProductModal(null);
-                    } else {
-                      setSelectedProductModal(null);
-                    }
-                  }}
-                  className="px-5 bg-gray-100 hover:bg-gray-200 text-gray-800 rounded-xl transition flex items-center justify-center gap-2 text-xs font-bold cursor-pointer"
-                >
-                  <ShoppingCart className="w-4 h-4 text-[#3B429F]" />
-                  <span>Add to Cart</span>
-                </button>
-              </div>
+                    <button
+                      onClick={() => {
+                        const added = addToCart(finalProduct, 1);
+                        if (added) {
+                          setIsCartOpen(true);
+                          setSelectedProductModal(null);
+                        } else {
+                          setSelectedProductModal(null);
+                        }
+                      }}
+                      className="px-5 bg-gray-100 hover:bg-gray-200 text-gray-800 rounded-xl transition flex items-center justify-center gap-2 text-xs font-bold cursor-pointer"
+                    >
+                      <ShoppingCart className="w-4 h-4 text-[#3B429F]" />
+                      <span>Add to Cart</span>
+                    </button>
+                  </div>
 
-              <button
-                onClick={() => {
-                  const carDetails = checkMake ? ` for my ${checkMake} ${checkModel} (${checkYear})` : '';
-                  const waText = encodeURIComponent(`Hello VOEUX Team, I am interested in ordering the "${finalProduct.name}" (₹${finalProduct.price?.toLocaleString('en-IN')})${carDetails}. Could you please assist me with order, payment, and delivery?`);
-                  window.open(`https://wa.me/919999484530?text=${waText}`, '_blank');
-                }}
-                className="w-full bg-[#25D366] hover:bg-[#1EBE5D] text-white text-xs font-bold py-2.5 rounded-xl transition flex items-center justify-center gap-2 cursor-pointer"
-              >
-                <MessageSquare className="w-4 h-4" />
-                <span>Order via WhatsApp</span>
-              </button>
+                  <button
+                    onClick={() => {
+                      const carDetails = checkMake ? ` for my ${checkMake} ${checkModel} (${checkYear})` : '';
+                      const waText = encodeURIComponent(`Hello VOEUX Team, I am interested in ordering the "${finalProduct.name}" (₹${finalProduct.price?.toLocaleString('en-IN')})${carDetails}. Could you please assist me with order, payment, and delivery?`);
+                      window.open(`https://wa.me/919999484530?text=${waText}`, '_blank');
+                    }}
+                    className="w-full bg-[#25D366] hover:bg-[#1EBE5D] text-white text-xs font-bold py-2.5 rounded-xl transition flex items-center justify-center gap-2 cursor-pointer"
+                  >
+                    <MessageSquare className="w-4 h-4" />
+                    <span>Order via WhatsApp</span>
+                  </button>
+                </>
+              )}
             </div>
 
             {/* Trust Features Grid (Positioned BELOW Action Buttons) */}

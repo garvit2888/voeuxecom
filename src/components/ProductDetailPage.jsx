@@ -4,7 +4,7 @@ import { PcbQualitySection } from './PcbQualitySection';
 import { CAR_MODELS } from '../data/products';
 import { ProductCard } from './ProductCard';
 import { DiwaliPriceDisplay } from './DiwaliPriceDisplay';
-import { getDiwaliDiscount, isDiwaliSaleActive } from '../utils/diwaliOffers';
+import { isProductOutOfStock, isProductLowStockUrgent } from '../utils/eoySale';
 import { VIRTUAL_FIT_SUPPORTED_IDS } from './VirtualFitPage';
 import {
   ShieldCheck,
@@ -130,15 +130,15 @@ export const ProductDetailPage = () => {
     nameExtra = ` + Camera`;
   }
 
-  const diwaliDiscount = isDiwaliSaleActive() ? getDiwaliDiscount(product) : 0;
+  const outOfStock = isProductOutOfStock(product);
+  const lowStockUrgent = isProductLowStockUrgent(product);
 
   const finalProduct = {
     ...product,
     id: idSuffix ? `${product.id}${idSuffix}` : product.id,
     name: `${product.name}${nameExtra}`,
-    price: Math.max(0, product.price + extraPrice - diwaliDiscount),
+    price: Math.max(0, product.price + extraPrice),
     originalPrice: product.originalPrice + extraPrice,
-    regularPriceBeforeDiwali: product.price + extraPrice
   };
 
   return (
@@ -179,12 +179,19 @@ export const ProductDetailPage = () => {
                 setZoomImage(selectedImg);
                 setIsZoomOpen(true);
               }}
-              className="w-full flex items-center justify-center cursor-pointer select-none bg-white p-2 sm:p-4"
+              className="relative w-full flex items-center justify-center cursor-pointer select-none bg-white p-2 sm:p-4"
             >
+              {outOfStock && (
+                <span className="absolute top-4 left-4 sm:top-6 sm:left-8 z-10 bg-black text-white text-[10px] sm:text-xs font-bold uppercase tracking-[0.2em] px-3.5 py-1.5">
+                  OUT OF STOCK
+                </span>
+              )}
               <img
                 src={selectedImg}
                 alt={product.name}
-                className="w-full max-w-full h-auto max-h-[70vh] lg:max-h-[75vh] object-contain mx-auto block"
+                className={`w-full max-w-full h-auto max-h-[70vh] lg:max-h-[75vh] object-contain mx-auto block ${
+                  outOfStock ? 'grayscale contrast-105 opacity-80' : ''
+                }`}
                 loading="eager"
                 decoding="async"
               />
@@ -204,7 +211,13 @@ export const ProductDetailPage = () => {
                       selectedImg === img ? 'border-[#3B429F]' : 'border-gray-200 opacity-60 hover:opacity-100'
                     }`}
                   >
-                    <img src={img} alt="thumbnail" className="w-full h-full object-contain rounded-xl" loading="lazy" decoding="async" />
+                    <img
+                      src={img}
+                      alt="thumbnail"
+                      className={`w-full h-full object-contain rounded-xl ${outOfStock ? 'grayscale opacity-80' : ''}`}
+                      loading="lazy"
+                      decoding="async"
+                    />
                   </button>
                 ))}
               </div>
@@ -217,8 +230,15 @@ export const ProductDetailPage = () => {
             
             {/* Title & Short Specs */}
             <div className="space-y-1.5">
-              <span className="text-[11px] font-bold text-gray-500 tracking-wider uppercase">OFFICIAL VOEUX® STORE</span>
-              <h1 className="text-2xl sm:text-3xl font-extrabold text-gray-900 leading-tight">
+              <div className="flex items-center gap-2.5">
+                <span className="text-[11px] font-bold text-gray-500 tracking-wider uppercase">OFFICIAL VOEUX® STORE</span>
+                {outOfStock && (
+                  <span className="bg-black text-white text-[10px] font-bold uppercase tracking-[0.18em] px-2.5 py-0.5">
+                    OUT OF STOCK
+                  </span>
+                )}
+              </div>
+              <h1 className={`text-2xl sm:text-3xl font-extrabold leading-tight ${outOfStock ? 'text-gray-500' : 'text-gray-900'}`}>
                 {product.name}
               </h1>
               <p className="text-xs text-gray-600 font-medium leading-relaxed">
@@ -226,17 +246,21 @@ export const ProductDetailPage = () => {
               </p>
             </div>
 
-            {/* Pricing & Offer Row with Diwali Price Display */}
-            <div className="space-y-2 py-4 border-y border-gray-200">
+            {/* Pricing & Offer Row with End of Year 10% OFF Cut Price Display */}
+            <div className="space-y-1.5 py-4 border-y border-gray-200">
               <DiwaliPriceDisplay
                 product={product}
                 overridePrice={product.price + extraPrice}
                 overrideMrp={product.originalPrice + extraPrice}
-                overrideDiscount={diwaliDiscount}
                 size="lg"
-                showBadge={true}
+                showBadge={!outOfStock}
               />
               <p className="text-[11px] text-gray-500 font-medium">(MRP Inclusive of all taxes)</p>
+              {lowStockUrgent && !outOfStock && (
+                <p className="text-xs text-red-700/90 font-normal tracking-wide pt-1">
+                  Only a few pieces left — hurry up.
+                </p>
+              )}
             </div>
 
             {/* Frame Checkbox & Car Details (Only for Android Players) */}
@@ -305,45 +329,53 @@ export const ProductDetailPage = () => {
                 </button>
               )}
 
-              <div className="flex gap-2">
-                <button
-                  onClick={() => {
-                    if (!user) {
-                      setIsAuthModalOpen(true);
-                      return;
-                    }
-                    buyNowCheckout(finalProduct);
-                  }}
-                  className="flex-1 bg-[#3B429F] hover:bg-[#2B308B] active:bg-[#20246B] text-white text-xs sm:text-sm font-extrabold py-3.5 rounded-xl transition shadow-lg shadow-indigo-900/20 cursor-pointer text-center"
-                >
-                  Buy Now
-                </button>
+              {outOfStock ? (
+                <div className="w-full py-4 px-4 bg-gray-200 text-gray-600 text-xs sm:text-sm font-bold uppercase tracking-[0.18em] rounded-xl text-center select-none cursor-not-allowed">
+                  Out of Stock — Currently Unavailable
+                </div>
+              ) : (
+                <>
+                  <div className="flex gap-2">
+                    <button
+                      onClick={() => {
+                        if (!user) {
+                          setIsAuthModalOpen(true);
+                          return;
+                        }
+                        buyNowCheckout(finalProduct);
+                      }}
+                      className="flex-1 bg-[#3B429F] hover:bg-[#2B308B] active:bg-[#20246B] text-white text-xs sm:text-sm font-extrabold py-3.5 rounded-xl transition shadow-lg shadow-indigo-900/20 cursor-pointer text-center"
+                    >
+                      Buy Now
+                    </button>
 
-                <button
-                  onClick={() => {
-                    const added = addToCart(finalProduct, 1);
-                    if (added) {
-                      setIsCartOpen(true);
-                    }
-                  }}
-                  className="px-5 bg-gray-100 hover:bg-gray-200 text-gray-800 rounded-xl transition flex items-center justify-center gap-2 text-xs font-bold cursor-pointer"
-                >
-                  <ShoppingCart className="w-4 h-4 text-[#3B429F]" />
-                  <span>Add to Cart</span>
-                </button>
-              </div>
+                    <button
+                      onClick={() => {
+                        const added = addToCart(finalProduct, 1);
+                        if (added) {
+                          setIsCartOpen(true);
+                        }
+                      }}
+                      className="px-5 bg-gray-100 hover:bg-gray-200 text-gray-800 rounded-xl transition flex items-center justify-center gap-2 text-xs font-bold cursor-pointer"
+                    >
+                      <ShoppingCart className="w-4 h-4 text-[#3B429F]" />
+                      <span>Add to Cart</span>
+                    </button>
+                  </div>
 
-              <button
-                onClick={() => {
-                  const carDetails = carMake ? ` for my ${carMake} ${carModel} (${carYear})` : '';
-                  const waText = encodeURIComponent(`Hello VOEUX Team, I am interested in ordering the "${finalProduct.name}" (₹${finalProduct.price?.toLocaleString('en-IN')})${carDetails}. Could you please assist me with order, payment, and delivery?`);
-                  window.open(`https://wa.me/919999484530?text=${waText}`, '_blank');
-                }}
-                className="w-full bg-[#25D366] hover:bg-[#1EBE5D] text-white text-xs font-bold py-2.5 rounded-xl transition flex items-center justify-center gap-2 cursor-pointer"
-              >
-                <MessageSquare className="w-4 h-4" />
-                <span>Order via WhatsApp</span>
-              </button>
+                  <button
+                    onClick={() => {
+                      const carDetails = carMake ? ` for my ${carMake} ${carModel} (${carYear})` : '';
+                      const waText = encodeURIComponent(`Hello VOEUX Team, I am interested in ordering the "${finalProduct.name}" (₹${finalProduct.price?.toLocaleString('en-IN')})${carDetails}. Could you please assist me with order, payment, and delivery?`);
+                      window.open(`https://wa.me/919999484530?text=${waText}`, '_blank');
+                    }}
+                    className="w-full bg-[#25D366] hover:bg-[#1EBE5D] text-white text-xs font-bold py-2.5 rounded-xl transition flex items-center justify-center gap-2 cursor-pointer"
+                  >
+                    <MessageSquare className="w-4 h-4" />
+                    <span>Order via WhatsApp</span>
+                  </button>
+                </>
+              )}
             </div>
 
             {/* Minimalist Trust Features Row (Positioned BELOW Action Buttons) */}
@@ -451,7 +483,7 @@ export const ProductDetailPage = () => {
             <img
               src={featuresImage}
               alt={`${product.name} Key Features & Highlights`}
-              className="w-full max-w-full h-auto max-h-[85vh] object-contain mx-auto block"
+              className={`w-full max-w-full h-auto max-h-[85vh] object-contain mx-auto block ${outOfStock ? 'grayscale opacity-80' : ''}`}
               loading="lazy"
               decoding="async"
             />
@@ -481,7 +513,7 @@ export const ProductDetailPage = () => {
               {product.aPlusContent.map((item, idx) => (
                 <div key={idx} className="flex flex-col items-center text-center space-y-5 max-w-4xl mx-auto">
                   <div className="w-full rounded-3xl overflow-hidden shadow-sm border border-gray-100 bg-gray-50/50 p-2">
-                    <img src={item.image} alt={item.title} className="w-full h-auto object-contain max-h-[600px] rounded-2xl" />
+                    <img src={item.image} alt={item.title} className={`w-full h-auto object-contain max-h-[600px] rounded-2xl ${outOfStock ? 'grayscale opacity-80' : ''}`} />
                   </div>
                   <div className="px-6 max-w-2xl">
                     <h3 className="text-xl sm:text-2xl font-black text-gray-900">{item.title}</h3>

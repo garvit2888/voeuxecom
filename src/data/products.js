@@ -203,7 +203,8 @@ const RAW_PRODUCTS = [
     ],
     reviews: [],
     launchDate: '2026-08-05',
-    stock: 25
+    stock: 0,
+    outOfStock: true
   },
   {
     id: 'voeux-carbon-black-ts7-4-64',
@@ -389,7 +390,8 @@ const RAW_PRODUCTS = [
     ],
     reviews: [],
     launchDate: '2026-08-26',
-    stock: 50
+    stock: 0,
+    outOfStock: true
   },
   {
     id: 'voeux-svx005-6-5inch-speakers',

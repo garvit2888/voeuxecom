@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useState, useEffect, useMemo } from 'react';
 import { PRODUCTS } from '../data/products';
 import { fetchLiveFlipkartPrice } from '../utils/flipkartPriceScraper';
+import { isEoySaleActive, isEoyEligibleProduct, isProductOutOfStock } from '../utils/eoySale';
 
 const ShopContext = createContext();
 
@@ -281,6 +282,10 @@ export const ShopProvider = ({ children }) => {
   };
 
   const addToCart = (product, quantity = 1) => {
+    if (isProductOutOfStock(product)) {
+      addToast('This item is currently out of stock.', 'warning');
+      return false;
+    }
     if (!user) {
       addToast('Please sign in or create an account to add items to your cart.', 'warning');
       setIsAuthModalOpen(true);
@@ -365,6 +370,10 @@ export const ShopProvider = ({ children }) => {
   // Buy Now: adds product to cart (persisted) AND opens checkout directly.
   // Item stays in cart even if user abandons the checkout.
   const buyNowCheckout = (product) => {
+    if (isProductOutOfStock(product)) {
+      addToast('This item is currently out of stock.', 'warning');
+      return false;
+    }
     if (!user) {
       addToast('Please sign in or create an account to proceed with checkout.', 'warning');
       setIsAuthModalOpen(true);
@@ -675,18 +684,21 @@ export const ShopProvider = ({ children }) => {
       }
     }
 
-    // 2. Christmas End of Year Sale Promo Code (10% OFF on all Car Android Multimedia Players)
+    // 2. End of Year Sale Promo Code (10% OFF on Android Players, Underseat Subwoofer, Soundbar & 6"/6.5" Car Speakers)
     if (code === 'VOEUXEOY10') {
-      const androidPlayersSubtotal = (cart || []).reduce((sum, item) => {
-        if (item && item.product && item.product.category === 'android-players') {
+      if (!isEoySaleActive()) {
+        throw new Error('The VOEUX End of Year Sale (code "VOEUXEOY10") has ended.');
+      }
+      const eligibleSubtotal = (cart || []).reduce((sum, item) => {
+        if (item && item.product && isEoyEligibleProduct(item.product)) {
           return sum + Number(item.product.price || 0) * Number(item.quantity || 1);
         }
         return sum;
       }, 0);
-      if (androidPlayersSubtotal <= 0) {
-        throw new Error('Code "VOEUXEOY10" is valid only on Car Android Multimedia Players. Add an Android Player to your cart to use this code.');
+      if (eligibleSubtotal <= 0) {
+        throw new Error('Code "VOEUXEOY10" is valid on Car Android Players, Soundbars, Underseat Subwoofers, and Car Speakers.');
       }
-      return { valid: true, type: 'PROMO', discountAmount: Math.round(androidPlayersSubtotal * 0.10), code };
+      return { valid: true, type: 'PROMO', discountAmount: Math.round(eligibleSubtotal * 0.10), code };
     }
 
     // 3. Standard Static Promo Codes (Universal — 1 use per account)

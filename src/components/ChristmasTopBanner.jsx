@@ -1,6 +1,8 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useShop } from '../context/ShopContext';
 import { ChevronDown, Copy, Check, ArrowRight } from 'lucide-react';
+import { EoyCountdownTimer } from './EoyCountdownTimer';
+import { isEoySaleActive } from '../utils/eoySale';
 
 /**
  * Festive Christmas Tree SVG with glowing star topper & staggered blinking fairy lights
@@ -85,6 +87,15 @@ const ChristmasTreeIcon = ({ className = '' }) => (
 export const ChristmasTopBanner = () => {
   const { setActivePage, addToast } = useShop();
   const [copied, setCopied] = useState(false);
+  const [saleActive, setSaleActive] = useState(() => isEoySaleActive());
+
+  useEffect(() => {
+    const check = () => setSaleActive(isEoySaleActive());
+    const interval = setInterval(check, 1000);
+    return () => clearInterval(interval);
+  }, []);
+
+  if (!saleActive) return null;
 
   const handleCopyCode = () => {
     try {
@@ -166,6 +177,11 @@ export const ChristmasTopBanner = () => {
               <ChristmasTreeIcon className="w-16 h-20 sm:w-24 sm:h-28" />
             </div>
           </div>
+        </div>
+
+        {/* Live New Year Countdown Timer (Mobile, Tablet & Desktop) */}
+        <div className="w-full max-w-md sm:max-w-xl flex flex-col items-center justify-center pt-1 sm:pt-2">
+          <EoyCountdownTimer onExpire={() => setSaleActive(false)} />
         </div>
 
         {/* Copyable Code Pill + Shop CTA (Desktop Only — removed on Mobile & Tablet) */}

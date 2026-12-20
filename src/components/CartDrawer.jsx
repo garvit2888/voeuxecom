@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useShop } from '../context/ShopContext';
+import { isEoySaleActive, isEoyEligibleProduct } from '../utils/eoySale';
 import { X, ShoppingCart, Trash2, Plus, Minus, CheckCircle, ArrowRight, MapPin, CreditCard, ShieldCheck, User, Truck, ChevronRight, AlertCircle } from 'lucide-react';
 
 export const CartDrawer = () => {
@@ -77,24 +78,31 @@ export const CartDrawer = () => {
     }
   }, [hasBundleProduct, appliedVoucherCode, addToast]);
 
-  // Dynamically recalculate percentage discounts (VOEUXEOY10 / VOEUX5) whenever cart items or quantities change
-  // so Razorpay always receives the exact live discounted amount with zero stale-discount bugs.
+  // Dynamically recalculate percentage discounts (VOEUXEOY10 / VOEUX5) whenever cart items or quantities change,
+  // and auto-expire VOEUXEOY10 the instant the New Year countdown finishes.
   useEffect(() => {
     if (!appliedVoucherCode) return;
     if (appliedVoucherCode === 'VOEUXEOY10') {
-      const androidSubtotal = (cart || []).reduce((sum, item) => {
-        if (item && item.product && item.product.category === 'android-players') {
+      if (!isEoySaleActive()) {
+        setAppliedVoucherCode('');
+        setDiscountAmount(0);
+        setCouponCode('');
+        addToast('VOEUX End of Year Sale has ended — prices returned to regular.', 'info');
+        return;
+      }
+      const eligibleSubtotal = (cart || []).reduce((sum, item) => {
+        if (item && item.product && isEoyEligibleProduct(item.product)) {
           return sum + Number(item.product.price || 0) * Number(item.quantity || 1);
         }
         return sum;
       }, 0);
-      if (androidSubtotal <= 0) {
+      if (eligibleSubtotal <= 0) {
         setAppliedVoucherCode('');
         setDiscountAmount(0);
         setCouponCode('');
-        addToast('Code "VOEUXEOY10" removed (valid only on Car Android Multimedia Players).', 'info');
+        addToast('Code "VOEUXEOY10" removed (no eligible items in cart).', 'info');
       } else {
-        setDiscountAmount(Math.round(androidSubtotal * 0.10));
+        setDiscountAmount(Math.round(eligibleSubtotal * 0.10));
       }
     } else if (appliedVoucherCode === 'VOEUX5') {
       setDiscountAmount(Math.round(cartTotal * 0.05));
@@ -434,6 +442,36 @@ export const CartDrawer = () => {
                       {verifyingCoupon ? 'Verifying...' : 'Apply'}
                     </button>
                   </form>
+
+                  {!appliedVoucherCode &&
+                    !isVoeuxCashApplied &&
+                    !hasBundleProduct &&
+                    isEoySaleActive() &&
+                    cart.some((i) => i && i.product && isEoyEligibleProduct(i.product)) && (
+                      <button
+                        type="button"
+                        onClick={async () => {
+                          setCouponCode('VOEUXEOY10');
+                          setCouponError('');
+                          setVerifyingCoupon(true);
+                          try {
+                            const res = await verifyAndApplyVoucher('VOEUXEOY10');
+                            if (res && res.valid) {
+                              setDiscountAmount(res.discountAmount);
+                              setAppliedVoucherCode(res.code);
+                              addToast(`Code "${res.code}" applied! Saved ₹${res.discountAmount}`, 'success');
+                            }
+                          } catch (err) {
+                            setCouponError(err.message || 'Unable to apply code');
+                          } finally {
+                            setVerifyingCoupon(false);
+                          }
+                        }}
+                        className="text-[11px] text-red-700 hover:text-red-900 underline underline-offset-2 font-medium text-left cursor-pointer"
+                      >
+                        Tap to apply VOEUXEOY10 (10% OFF End of Year Sale)
+                      </button>
+                    )}
 
                   {/* VOEUX Cash Active Notice */}
                   {isVoeuxCashApplied && (
