@@ -16,6 +16,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { PRODUCTS, CATEGORIES } from '../src/data/products.js';
 import { CAR_FITMENT_GUIDES } from '../src/data/carGuides.js';
+import { FITMENT_ISSUE_BLOGS } from '../src/data/fitmentIssueBlogs.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DIST_DIR = path.resolve(__dirname, '..', 'dist');
@@ -121,8 +122,15 @@ function writeRoute(routePath, html) {
   fs.writeFileSync(path.join(outDir, 'index.html'), html, 'utf-8');
 }
 
-const carLinksHtml = CAR_FITMENT_GUIDES.map(
-  (g) => `<li><a href="/car/${g.slug}">Best Android Player for ${escapeHtml(g.carName)} (${escapeHtml(g.recommendedSize)})</a></li>`
+const carLinksHtml = CAR_FITMENT_GUIDES.map((g) => {
+  const label = g.isUpcoming
+    ? `Upcoming ${escapeHtml(g.carName)}: Base Variant Android Player & Car Audio Guide`
+    : `Best Android Player for ${escapeHtml(g.carName)} (${escapeHtml(g.recommendedSize)})`;
+  return `<li><a href="/car/${g.slug}">${label}</a></li>`;
+}).join('');
+
+const issueLinksHtml = FITMENT_ISSUE_BLOGS.map(
+  (b) => `<li><a href="/blog/${b.slug}">${escapeHtml(b.title)}</a></li>`
 ).join('');
 
 let count = 0;
@@ -318,16 +326,17 @@ for (const product of PRODUCTS) {
   count++;
 }
 
-// 4. Voeux.Blog Index Page (/blog) + All 52 Car-Specific Voeux.Blog Articles
+// 4. Voeux.Blog Index Page (/blog) + All Car Guides, Upcoming Car Guides & Troubleshooting Blogs
+const totalBlogArticles = CAR_FITMENT_GUIDES.length + FITMENT_ISSUE_BLOGS.length;
 writeRoute(
   'blog',
   buildRouteHtml({
     routePath: 'blog',
-    title: 'Voeux.Blog | 52 Indian Car Android Player Fitment & Audio Upgrade Guides',
+    title: `Voeux.Blog | ${totalBlogArticles} Indian Car Android Player Guides, Upcoming Cars & Fitment Troubleshooting`,
     description:
-      'Explore Voeux.Blog for accurate, model-specific Car Android Player fitment guides across 52 popular Indian cars — Hyundai Creta, Maruti Swift, Tata Nexon, Mahindra Thar, Kia Seltos, Honda City, Toyota Fortuner & more.',
+      'Explore Voeux.Blog for model-specific Car Android Player fitment guides across Indian cars, upcoming Indian car launches, and real-world aftermarket stereo, speaker, subwoofer & wiring troubleshooting guides.',
     keywords:
-      'Voeux Blog, car android player fitment guide India, best android stereo for Indian cars, Hyundai Creta android player, Maruti Swift android player, Mahindra Thar android player',
+      'Voeux Blog, car android player fitment guide India, upcoming cars in India android stereo, car stereo battery drain fix, reverse camera no signal fix, steering wheel control setup',
     image: '/images/voeux_x80_stereo.jpg',
     jsonLdList: [
       {
@@ -335,13 +344,16 @@ writeRoute(
         '@type': 'Blog',
         name: 'Voeux.Blog',
         url: `${SITE_URL}/blog`,
-        description: 'Official VOEUX® Car Android Player & Car Audio Fitment Blog for Indian Vehicles',
+        description: 'Official VOEUX® Car Android Player, Upcoming Indian Cars & Aftermarket Audio Troubleshooting Blog',
       },
     ],
     bodyHtml: `
       <p><strong>Voeux.Blog</strong></p>
-      <h1>Voeux.Blog — Car Android Player Fitment &amp; Upgrade Guides for India’s Top ${CAR_FITMENT_GUIDES.length} Cars</h1>
-      <p>Model-specific dashboard fitment details, plug-and-play coupler guides, and honest 9-inch vs 10.1-inch screen recommendations backed by VOEUX® 1-Year Domestic Warranty.</p>
+      <h1>Voeux.Blog — Car Android Player Fitment, Upcoming Indian Cars &amp; Audio Troubleshooting (${totalBlogArticles} Guides)</h1>
+      <p>Model-specific dashboard fitment details, upcoming Indian vehicle base-variant planning guides, and practical troubleshooting for aftermarket Android stereos, coaxial speakers, reverse cameras, and subwoofers.</p>
+      <h2>Aftermarket Stereo &amp; Speaker Troubleshooting Guides</h2>
+      <ul>${issueLinksHtml}</ul>
+      <h2>Indian Car &amp; Upcoming Launch Fitment Guides</h2>
       <ul>${carLinksHtml}</ul>
     `,
   })
@@ -349,10 +361,14 @@ writeRoute(
 count++;
 
 for (const guide of CAR_FITMENT_GUIDES) {
+  const headlineText = guide.isUpcoming
+    ? `Upcoming ${guide.carName} in India: Base Variant Android Player, Speakers & Audio Upgrade Guide`
+    : `Best Android Player for ${guide.carName}: Fitment, Screen Size & Buying Guide`;
+
   const articleLd = {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
-    headline: `Best Android Player for ${guide.carName}: Fitment, Screen Size & Buying Guide`,
+    headline: headlineText,
     description: guide.seoDescription,
     author: { '@type': 'Organization', name: 'VOEUX® Electronics' },
     publisher: {
@@ -361,8 +377,8 @@ for (const guide of CAR_FITMENT_GUIDES) {
       logo: { '@type': 'ImageObject', url: `${SITE_URL}/images/voeux_logo.png` },
     },
     mainEntityOfPage: `${SITE_URL}/car/${guide.slug}`,
-    datePublished: '2026-11-26',
-    dateModified: '2026-11-26',
+    datePublished: '2026-12-21',
+    dateModified: '2026-12-21',
   };
 
   const faqLd = {
@@ -409,20 +425,99 @@ for (const guide of CAR_FITMENT_GUIDES) {
       image: '/images/voeux_x80_stereo.jpg',
       jsonLdList: [articleLd, faqLd, breadcrumbLd],
       bodyHtml: `
-        <p><a href="/blog"><strong>Voeux.Blog</strong></a> · ${escapeHtml(guide.make)} · ${escapeHtml(guide.segment)}</p>
-        <h1>Best Android Player for ${escapeHtml(guide.carName)} (${escapeHtml(guide.recommendedSize)})</h1>
+        <p><a href="/blog"><strong>Voeux.Blog</strong></a> · ${guide.isUpcoming ? 'UPCOMING INDIA LAUNCH · ' : ''}${escapeHtml(guide.make)} · ${escapeHtml(guide.segment)}</p>
+        <h1>${escapeHtml(headlineText)}</h1>
         <p>${escapeHtml(guide.heroSummary)}</p>
-        <p><strong>Compatible Model Years:</strong> ${escapeHtml(guide.modelYears)} | <strong>Door Speakers:</strong> ${escapeHtml(guide.doorSpeakerSize)}</p>
-        <h2>How VOEUX® Upgrades Your ${escapeHtml(guide.carName)}</h2>
+        <p><strong>${guide.isUpcoming ? 'Expected Launch &amp; Trims' : 'Compatible Model Years'}:</strong> ${escapeHtml(guide.modelYears)} | <strong>Door Speakers:</strong> ${escapeHtml(guide.doorSpeakerSize)}</p>
+        <h2>${guide.isUpcoming ? `Planning an Audio Upgrade for ${escapeHtml(guide.carName)}` : `How VOEUX® Upgrades Your ${escapeHtml(guide.carName)}`}</h2>
         <p>${escapeHtml(guide.whyUpgrade)}</p>
         <ul>${guide.fitmentNotes.map((n) => `<li>${escapeHtml(n)}</li>`).join('')}</ul>
-        <h2>Top Recommended VOEUX® Android Car Players for ${escapeHtml(guide.carName)}</h2>
+        <h2>Recommended VOEUX® Upgrades for ${escapeHtml(guide.carName)}</h2>
         <ul>${recProductsHtml}</ul>
         <h2>Why Choose Official VOEUX® Electronics</h2>
         <ul>${reliabilityHtml}</ul>
         <h2>${escapeHtml(guide.carName)} Android Player FAQs</h2>
         ${faqsHtml}
-        <p><a href="/virtual-fit">Preview on Your ${escapeHtml(guide.carName)} Dashboard with VOEUX® Virtual Fit</a> | <a href="/blog">Browse All ${CAR_FITMENT_GUIDES.length} Car Guides on Voeux.Blog</a></p>
+        <p><a href="/virtual-fit">Preview on Your ${escapeHtml(guide.carName)} Dashboard with VOEUX® Virtual Fit</a> | <a href="/blog">Browse All ${totalBlogArticles} Articles on Voeux.Blog</a></p>
+      `,
+    })
+  );
+  count++;
+}
+
+// 4B. All 10 Voeux.Blog Aftermarket Fitment & Troubleshooting Articles (/blog/<slug>)
+for (const issue of FITMENT_ISSUE_BLOGS) {
+  const articleLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: issue.title,
+    description: issue.seoDescription,
+    author: { '@type': 'Organization', name: 'VOEUX® Electronics' },
+    publisher: {
+      '@type': 'Organization',
+      name: 'VOEUX® Electronics',
+      logo: { '@type': 'ImageObject', url: `${SITE_URL}/images/voeux_logo.png` },
+    },
+    mainEntityOfPage: `${SITE_URL}/blog/${issue.slug}`,
+    datePublished: '2026-12-21',
+    dateModified: '2026-12-21',
+  };
+
+  const faqLd = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: issue.faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  };
+
+  const breadcrumbLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+      { '@type': 'ListItem', position: 2, name: 'Voeux.Blog', item: `${SITE_URL}/blog` },
+      { '@type': 'ListItem', position: 3, name: issue.title, item: `${SITE_URL}/blog/${issue.slug}` },
+    ],
+  };
+
+  const recProductsHtml = (issue.recommendedProductIds || [])
+    .map((id) => PRODUCTS.find((p) => p.id === id))
+    .filter(Boolean)
+    .map((p) => `<li><a href="/product/${p.id}">${escapeHtml(p.name)}</a> — ₹${Number(p.price).toLocaleString('en-IN')}</li>`)
+    .join('');
+
+  const faqsHtml = issue.faqs
+    .map((f) => `<h3>${escapeHtml(f.q)}</h3><p>${escapeHtml(f.a)}</p>`)
+    .join('');
+
+  writeRoute(
+    `blog/${issue.slug}`,
+    buildRouteHtml({
+      routePath: `blog/${issue.slug}`,
+      title: issue.seoTitle,
+      description: issue.seoDescription,
+      keywords: issue.keywords,
+      image: '/images/voeux_x80_stereo.jpg',
+      jsonLdList: [articleLd, faqLd, breadcrumbLd],
+      bodyHtml: `
+        <p><a href="/blog"><strong>Voeux.Blog</strong></a> · Fitment &amp; Troubleshooting · ${escapeHtml(issue.topicTag)}</p>
+        <h1>${escapeHtml(issue.title)}</h1>
+        <p>${escapeHtml(issue.heroSummary)}</p>
+        <p><strong>Affected System:</strong> ${escapeHtml(issue.affectedSystem)} | <strong>Primary Cause:</strong> ${escapeHtml(issue.primaryCause)} | <strong>Fix:</strong> ${escapeHtml(issue.recommendedFix)}</p>
+        <h2>Why This Problem Happens</h2>
+        ${issue.rootCauseParagraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join('')}
+        <h2>${escapeHtml(issue.checklistTitle)}</h2>
+        <ol>${issue.checklistSteps.map((s) => `<li>${escapeHtml(s)}</li>`).join('')}</ol>
+        <h2>How VOEUX® Hardware Helps Prevent It</h2>
+        <ul>${issue.voeuxEngineeringPoints.map((pt) => `<li>${escapeHtml(pt)}</li>`).join('')}</ul>
+        <h2>Recommended VOEUX® Hardware</h2>
+        <ul>${recProductsHtml}</ul>
+        <h2>Frequently Asked Questions</h2>
+        ${faqsHtml}
+        <p><a href="/why-choose-voeux">See VOEUX® Internal PCB &amp; Speaker Engineering</a> | <a href="/virtual-fit">Try VOEUX® Virtual Fit</a> | <a href="/blog">Browse All ${totalBlogArticles} Articles on Voeux.Blog</a></p>
       `,
     })
   );
@@ -579,7 +674,7 @@ fs.writeFileSync(path.resolve(__dirname, '..', 'public', 'merchant-feed.xml'), m
 console.log(`✓ Generated Google Merchant Center XML feed with ${PRODUCTS.length} products (merchant-feed.xml)`);
 
 // 7. Auto-Generate Complete XML Sitemap (dist/sitemap.xml + public/sitemap.xml)
-const TODAY = '2026-11-26';
+const TODAY = '2026-12-21';
 const sitemapEntries = [];
 
 // Homepage
@@ -636,13 +731,23 @@ ${imgXml}
   </url>`);
 }
 
-// All 52 Voeux.Blog Car Fitment Articles
+// All Voeux.Blog Car & Upcoming Car Fitment Articles
 for (const guide of CAR_FITMENT_GUIDES) {
   sitemapEntries.push(`  <url>
     <loc>${SITE_URL}/car/${guide.slug}</loc>
     <lastmod>${TODAY}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
+  </url>`);
+}
+
+// All Voeux.Blog Aftermarket Fitment & Troubleshooting Articles
+for (const issue of FITMENT_ISSUE_BLOGS) {
+  sitemapEntries.push(`  <url>
+    <loc>${SITE_URL}/blog/${issue.slug}</loc>
+    <lastmod>${TODAY}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
   </url>`);
 }
 
@@ -667,5 +772,5 @@ ${sitemapEntries.join('\n')}
 
 fs.writeFileSync(path.join(DIST_DIR, 'sitemap.xml'), fullSitemapXml, 'utf-8');
 fs.writeFileSync(path.resolve(__dirname, '..', 'public', 'sitemap.xml'), fullSitemapXml, 'utf-8');
-console.log(`✓ Generated complete sitemap.xml with ${sitemapEntries.length} URLs (including ${CAR_FITMENT_GUIDES.length} Voeux.Blog car pages)`);
+console.log(`✓ Generated complete sitemap.xml with ${sitemapEntries.length} URLs (including ${CAR_FITMENT_GUIDES.length + FITMENT_ISSUE_BLOGS.length} Voeux.Blog pages)`);
 

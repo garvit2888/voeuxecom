@@ -964,47 +964,388 @@ const RAW_CAR_PROFILES = [
       'Duster owners love the SUV’s highway ride quality — upgrading the dated MediaNAV screen to a 9-inch VOEUX® QLED or Single Knob Piano brings Wireless CarPlay, Google Maps, and clear audio.',
     recommendedProductIds: ['voeux-carbon-black-ts7-4-64', 'voeux-single-knob-piano-4-64', 'voeux-x80-dual-knob'],
   },
+
+  // ================= 10 ADDITIONAL POPULAR INDIAN CAR MODELS =================
+  {
+    slug: 'mahindra-thar-roxx-android-player',
+    carName: 'Mahindra Thar ROXX (5-Door)',
+    make: 'Mahindra',
+    segment: '5-Door Lifestyle 4×4 SUV',
+    modelYears: '2024 – 2026 (MX1, MX3 Base & Mid Variants)',
+    recommendedSize: '10.1-Inch Dual Knob or 9-Inch QLED',
+    dashLayout: 'tall, commanding off-road dashboard with a prominent floating top infotainment housing above rugged HVAC controls',
+    couplerNote: 'Mahindra Canbus-compatible plug-and-play OEM socket harness',
+    doorSpeakerSize: '6.5-inch door & roof/pillar speaker mounts',
+    bestUpgradeReason:
+      'Thar ROXX MX1 buyers save lakhs choosing the base trim and upgrading the cabin with a VOEUX® 10.1-inch X80 Dual Knob or 9-inch Carbon Black TS7 QLED stereo, 460W 6.5-inch coaxial speakers, and a 10-inch underseat subwoofer for trail-ready navigation, Wireless CarPlay, and AHD reverse camera visibility.',
+    recommendedProductIds: ['voeux-x80-dual-knob', 'voeux-carbon-black-ts7-4-64', 'voeux-svx-und001-underseat-subwoofer'],
+  },
+  {
+    slug: 'skoda-kylaq-android-player',
+    carName: 'Skoda Kylaq',
+    make: 'Skoda',
+    segment: 'Sub-4m Turbo Compact SUV',
+    modelYears: '2025 – 2026 (Classic & Signature Variants)',
+    recommendedSize: '9-Inch QLED or 10.1-Inch Dual Knob',
+    dashLayout: 'clean European horizontal dashboard with a floating center infotainment binnacle above hexagonal air vents',
+    couplerNote: 'Skoda/VW Quadlock Canbus plug-and-play wiring harness',
+    doorSpeakerSize: '6.5-inch front & rear door mounts',
+    bestUpgradeReason:
+      'The high-value Skoda Kylaq Classic base trim ships without a factory touchscreen infotainment unit. Fitting a VOEUX® 9-inch QLED TS7 or 10.1-inch X80 Dual Knob with a Quadlock coupler unlocks Wireless Apple CarPlay, Android Auto, AHD reverse parking guidance, and 4×50W MOSFET sound without cutting a single factory wire.',
+    recommendedProductIds: ['voeux-carbon-black-ts7-4-64', 'voeux-x80-dual-knob', 'voeux-svx005-6-5inch-speakers'],
+  },
+  {
+    slug: 'kia-syros-android-player',
+    carName: 'Kia Syros',
+    make: 'Kia',
+    segment: 'Premium Tall-Boy Compact SUV',
+    modelYears: '2025 – 2026 (HTK, HTK(O) Entry Variants)',
+    recommendedSize: '10.1-Inch Dual Knob or 9-Inch QLED',
+    dashLayout: 'wide modern wraparound cockpit console engineered for wide-format driver visibility',
+    couplerNote: 'Kia/Hyundai OEM plug-and-play coupler retaining steering wheel audio keys',
+    doorSpeakerSize: '6.5-inch door speaker mounts',
+    bestUpgradeReason:
+      'Kia Syros base-to-top upgraders pair VOEUX® 4GB+64GB QLED Android infotainment or VE-CS606PT2 460W 6.5-inch coaxial door speakers and our slim 10-inch underseat subwoofer to get deep, concert-grade cabin audio at a fraction of top-trim dealership pricing.',
+    recommendedProductIds: ['voeux-x80-dual-knob', 'voeux-svx005-6-5inch-speakers', 'voeux-svx-und001-underseat-subwoofer'],
+  },
+  {
+    slug: 'toyota-innova-hycross-android-player',
+    carName: 'Toyota Innova Hycross',
+    make: 'Toyota',
+    segment: 'Full-Size Premium Family MPV',
+    modelYears: '2023 – 2026 (G-SLF & GX Petrol / Hybrid Trims)',
+    recommendedSize: '10.1-Inch Dual Knob or 9-Inch QLED',
+    dashLayout: 'elevated floating center dashboard shelf above the dash-mounted gear selector',
+    couplerNote: 'Toyota plug-and-play multi-pin socket harness preserving steering controls',
+    doorSpeakerSize: '6.5-inch front & rear door panels',
+    bestUpgradeReason:
+      'Innova Hycross G-SLF fleet and family buyers receive an empty infotainment housing from the factory, while GX trims carry basic audio. Installing a 10.1-inch VOEUX® X80 Dual Knob or 9-inch TS7 QLED brings Wireless CarPlay, split-screen Google Maps, and crisp AHD reverse camera assistance for the large 3-row body.',
+    recommendedProductIds: ['voeux-x80-dual-knob', 'voeux-carbon-black-ts7-4-64', 'voeux-svx005-6-5inch-speakers'],
+  },
+  {
+    slug: 'mahindra-scorpio-classic-android-player',
+    carName: 'Mahindra Scorpio Classic (S & S11)',
+    make: 'Mahindra',
+    segment: 'Iconic Ladder-Frame 7/9-Seater SUV',
+    modelYears: '2014 – 2026 (Scorpio S2, S4, S5, S7, S9 & Scorpio Classic S / S11)',
+    recommendedSize: '9-Inch QLED or Single Knob Piano',
+    dashLayout: 'upright vertical center stack flanked by tall AC vents designed for a flush 9-inch Scorpio fascia frame',
+    couplerNote: 'Mahindra 16-pin / ISO plug-and-play wiring coupler',
+    doorSpeakerSize: '6-inch / 6.5-inch door speaker mounts',
+    bestUpgradeReason:
+      'The Mahindra Scorpio Classic S base variant remains one of India’s highest-selling aftermarket upgrade SUVs. A 9-inch VOEUX® Carbon Black TS7 QLED or Single Knob Piano stereo fits flush into the vertical console, adding Wireless CarPlay, Android Auto, night-vision AHD reverse camera safety, and punchy MOSFET output.',
+    recommendedProductIds: ['voeux-carbon-black-ts7-4-64', 'voeux-single-knob-piano-4-64', 'bundle-ts7-4-speakers-frame'],
+  },
+  {
+    slug: 'mahindra-bolero-neo-android-player',
+    carName: 'Mahindra Bolero Neo & Bolero Neo+',
+    make: 'Mahindra',
+    segment: '7-Seater & 9-Seater Tough Utility SUV',
+    modelYears: '2015 – 2026 (TUV300, Bolero Neo N4/N8/N10 & Neo+ P4/P10)',
+    recommendedSize: '9-Inch QLED Touchscreen',
+    dashLayout: 'hexagonal twin-pod center fascia that accepts a dedicated 9-inch Bolero Neo ABS frame cleanly',
+    couplerNote: 'Mahindra plug-and-play wiring harness with zero wire cutting',
+    doorSpeakerSize: '6-inch / 6.5-inch door speaker bays',
+    bestUpgradeReason:
+      'Bolero Neo N4 and Neo+ P4 trims ship without a touchscreen display. Upgrading to a 9-inch VOEUX® QLED TS7 (4GB+64GB) gives highway and rural drivers reliable offline/online Google Maps, hands-free Bluetooth 5.0 calls, Wireless CarPlay, and clear reverse parking assistance.',
+    recommendedProductIds: ['voeux-carbon-black-ts7-4-64', 'voeux-single-knob-piano-4-64', 'voeux-svx005-6-5inch-speakers'],
+  },
+  {
+    slug: 'hyundai-i10-xcent-android-player',
+    carName: 'Hyundai i10 & Hyundai Xcent',
+    make: 'Hyundai',
+    segment: 'Classic City Hatchback & Compact Sedan',
+    modelYears: '2008 – 2020 (i10 Era/Magna/Sportz/Asta, Grand i10 & Xcent Base/S/SX)',
+    recommendedSize: '9-Inch QLED Touchscreen',
+    dashLayout: 'well-proportioned central Double-DIN fascia with dedicated 9-inch OEM-finish adapter frames readily available across India',
+    couplerNote: 'Hyundai ISO plug-and-play coupler retaining steering wheel audio keys',
+    doorSpeakerSize: '6-inch / 6.5-inch door mounts',
+    bestUpgradeReason:
+      'Lakhs of dependable Hyundai i10 and Xcent cars remain daily family commuters across India, held back only by old CD/USB button stereos. A 9-inch VOEUX® Carbon Black TS7 QLED instantly modernizes the cabin with Wireless Apple CarPlay, Android Auto, live traffic maps, and AHD reverse camera support.',
+    recommendedProductIds: ['voeux-carbon-black-ts7-4-64', 'voeux-single-knob-piano-4-64', 'bundle-ts7-4-speakers-frame'],
+  },
+  {
+    slug: 'maruti-ritz-sx4-android-player',
+    carName: 'Maruti Suzuki Ritz & SX4',
+    make: 'Maruti Suzuki',
+    segment: 'Tall Hatchback & Mid-Size Sedan',
+    modelYears: '2007 – 2017 (Ritz LXi/VXi/ZXi/VDi & SX4 VXi/ZXi/ZDi)',
+    recommendedSize: '9-Inch QLED Touchscreen',
+    dashLayout: 'classic wide Maruti Double-DIN center stack that converts seamlessly to a flush 9-inch QLED fascia panel',
+    couplerNote: 'standard Suzuki 20-pin plug-and-play coupler with steering control support on ZXi/ZDi',
+    doorSpeakerSize: '6.5-inch front & rear door panels',
+    bestUpgradeReason:
+      'Well-maintained Maruti Ritz and SX4 owners keep their cars for years thanks to bulletproof engines. Replacing the factory Nippon 2-DIN radio with a 4GB+64GB VOEUX® 9-inch QLED stereo and 6.5-inch coaxial speakers brings 2026 connectivity — Wireless CarPlay, Android Auto, Bluetooth 5.0, and reverse camera clarity.',
+    recommendedProductIds: ['voeux-carbon-black-ts7-4-64', 'voeux-svx005-6-5inch-speakers', 'bundle-ts7-4-speakers-frame'],
+  },
+  {
+    slug: 'nissan-terrano-sunny-micra-android-player',
+    carName: 'Nissan Terrano, Sunny & Micra',
+    make: 'Nissan',
+    segment: 'SUV, Spacious Sedan & City Hatchback',
+    modelYears: '2010 – 2020 (XE, XL, XV Variants)',
+    recommendedSize: '9-Inch QLED or Single Knob Piano',
+    dashLayout: 'clean recessed Double-DIN console compatible with dedicated 9-inch Nissan fascia trim kits',
+    couplerNote: 'Nissan ISO plug-and-play wiring adapter',
+    doorSpeakerSize: '6.5-inch door speaker mounts',
+    bestUpgradeReason:
+      'Nissan Terrano, Sunny, and Micra cabins originally shipped with basic monochrome Bluetooth units. Upgrading to a 9-inch VOEUX® TS7 QLED or Single Knob Piano stereo adds Wireless Apple CarPlay, Android Auto, turn-by-turn Google Maps, and an AHD night-vision reverse camera.',
+    recommendedProductIds: ['voeux-carbon-black-ts7-4-64', 'voeux-single-knob-piano-4-64', 'voeux-svx005-6-5inch-speakers'],
+  },
+  {
+    slug: 'chevrolet-beat-cruze-tavera-android-player',
+    carName: 'Chevrolet Beat, Cruze & Tavera',
+    make: 'Chevrolet',
+    segment: 'Hatchback, Executive Diesel Sedan & MPV',
+    modelYears: '2008 – 2017 (LS, LT, LTZ Variants)',
+    recommendedSize: '9-Inch QLED Touchscreen',
+    dashLayout: 'modular center console supported by custom 9-inch ABS fascia frames for Beat, Cruze, and Tavera dashboards',
+    couplerNote: 'Chevrolet ISO / Canbus plug-and-play wiring harness',
+    doorSpeakerSize: '6-inch / 6.5-inch door & rear parcel mounts',
+    bestUpgradeReason:
+      'Enthusiast-owned Chevrolet Cruze sedans, Beat city hatchbacks, and high-mileage Tavera MPVs get a complete cabin revival with a 4GB+64GB VOEUX® QLED Android Player, adding Wireless CarPlay, Android Auto, DSP audio tuning, and crisp reverse parking camera visibility.',
+    recommendedProductIds: ['voeux-carbon-black-ts7-4-64', 'voeux-x80-dual-knob', 'voeux-svx005-6-5inch-speakers'],
+  },
+
+  // ================= 10 UPCOMING CAR MODELS IN INDIA (HIGH-SEARCH BUYER PLANNING GUIDES) =================
+  {
+    slug: 'upcoming-tata-sierra-android-player-guide',
+    isUpcoming: true,
+    carName: 'Tata Sierra (ICE & EV)',
+    make: 'Tata Motors',
+    segment: 'Upcoming Iconic Mid-Size SUV',
+    modelYears: 'Upcoming India Launch (Expected Smart / Pure Entry & Mid Trims)',
+    recommendedSize: '10.1-Inch Dual Knob or 9-Inch QLED + 6.5" Coaxial Audio',
+    dashLayout: 'modern horizontal panoramic SUV dashboard where entry Smart/Pure trims in Tata’s lineup typically omit the large top-trim infotainment screen or ship with fewer speakers',
+    couplerNote: 'Tata Canbus-compatible plug-and-play coupler harness (zero OEM wire cutting)',
+    doorSpeakerSize: '6.5-inch front & rear door speaker bays',
+    bestUpgradeReason:
+      'Just like Tata Harrier, Safari, and Curvv Smart base variants, value-focused buyers eyeing the upcoming Tata Sierra base trims can plan a clean plug-and-play cabin upgrade — pairing a genuine 4GB+64GB VOEUX® QLED Android Player (once model-specific fascia bezels arrive), 460W VE-CS606PT2 6.5-inch coaxial door speakers, and our 10-inch slim underseat subwoofer.',
+    recommendedProductIds: ['voeux-x80-dual-knob', 'voeux-svx005-6-5inch-speakers', 'voeux-svx-und001-underseat-subwoofer'],
+  },
+  {
+    slug: 'upcoming-new-renault-duster-india-android-player',
+    isUpcoming: true,
+    carName: 'Next-Gen Renault Duster',
+    make: 'Renault',
+    segment: 'Upcoming Mid-Size Rugged SUV',
+    modelYears: 'Upcoming India Return (Expected RXE / RXL Entry Variants)',
+    recommendedSize: '10.1-Inch Dual Knob or 9-Inch QLED Touchscreen',
+    dashLayout: 'driver-angled hexagonal SUV cockpit with an elevated floating infotainment mount above physical climate switches',
+    couplerNote: 'Renault ISO / Canbus plug-and-play coupler retaining steering column audio controls',
+    doorSpeakerSize: '6.5-inch front & rear door mounts',
+    bestUpgradeReason:
+      'The return of the all-new Renault Duster is one of India’s most searched SUV launches. Buyers planning to pick up the entry RXE/RXL petrol variant can save substantially over top trims and equip a VOEUX® 10.1-inch X80 Dual Knob or 9-inch TS7 QLED stereo with Wireless CarPlay, Android Auto, AHD reverse camera, and 460W coaxial door speakers.',
+    recommendedProductIds: ['voeux-x80-dual-knob', 'voeux-carbon-black-ts7-4-64', 'bundle-x80-4-speakers-frame'],
+  },
+  {
+    slug: 'upcoming-maruti-e-vitara-audio-upgrade-guide',
+    isUpcoming: true,
+    carName: 'Maruti Suzuki e-Vitara',
+    make: 'Maruti Suzuki',
+    segment: 'Upcoming Born-Electric Mid-Size SUV',
+    modelYears: 'Upcoming India Launch (Expected Delta / Zeta / Alpha Trims)',
+    recommendedSize: 'High-Sensitivity 6.5" Coaxial Speakers & Slim Underseat Subwoofer',
+    dashLayout: 'integrated dual-deck EV cockpit where ultra-quiet electric cabin acoustics make door speaker clarity and tight low-end bass stand out dramatically',
+    couplerNote: 'plug-and-play speaker & low-current signal integration respecting EV 12V accessory limits',
+    doorSpeakerSize: '6.5-inch front & rear door speaker mounts',
+    bestUpgradeReason:
+      'Because electric SUVs like the upcoming Maruti Suzuki e-Vitara have zero engine noise, thin factory paper-cone speakers are immediately noticeable. Upgrading door bays with high-efficiency 93 dB VOEUX® VE-CS606PT2 6.5-inch coaxial speakers (which draw minimal power while delivering crisp vocals and mid-bass) is the smartest EV audio upgrade.',
+    recommendedProductIds: ['voeux-svx005-6-5inch-speakers', 'voeux-svx-und001-underseat-subwoofer', 'voeux-carbon-black-ts7-4-64'],
+  },
+  {
+    slug: 'upcoming-hyundai-venue-next-gen-android-player',
+    isUpcoming: true,
+    carName: 'Next-Gen Hyundai Venue',
+    make: 'Hyundai',
+    segment: 'Upcoming Next-Generation Sub-4m SUV',
+    modelYears: 'Upcoming India Generation Update (Expected E & S Base Variants)',
+    recommendedSize: '9-Inch QLED or 10.1-Inch Dual Knob Stereo',
+    dashLayout: 'redesigned upright sub-4m SUV center fascia where Hyundai’s entry E variant traditionally ships with a blank infotainment provision',
+    couplerNote: 'Hyundai OEM plug-and-play socket coupler with steering audio button support',
+    doorSpeakerSize: '6.5-inch front & rear door mounts',
+    bestUpgradeReason:
+      'Hyundai Venue E base-model buyers have historically been among India’s biggest adopters of aftermarket Android stereos. For the upcoming next-gen Venue E/S trims, a VOEUX® 9-inch Carbon Black TS7 QLED or 10.1-inch X80 Dual Knob + 4 speakers combo delivers Wireless CarPlay, Android Auto, and AHD reverse parking safety with zero wire cutting.',
+    recommendedProductIds: ['voeux-carbon-black-ts7-4-64', 'voeux-x80-dual-knob', 'bundle-ts7-4-speakers-frame'],
+  },
+  {
+    slug: 'upcoming-kia-carens-facelift-clavis-android-player',
+    isUpcoming: true,
+    carName: 'Kia Carens Facelift & Kia Clavis',
+    make: 'Kia',
+    segment: 'Upcoming 3-Row Family MPV & Crossover',
+    modelYears: 'Upcoming India Launch (Expected Premium / HTE Base Variants)',
+    recommendedSize: '10.1-Inch Dual Knob or 9-Inch QLED Touchscreen',
+    dashLayout: 'expansive wraparound family MPV dashboard where entry HTE/Premium trims omit the factory touchscreen unit',
+    couplerNote: 'Kia/Hyundai plug-and-play wiring coupler preserving factory warranty integrity',
+    doorSpeakerSize: '6.5-inch front & middle-row door mounts',
+    bestUpgradeReason:
+      '3-row family buyers choosing the base variant of the upcoming Kia Carens Facelift or Clavis can add complete highway entertainment — Wireless Apple CarPlay, Android Auto, split-screen Google Maps, AHD rear camera assistance, and 4 high-bass VOEUX® coaxial speakers — via a clean plug-and-play upgrade.',
+    recommendedProductIds: ['voeux-x80-dual-knob', 'bundle-x80-4-speakers-frame', 'voeux-svx005-6-5inch-speakers'],
+  },
+  {
+    slug: 'upcoming-maruti-compact-mpv-fronx-hybrid-android-player',
+    isUpcoming: true,
+    carName: 'Maruti Compact MPV (YDB) & Fronx Hybrid',
+    make: 'Maruti Suzuki',
+    segment: 'Upcoming Sub-4m Family MPV & Hybrid Crossover',
+    modelYears: 'Upcoming India Lineup (Expected Sigma & Delta Base Trims)',
+    recommendedSize: '9-Inch QLED Touchscreen',
+    dashLayout: 'floating central infotainment housing consistent with Maruti NEXA Sigma/Delta dashboard architecture',
+    couplerNote: 'standard Suzuki plug-and-play wiring coupler with zero wire splicing',
+    doorSpeakerSize: '6.5-inch door speaker mounts',
+    bestUpgradeReason:
+      'Maruti’s Sigma base variants across NEXA models skip the factory touchscreen to keep ex-showroom prices aggressive. Buyers waiting for the upcoming Maruti Compact MPV or Fronx Hybrid Sigma trim can install a 9-inch VOEUX® Carbon Black TS7 QLED stereo and 6.5-inch coaxial speakers for full Wireless CarPlay & Android Auto.',
+    recommendedProductIds: ['voeux-carbon-black-ts7-4-64', 'voeux-svx005-6-5inch-speakers', 'bundle-ts7-4-speakers-frame'],
+  },
+  {
+    slug: 'upcoming-mahindra-xuv-3xo-ev-audio-upgrade-guide',
+    isUpcoming: true,
+    carName: 'Mahindra XUV 3XO EV',
+    make: 'Mahindra',
+    segment: 'Upcoming Sub-4m Electric SUV',
+    modelYears: 'Upcoming India Launch (Expected Entry & Mid EV Variants)',
+    recommendedSize: '9-Inch / 10.1-Inch QLED & 93 dB High-Sensitivity 6.5" Speakers',
+    dashLayout: 'modern floating center display layout shared with the XUV 3XO platform alongside 6.5-inch acoustic door cavities',
+    couplerNote: 'Mahindra plug-and-play coupler harness with non-invasive installation',
+    doorSpeakerSize: '6.5-inch front & rear door panels',
+    bestUpgradeReason:
+      'Entry trims on upcoming compact EVs like the Mahindra XUV 3XO EV often scale back speaker count and audio staging. High-sensitivity (93 dB) VOEUX® VE-CS606PT2 6.5-inch Dual Voice Coil coaxial speakers deliver rich, distortion-free bass and vocals in a silent EV cabin without needing a power-hungry external multi-channel amp.',
+    recommendedProductIds: ['voeux-svx005-6-5inch-speakers', 'voeux-x80-dual-knob', 'voeux-carbon-black-ts7-4-64'],
+  },
+  {
+    slug: 'upcoming-nissan-midsize-suv-india-android-player',
+    isUpcoming: true,
+    carName: 'Nissan New Mid-Size SUV (CMF-B India)',
+    make: 'Nissan',
+    segment: 'Upcoming C-Segment Family SUV',
+    modelYears: 'Upcoming India Launch (Expected XE & XL Base Variants)',
+    recommendedSize: '10.1-Inch Dual Knob or 9-Inch QLED',
+    dashLayout: 'muscular horizontal SUV dashboard with an elevated central display housing for clear highway sightlines',
+    couplerNote: 'Nissan ISO / Canbus plug-and-play wiring harness',
+    doorSpeakerSize: '6.5-inch front & rear door bays',
+    bestUpgradeReason:
+      'Just as Nissan Magnite XE buyers love upgrading their base SUV with an aftermarket QLED stereo, buyers awaiting Nissan’s upcoming mid-size India SUV will be able to equip base XE/XL trims with a 10.1-inch VOEUX® X80 Dual Knob stereo, Wireless CarPlay, AHD reverse camera, and 4 coaxial door speakers.',
+    recommendedProductIds: ['voeux-x80-dual-knob', 'voeux-carbon-black-ts7-4-64', 'bundle-x80-4-speakers-frame'],
+  },
+  {
+    slug: 'upcoming-tata-punch-facelift-android-player-guide',
+    isUpcoming: true,
+    carName: 'Tata Punch Facelift',
+    make: 'Tata Motors',
+    segment: 'Upcoming Refreshed Micro-SUV',
+    modelYears: 'Upcoming India Facelift (Expected Pure & Adventure Entry Variants)',
+    recommendedSize: '9-Inch QLED or 10.1-Inch Dual Knob Stereo',
+    dashLayout: 'freestanding top-center floating infotainment bay where Tata Pure base trims ship without a factory screen',
+    couplerNote: 'Tata plug-and-play OEM socket coupler with zero wire cutting',
+    doorSpeakerSize: '6.5-inch front & rear door mounts',
+    bestUpgradeReason:
+      'Tata Punch Pure is one of India’s #1 cars for day-one Android stereo installations. With the upcoming Tata Punch ICE facelift continuing Tata’s value-packed Pure trim strategy, pairing a VOEUX® 9-inch Carbon Black TS7 QLED or 10.1-inch X80 Dual Knob with 4 coaxial speakers remains the highest-value cabin upgrade.',
+    recommendedProductIds: ['voeux-carbon-black-ts7-4-64', 'voeux-x80-dual-knob', 'bundle-ts7-4-speakers-frame'],
+  },
+  {
+    slug: 'upcoming-toyota-7-seater-hyryder-urban-cruiser-ev-audio',
+    isUpcoming: true,
+    carName: 'Toyota 7-Seater Hyryder & Urban Cruiser EV',
+    make: 'Toyota',
+    segment: 'Upcoming 3-Row Hybrid & Electric SUVs',
+    modelYears: 'Upcoming India Lineup (Expected E / S Entry & Mid Variants)',
+    recommendedSize: '10.1-Inch Dual Knob / 9-Inch QLED & 6.5" Coaxial Speakers',
+    dashLayout: 'layered soft-touch SUV dashboard where Toyota E base trims typically ship ready for a 9-inch or 10.1-inch floating fascia upgrade',
+    couplerNote: 'Toyota/Suzuki plug-and-play coupler harness preserving factory wiring',
+    doorSpeakerSize: '6.5-inch front & rear door speaker mounts',
+    bestUpgradeReason:
+      'Buyers researching Toyota’s upcoming 3-row Hyryder and Urban Cruiser EV can upgrade entry variants cleanly using VOEUX® 4GB+64GB QLED infotainment (for non-screen base trims), high-sensitivity 460W 6.5-inch coaxial door speakers, and our ultra-slim 6.8 cm underseat subwoofer for full 3-row soundstage depth.',
+    recommendedProductIds: ['voeux-x80-dual-knob', 'voeux-svx005-6-5inch-speakers', 'voeux-svx-und001-underseat-subwoofer'],
+  },
 ];
 
 // Expand each car profile into a full, richly structured Voeux.Blog article
-export const CAR_FITMENT_GUIDES = RAW_CAR_PROFILES.map((c) => ({
-  ...c,
-  seoTitle: `Best Android Player for ${c.carName} (${c.recommendedSize}, Wireless CarPlay) | Voeux.Blog`,
-  seoDescription: `Complete Voeux.Blog fitment & buying guide for ${c.carName} (${c.modelYears}). Upgrade to a VOEUX® 9" QLED TS7 or 10.1" X80 Dual Knob Android Car Player (4GB+64GB) with Wireless Apple CarPlay, Android Auto & 1-Year Domestic Warranty.`,
-  keywords: `android player for ${c.carName}, ${c.carName} car stereo, ${c.carName} android player price India, best car android player for ${c.carName}, ${c.make} android car stereo, VOEUX ${c.carName}`,
-  heroSummary: `Looking to upgrade your ${c.carName} (${c.segment}) infotainment system? The ${c.carName} features a ${c.dashLayout}, making it an ideal match for a VOEUX® ${c.recommendedSize} Android Car Player using a ${c.couplerNote} with zero wire cutting.`,
-  fitmentNotes: [
-    `Uses a ${c.couplerNote} — plug-and-play installation with zero cutting of original ${c.make} wiring.`,
-    `Supports steering wheel audio & call controls on equipped ${c.carName} variants.`,
-    `Supports AHD night-vision reverse parking cameras for safer city & highway parking.`,
-    `Compatible with ${c.doorSpeakerSize} — pair with VOEUX® VE-CS606 (6") or VE-CS606PT2 (6.5") coaxial speakers and our 10" underseat subwoofer for a complete cabin audio upgrade.`,
-  ],
-  whyUpgrade: c.bestUpgradeReason,
-  brandReliability: [
-    '1-Year Domestic Warranty on manufacturing defects across every official VOEUX® Car Android Player, Speaker, Subwoofer, and Amplifier — backed by online registration at voeuxtechnologies.in/warranty.',
-    'Transparent, verified hardware specifications: genuine 4GB RAM + 64GB storage, Wireless Apple CarPlay & Android Auto, MOSFET 50W×4 amplification, and 4V RCA pre-amp outputs.',
-    'Direct-from-brand official store (plus verified presence on Flipkart) with Pan-India delivery and dedicated pre-purchase visualization through VOEUX® Virtual Fit.',
-    'Designed for Indian driving conditions with bright QLED/IPS daylight-readable displays and optional tactile Dual Rotary Knobs & Piano Buttons for safe, eyes-on-the-road control.',
-  ],
-  faqs: [
-    {
-      q: `Which VOEUX® Android Player size fits the ${c.carName} best?`,
-      a: `For the ${c.carName} (${c.modelYears}), we recommend ${c.recommendedSize}. Choose the 9-inch Carbon Black TS7 QLED for a clean flush OEM look, or the 10.1-inch X80 Diamond Dual Knob if you want a larger screen with physical rotary knobs.`,
-    },
-    {
-      q: `Does installing a VOEUX® Android Player in ${c.carName} require cutting original wires?`,
-      a: `No. Using a ${c.couplerNote} and a ${c.carName}-compatible Double-DIN fascia frame, installation is plug-and-play and completely reversible.`,
-    },
-    {
-      q: `Will Wireless Apple CarPlay and Android Auto work in my ${c.carName}?`,
-      a: `Yes. VOEUX® 4GB+64GB Android Car Players support Wireless Apple CarPlay, Android Auto, Google Maps, Bluetooth hands-free calling, Wi-Fi streaming, and steering wheel controls.`,
-    },
-    {
-      q: `Can I see how a 9-inch or 10.1-inch VOEUX® player looks on my ${c.carName} dashboard before buying?`,
-      a: `Yes! Open VOEUX® Virtual Fit, upload a front-view photo of your ${c.carName} dashboard with the steering wheel visible, and preview the exact 9" TS7 or 10.1" X80 unit installed to true physical scale.`,
-    },
-  ],
-}));
+export const CAR_FITMENT_GUIDES = RAW_CAR_PROFILES.map((c) => {
+  const isUpcoming = Boolean(c.isUpcoming);
+
+  if (isUpcoming) {
+    return {
+      ...c,
+      isUpcoming: true,
+      seoTitle: `Upcoming ${c.carName} India: Base Variant Android Player & Car Audio Upgrade Guide | Voeux.Blog`,
+      seoDescription: `Planning to buy the upcoming ${c.carName} in India? Read Voeux.Blog's factual base-to-top Android Car Player, plug-and-play coupler, 6.5" coaxial door speaker & underseat subwoofer planning guide backed by VOEUX® 1-Year Domestic Warranty.`,
+      keywords: `upcoming ${c.carName} android player, ${c.carName} base model touchscreen upgrade, ${c.carName} music system price India, ${c.carName} car speakers upgrade, upcoming Indian cars car stereo, VOEUX ${c.carName}`,
+      heroSummary: `Researching the upcoming ${c.carName} (${c.segment}) in India? Across Indian launches, entry and base variants frequently omit touchscreen infotainment or ship with basic 2-speaker audio. Here is an honest, factual planning guide on upgrading with VOEUX® plug-and-play Android Car Players, high-sensitivity coaxial speakers, and underseat bass without cutting factory wires.`,
+      fitmentNotes: [
+        `Designed around ${c.couplerNote} once vehicle-specific fascia frames and couplers become available post-launch — avoiding any splicing of original ${c.make} wiring.`,
+        `Expected ${c.doorSpeakerSize} allow straightforward acoustic upgrades with VOEUX® VE-CS606PT2 (6.5", 460W Peak, 93 dB sensitivity) coaxial speakers.`,
+        `For longer SUV/MPV cabins, the ultra-slim 6.8 cm VOEUX® SVX-UND001 10-inch powered underseat subwoofer adds deep 120W RMS bass without taking up boot space.`,
+        `Once your vehicle arrives, upload a front-view photo of the dashboard to VOEUX® Virtual Fit to compare 9-inch vs 10.1-inch screen proportions before ordering.`,
+      ],
+      whyUpgrade: c.bestUpgradeReason,
+      brandReliability: [
+        '1-Year Domestic Warranty on manufacturing defects across every official VOEUX® Car Android Player, Speaker, Subwoofer, and Amplifier — registered online at voeuxtechnologies.in/warranty.',
+        'Automotive-grade internal engineering: multi-layer PCB with genuine 4GB LPDDR RAM + 64GB storage, dedicated DSP audio chip, AHD video decoder IC, and PMIC surge/thermal protection.',
+        'Transparent specifications with zero fake RAM claims — Wireless Apple CarPlay, Android Auto, MOSFET 50W×4 output, and 4V RCA pre-outs.',
+        'Direct official store with Pan-India delivery, verified Flipkart presence, and free pre-purchase dashboard visualization via VOEUX® Virtual Fit.',
+      ],
+      faqs: [
+        {
+          q: `Will base variants of the upcoming ${c.carName} support an aftermarket VOEUX® Android Player?`,
+          a: `Entry trims in India that ship without an integrated vehicle-HVAC screen (such as blank 2-DIN or floating base housings) accept universal Double-DIN VOEUX® 9-inch or 10.1-inch Android Players as soon as model-specific ABS fascia frames and plug-and-play couplers arrive after launch.`,
+        },
+        {
+          q: `What if my upcoming ${c.carName} variant already comes with a factory touchscreen?`,
+          a: `If you choose a mid or top trim that already includes an OEM screen, the highest-impact upgrade is replacing stock paper-cone door speakers with VOEUX® VE-CS606PT2 6.5-inch (460W, 93 dB) coaxial speakers and adding the VOEUX® SVX-UND001 10-inch powered underseat subwoofer.`,
+        },
+        {
+          q: `Does a coupler-to-coupler audio upgrade require cutting original ${c.make} wires?`,
+          a: `No. Using a vehicle-matched plug-and-play wiring coupler and speaker harness adapters keeps the factory wiring loom untouched and completely reversible.`,
+        },
+        {
+          q: `How can I preview a 9-inch or 10.1-inch VOEUX® player on my dashboard after taking delivery?`,
+          a: `Open VOEUX® Virtual Fit on your phone or laptop, upload a straight front-view photo of your dashboard with the steering wheel visible, and preview the exact 9" TS7 or 10.1" X80 unit to real physical scale.`,
+        },
+      ],
+    };
+  }
+
+  return {
+    ...c,
+    isUpcoming: false,
+    seoTitle: `Best Android Player for ${c.carName} (${c.recommendedSize}, Wireless CarPlay) | Voeux.Blog`,
+    seoDescription: `Complete Voeux.Blog fitment & buying guide for ${c.carName} (${c.modelYears}). Upgrade to a VOEUX® 9" QLED TS7 or 10.1" X80 Dual Knob Android Car Player (4GB+64GB) with Wireless Apple CarPlay, Android Auto & 1-Year Domestic Warranty.`,
+    keywords: `android player for ${c.carName}, ${c.carName} car stereo, ${c.carName} android player price India, best car android player for ${c.carName}, ${c.make} android car stereo, VOEUX ${c.carName}`,
+    heroSummary: `Looking to upgrade your ${c.carName} (${c.segment}) infotainment system? The ${c.carName} features a ${c.dashLayout}, making it an ideal match for a VOEUX® ${c.recommendedSize} Android Car Player using a ${c.couplerNote} with zero wire cutting.`,
+    fitmentNotes: [
+      `Uses a ${c.couplerNote} — plug-and-play installation with zero cutting of original ${c.make} wiring.`,
+      `Supports steering wheel audio & call controls on equipped ${c.carName} variants.`,
+      `Supports AHD night-vision reverse parking cameras for safer city & highway parking.`,
+      `Compatible with ${c.doorSpeakerSize} — pair with VOEUX® VE-CS606 (6") or VE-CS606PT2 (6.5") coaxial speakers and our 10" underseat subwoofer for a complete cabin audio upgrade.`,
+    ],
+    whyUpgrade: c.bestUpgradeReason,
+    brandReliability: [
+      '1-Year Domestic Warranty on manufacturing defects across every official VOEUX® Car Android Player, Speaker, Subwoofer, and Amplifier — backed by online registration at voeuxtechnologies.in/warranty.',
+      'Transparent, verified hardware specifications: genuine 4GB RAM + 64GB storage, Wireless Apple CarPlay & Android Auto, MOSFET 50W×4 amplification, and 4V RCA pre-amp outputs.',
+      'Direct-from-brand official store (plus verified presence on Flipkart) with Pan-India delivery and dedicated pre-purchase visualization through VOEUX® Virtual Fit.',
+      'Designed for Indian driving conditions with bright QLED/IPS daylight-readable displays and optional tactile Dual Rotary Knobs & Piano Buttons for safe, eyes-on-the-road control.',
+    ],
+    faqs: [
+      {
+        q: `Which VOEUX® Android Player size fits the ${c.carName} best?`,
+        a: `For the ${c.carName} (${c.modelYears}), we recommend ${c.recommendedSize}. Choose the 9-inch Carbon Black TS7 QLED for a clean flush OEM look, or the 10.1-inch X80 Diamond Dual Knob if you want a larger screen with physical rotary knobs.`,
+      },
+      {
+        q: `Does installing a VOEUX® Android Player in ${c.carName} require cutting original wires?`,
+        a: `No. Using a ${c.couplerNote} and a ${c.carName}-compatible Double-DIN fascia frame, installation is plug-and-play and completely reversible.`,
+      },
+      {
+        q: `Will Wireless Apple CarPlay and Android Auto work in my ${c.carName}?`,
+        a: `Yes. VOEUX® 4GB+64GB Android Car Players support Wireless Apple CarPlay, Android Auto, Google Maps, Bluetooth hands-free calling, Wi-Fi streaming, and steering wheel controls.`,
+      },
+      {
+        q: `Can I see how a 9-inch or 10.1-inch VOEUX® player looks on my ${c.carName} dashboard before buying?`,
+        a: `Yes! Open VOEUX® Virtual Fit, upload a front-view photo of your ${c.carName} dashboard with the steering wheel visible, and preview the exact 9" TS7 or 10.1" X80 unit installed to true physical scale.`,
+      },
+    ],
+  };
+});
 
 export const getCarGuideBySlug = (slug) =>
   CAR_FITMENT_GUIDES.find((g) => g.slug === slug) || null;

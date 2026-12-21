@@ -2,6 +2,7 @@ import React from 'react';
 import { useShop } from '../context/ShopContext';
 import { PRODUCTS } from '../data/products';
 import { CAR_FITMENT_GUIDES, getCarGuideBySlug } from '../data/carGuides';
+import { FITMENT_ISSUE_BLOGS } from '../data/fitmentIssueBlogs';
 import { DiwaliPriceDisplay } from './DiwaliPriceDisplay';
 import { isProductOutOfStock, isProductLowStockUrgent } from '../utils/eoySale';
 import {
@@ -35,6 +36,8 @@ export const CarFitmentGuidePage = ({ slug }) => {
   const otherPopularGuides = CAR_FITMENT_GUIDES.filter(
     (g) => g.make !== guide.make
   ).slice(0, 12);
+  const totalBlogCount = CAR_FITMENT_GUIDES.length + FITMENT_ISSUE_BLOGS.length;
+  const isUpcoming = Boolean(guide.isUpcoming);
 
   return (
     <article className="min-h-screen bg-white text-gray-900 pb-24">
@@ -57,7 +60,7 @@ export const CarFitmentGuidePage = ({ slug }) => {
               onClick={() => setActivePage('blog')}
               className="hover:text-white transition-colors cursor-pointer"
             >
-              All 52 Car Guides
+              All {totalBlogCount} Articles
             </button>
             <button
               type="button"
@@ -100,11 +103,13 @@ export const CarFitmentGuidePage = ({ slug }) => {
         </nav>
 
         <p className="text-[11px] uppercase tracking-[0.26em] text-[#3B429F] font-semibold mb-3">
-          VOEUX.BLOG · {guide.make.toUpperCase()} · {guide.segment.toUpperCase()}
+          VOEUX.BLOG · {isUpcoming ? 'UPCOMING INDIA LAUNCH · ' : ''}{guide.make.toUpperCase()} · {guide.segment.toUpperCase()}
         </p>
 
         <h1 className="text-3xl sm:text-5xl font-extrabold text-gray-950 tracking-tight leading-[1.12] max-w-4xl">
-          Best Android Player for {guide.carName}: Fitment, Screen Size &amp; Buying Guide
+          {isUpcoming
+            ? `Upcoming ${guide.carName} in India: Base Variant Android Player, Speakers & Audio Upgrade Guide`
+            : `Best Android Player for ${guide.carName}: Fitment, Screen Size & Buying Guide`}
         </h1>
 
         <p className="mt-5 text-base sm:text-lg text-gray-600 leading-relaxed max-w-3xl font-normal">
@@ -114,15 +119,21 @@ export const CarFitmentGuidePage = ({ slug }) => {
         {/* Clean Hairline Spec Strip (Unboxed) */}
         <div className="mt-8 pt-6 border-t border-gray-200 grid grid-cols-1 sm:grid-cols-3 gap-6 text-xs">
           <div>
-            <p className="uppercase tracking-[0.18em] text-gray-400 mb-1">Compatible Models</p>
+            <p className="uppercase tracking-[0.18em] text-gray-400 mb-1">
+              {isUpcoming ? 'Expected Launch & Trims' : 'Compatible Models'}
+            </p>
             <p className="text-sm font-semibold text-gray-900">{guide.modelYears}</p>
           </div>
           <div>
-            <p className="uppercase tracking-[0.18em] text-gray-400 mb-1">Recommended Display</p>
+            <p className="uppercase tracking-[0.18em] text-gray-400 mb-1">
+              {isUpcoming ? 'Recommended Upgrade Focus' : 'Recommended Display'}
+            </p>
             <p className="text-sm font-semibold text-gray-900">{guide.recommendedSize}</p>
           </div>
           <div>
-            <p className="uppercase tracking-[0.18em] text-gray-400 mb-1">OEM Door Speaker Bay</p>
+            <p className="uppercase tracking-[0.18em] text-gray-400 mb-1">
+              {isUpcoming ? 'Expected Door Speaker Bay' : 'OEM Door Speaker Bay'}
+            </p>
             <p className="text-sm font-semibold text-gray-900 capitalize">{guide.doorSpeakerSize}</p>
           </div>
         </div>
@@ -135,17 +146,21 @@ export const CarFitmentGuidePage = ({ slug }) => {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
             <div className="lg:col-span-4">
               <p className="text-[11px] uppercase tracking-[0.24em] text-[#3B429F] font-semibold">
-                01 / THE UPGRADE
+                {isUpcoming ? '01 / UPGRADE PLANNING' : '01 / THE UPGRADE'}
               </p>
               <h2 className="mt-2 text-2xl sm:text-3xl font-extrabold text-gray-950 tracking-tight leading-snug">
-                How VOEUX® Upgrades Your {guide.carName}
+                {isUpcoming
+                  ? `Planning a Clean Audio Upgrade for ${guide.carName}`
+                  : `How VOEUX® Upgrades Your ${guide.carName}`}
               </h2>
             </div>
 
             <div className="lg:col-span-8 space-y-5 text-sm sm:text-base text-gray-700 leading-relaxed">
               <p>{guide.whyUpgrade}</p>
               <p>
-                Because the {guide.carName} uses a {guide.dashLayout}, choosing a properly proportioned 9-inch or 10.1-inch Double-DIN head unit matters. Every official VOEUX® Android Car Stereo runs 4GB RAM and 64GB internal storage with Wireless Apple CarPlay, Android Auto, built-in GPS navigation, Bluetooth hands-free calling, and a 4×50W MOSFET amplifier stage — so navigation stays fluid and audio stays clean even at highway speeds.
+                {isUpcoming
+                  ? `With the ${guide.carName} expected to feature an ${guide.dashLayout}, choosing plug-and-play components preserves factory harness integrity from day one. Official VOEUX® Android Car Players run genuine 4GB RAM and 64GB storage with Wireless Apple CarPlay, Android Auto, and 4×50W MOSFET power, while VOEUX® 93 dB coaxial door speakers and 10-inch underseat subwoofers elevate cabin sound effortlessly.`
+                  : `Because the ${guide.carName} uses a ${guide.dashLayout}, choosing a properly proportioned 9-inch or 10.1-inch Double-DIN head unit matters. Every official VOEUX® Android Car Stereo runs 4GB RAM and 64GB internal storage with Wireless Apple CarPlay, Android Auto, built-in GPS navigation, Bluetooth hands-free calling, and a 4×50W MOSFET amplifier stage — so navigation stays fluid and audio stays clean even at highway speeds.`}
               </p>
 
               <div className="pt-4">
@@ -360,7 +375,7 @@ export const CarFitmentGuidePage = ({ slug }) => {
               onClick={() => setActivePage('blog')}
               className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.2em] text-[#3B429F] hover:underline font-semibold cursor-pointer"
             >
-              <span>Browse All {CAR_FITMENT_GUIDES.length} Car Guides</span>
+              <span>Browse All {totalBlogCount} Voeux.Blog Articles</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </button>
           </div>
@@ -376,9 +391,31 @@ export const CarFitmentGuidePage = ({ slug }) => {
                 }}
                 className="text-gray-600 hover:text-[#3B429F] underline decoration-gray-300 underline-offset-4 transition-colors"
               >
-                {other.carName}
+                {other.isUpcoming ? `Upcoming ${other.carName}` : other.carName}
               </a>
             ))}
+          </div>
+
+          {/* Cross-links to Aftermarket Fitment & Troubleshooting Guides */}
+          <div className="mt-10 pt-8 border-t border-gray-200">
+            <p className="text-[11px] uppercase tracking-[0.22em] text-gray-400 font-semibold mb-4">
+              Common Fitment &amp; Troubleshooting Guides on Voeux.Blog
+            </p>
+            <div className="flex flex-wrap gap-x-6 gap-y-2.5 text-xs sm:text-sm">
+              {FITMENT_ISSUE_BLOGS.slice(0, 6).map((issue) => (
+                <a
+                  key={issue.slug}
+                  href={`/blog/${issue.slug}`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    setActivePage(`blog/${issue.slug}`);
+                  }}
+                  className="text-gray-600 hover:text-[#3B429F] underline decoration-gray-300 underline-offset-4 transition-colors"
+                >
+                  {issue.topicTag}: {issue.title.split('?')[0].split('—')[0].trim()}
+                </a>
+              ))}
+            </div>
           </div>
 
           <div className="mt-10 pt-6 border-t border-gray-200 flex items-center justify-between">

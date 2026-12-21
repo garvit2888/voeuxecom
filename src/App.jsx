@@ -38,8 +38,10 @@ import { ChristmasSnowfall } from './components/ChristmasSnowfall';
 import { SantaSleighFlyby } from './components/SantaSleighFlyby';
 import { VirtualFitPage, AutomotiveDashboardOutline } from './components/VirtualFitPage';
 import { CarFitmentGuidePage } from './components/CarFitmentGuidePage';
+import { FitmentIssueBlogPage } from './components/FitmentIssueBlogPage';
 import { VoeuxBlogIndexPage } from './components/VoeuxBlogIndexPage';
 import { getCarGuideBySlug } from './data/carGuides';
+import { getFitmentIssueBlogBySlug } from './data/fitmentIssueBlogs';
 
 
 const MainContent = () => {
@@ -172,8 +174,8 @@ const MainContent = () => {
         desc: 'Official terms of use, order processing, shipping, and return policies for voeuxtechnologies.in.'
       },
       'blog': {
-        title: 'Voeux.Blog | 52 Indian Car Android Player Fitment & Audio Upgrade Guides',
-        desc: 'Read Voeux.Blog car-specific Android Player fitment guides for India’s top 52 cars including Hyundai Creta, Maruti Swift, Tata Nexon, Mahindra Thar, Kia Seltos, Honda City & Toyota Fortuner.'
+        title: 'Voeux.Blog | Indian Car Android Player Guides, Upcoming Cars & Fitment Troubleshooting',
+        desc: 'Explore Voeux.Blog for model-specific Car Android Player fitment guides across 77 Indian cars, 10 upcoming Indian car launches, and 10 aftermarket stereo & speaker troubleshooting guides.'
       },
       'why-choose-voeux': {
         title: 'Why Choose VOEUX® | Automotive-Grade PCB Quality, R&D & Premium Components',
@@ -195,6 +197,13 @@ const MainContent = () => {
         nextTitle = carGuide.seoTitle;
         nextDesc = carGuide.seoDescription;
         canonicalPath = `/car/${carGuide.slug}`;
+      }
+    } else if (typeof activePage === 'string' && activePage.startsWith('blog/')) {
+      const issueBlog = getFitmentIssueBlogBySlug(activePage.slice(5));
+      if (issueBlog) {
+        nextTitle = issueBlog.seoTitle;
+        nextDesc = issueBlog.seoDescription;
+        canonicalPath = `/blog/${issueBlog.slug}`;
       }
     } else if (pageSeoMap[activePage]) {
       nextTitle = pageSeoMap[activePage].title;
@@ -289,6 +298,9 @@ const MainContent = () => {
   const renderPage = () => {
     if (typeof activePage === 'string' && activePage.startsWith('car/')) {
       return <CarFitmentGuidePage slug={activePage.slice(4)} />;
+    }
+    if (typeof activePage === 'string' && activePage.startsWith('blog/')) {
+      return <FitmentIssueBlogPage slug={activePage.slice(5)} />;
     }
     switch (activePage) {
       case 'admin-test-payment':
