@@ -1,6 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { useShop } from '../context/ShopContext';
 import { PcbQualitySection } from './PcbQualitySection';
+import { ProductImageGallery } from './ProductImageGallery';
 import { CAR_MODELS } from '../data/products';
 import { ProductCard } from './ProductCard';
 import { DiwaliPriceDisplay } from './DiwaliPriceDisplay';
@@ -41,10 +42,19 @@ export const ProductDetailPage = () => {
   const product = selectedProductModal;
 
   const [selectedImg, setSelectedImg] = useState(product?.image || '');
+  const [activeImgIdx, setActiveImgIdx] = useState(0);
   const [zoomImage, setZoomImage] = useState('');
   const [is360Mode, setIs360Mode] = useState(false);
   const [rotationAngle, setRotationAngle] = useState(0);
   const [isZoomOpen, setIsZoomOpen] = useState(false);
+  const zoomSwipeStartX = useRef(null);
+
+  const galleryImages = useMemo(() => {
+    if (Array.isArray(product?.gallery) && product.gallery.length > 0) {
+      return product.gallery;
+    }
+    return product?.image ? [product.image] : [];
+  }, [product]);
 
   // Explicitly check if the product is a soundbar to ensure no subwoofer image is displayed
   const isSoundbar = product?.id?.includes('soundbar') || product?.name?.toLowerCase().includes('soundbar') || product?.category === 'speakers-soundbars';
@@ -90,10 +100,39 @@ export const ProductDetailPage = () => {
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
     setSelectedImg(product?.image || '');
+    setActiveImgIdx(0);
     setZoomImage('');
     setIncludeFrame(false);
     setIncludeCamera(false);
   }, [product]);
+
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      const tag = (e.target?.tagName || '').toLowerCase();
+      if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+      if (e.key === 'Escape' && isZoomOpen) {
+        setIsZoomOpen(false);
+        return;
+      }
+      if (galleryImages.length <= 1) return;
+      if (isZoomOpen && zoomImage) return;
+      if (e.key === 'ArrowLeft') {
+        setActiveImgIdx((prev) => {
+          const next = (prev - 1 + galleryImages.length) % galleryImages.length;
+          setSelectedImg(galleryImages[next]);
+          return next;
+        });
+      } else if (e.key === 'ArrowRight') {
+        setActiveImgIdx((prev) => {
+          const next = (prev + 1) % galleryImages.length;
+          setSelectedImg(galleryImages[next]);
+          return next;
+        });
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [galleryImages, isZoomOpen, zoomImage]);
 
   if (!product) {
     return (
@@ -170,59 +209,22 @@ export const ProductDetailPage = () => {
       <div className="w-full pb-10 border-b border-gray-100">
         <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 xl:gap-12 items-start">
           
-          {/* Left Column: Image Showcase (Starts from 0px screen left edge all the way to right details column) */}
+          {/* Left Column: Image Showcase (Constant-Height Swipeable Gallery — Zero Vertical Page Shift) */}
           <div className="lg:col-span-7 xl:col-span-7 2xl:col-span-7 w-full flex flex-col justify-start pl-0 pr-0">
-            
-            {/* Main Image Viewport - Fits screen exactly without exceeding screen limits or cropping */}
-            <div
-              onClick={() => {
-                setZoomImage(selectedImg);
+            <ProductImageGallery
+              images={galleryImages}
+              alt={product.name}
+              outOfStock={outOfStock}
+              activeIndex={activeImgIdx}
+              onIndexChange={(idx, img) => {
+                setActiveImgIdx(idx);
+                setSelectedImg(img || '');
+              }}
+              onImageClick={() => {
+                setZoomImage('');
                 setIsZoomOpen(true);
               }}
-              className="relative w-full flex items-center justify-center cursor-pointer select-none bg-white p-2 sm:p-4"
-            >
-              {outOfStock && (
-                <span className="absolute top-4 left-4 sm:top-6 sm:left-8 z-10 bg-black text-white text-[10px] sm:text-xs font-bold uppercase tracking-[0.2em] px-3.5 py-1.5">
-                  OUT OF STOCK
-                </span>
-              )}
-              <img
-                src={selectedImg}
-                alt={product.name}
-                className={`w-full max-w-full h-auto max-h-[70vh] lg:max-h-[75vh] object-contain mx-auto block ${
-                  outOfStock ? 'grayscale contrast-105 opacity-80' : ''
-                }`}
-                loading="eager"
-                decoding="async"
-              />
-            </div>
-
-            {/* Thumbnail Carousel */}
-            {product.gallery && product.gallery.length > 1 && (
-              <div className="flex items-center gap-3 overflow-x-auto pb-1 pt-4 px-4 sm:px-6 lg:px-8">
-                {product.gallery.map((img, idx) => (
-                  <button
-                    key={idx}
-                    onClick={() => {
-                      setSelectedImg(img);
-                      setZoomImage(img);
-                    }}
-                    className={`w-16 h-16 sm:w-20 sm:h-20 lg:w-24 lg:h-24 rounded-2xl overflow-hidden transition shrink-0 p-1 bg-white cursor-pointer border-2 ${
-                      selectedImg === img ? 'border-[#3B429F]' : 'border-gray-200 opacity-60 hover:opacity-100'
-                    }`}
-                  >
-                    <img
-                      src={img}
-                      alt="thumbnail"
-                      className={`w-full h-full object-contain rounded-xl ${outOfStock ? 'grayscale opacity-80' : ''}`}
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </button>
-                ))}
-              </div>
-            )}
-
+            />
           </div>
 
           {/* Right Column: Clean Product Info & Pricing */}
@@ -747,26 +749,64 @@ export const ProductDetailPage = () => {
             </button>
           </div>
 
-          {/* Center Main Zoomed Image Container */}
+          {/* Center Main Zoomed Image Container (Supports Touch & Mouse Swipe + Fixed Height) */}
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative flex-1 w-full max-w-6xl flex items-center justify-center py-4"
+            onTouchStart={(e) => {
+              if (!zoomImage && galleryImages.length > 1) {
+                zoomSwipeStartX.current = e.touches[0]?.clientX ?? null;
+              }
+            }}
+            onTouchEnd={(e) => {
+              if (zoomImage || galleryImages.length <= 1 || zoomSwipeStartX.current === null) return;
+              const endX = e.changedTouches[0]?.clientX ?? zoomSwipeStartX.current;
+              const dx = endX - zoomSwipeStartX.current;
+              zoomSwipeStartX.current = null;
+              if (Math.abs(dx) > 40) {
+                const next =
+                  dx < 0
+                    ? (activeImgIdx + 1) % galleryImages.length
+                    : (activeImgIdx - 1 + galleryImages.length) % galleryImages.length;
+                setActiveImgIdx(next);
+                setSelectedImg(galleryImages[next]);
+              }
+            }}
+            onMouseDown={(e) => {
+              if (!zoomImage && galleryImages.length > 1) {
+                zoomSwipeStartX.current = e.clientX;
+              }
+            }}
+            onMouseUp={(e) => {
+              if (zoomImage || galleryImages.length <= 1 || zoomSwipeStartX.current === null) return;
+              const dx = e.clientX - zoomSwipeStartX.current;
+              zoomSwipeStartX.current = null;
+              if (Math.abs(dx) > 45) {
+                const next =
+                  dx < 0
+                    ? (activeImgIdx + 1) % galleryImages.length
+                    : (activeImgIdx - 1 + galleryImages.length) % galleryImages.length;
+                setActiveImgIdx(next);
+                setSelectedImg(galleryImages[next]);
+              }
+            }}
+            className="relative flex-1 w-full max-w-6xl h-[70vh] sm:h-[78vh] flex items-center justify-center py-4 overflow-hidden"
           >
             <img
-              src={zoomImage || selectedImg}
+              src={zoomImage || galleryImages[activeImgIdx] || selectedImg}
               alt={product.name}
-              className="max-h-[82vh] max-w-full object-contain rounded-2xl shadow-2xl transition-all duration-300"
+              draggable={false}
+              className="w-full h-full max-h-[78vh] max-w-full object-contain rounded-2xl shadow-2xl transition-opacity duration-200"
             />
 
             {/* Prev & Next Controls if Gallery has multiple items and not viewing custom banner */}
-            {!zoomImage && product.gallery.length > 1 && (
+            {!zoomImage && galleryImages.length > 1 && (
               <>
                 <button
                   onClick={(e) => {
                     e.stopPropagation();
-                    const currentIdx = product.gallery.indexOf(selectedImg);
-                    const prevIdx = (currentIdx - 1 + product.gallery.length) % product.gallery.length;
-                    setSelectedImg(product.gallery[prevIdx]);
+                    const prevIdx = (activeImgIdx - 1 + galleryImages.length) % galleryImages.length;
+                    setActiveImgIdx(prevIdx);
+                    setSelectedImg(galleryImages[prevIdx]);
                   }}
                   className="absolute left-2 sm:left-6 p-3 rounded-full bg-gray-900/90 hover:bg-gray-800 text-white border border-gray-700 transition flex items-center justify-center shadow-xl cursor-pointer"
                   aria-label="Previous Image"
@@ -777,9 +817,9 @@ export const ProductDetailPage = () => {
                 <button
                   onClick={(e) => {
                     e.stopPropagation();
-                    const currentIdx = product.gallery.indexOf(selectedImg);
-                    const nextIdx = (currentIdx + 1) % product.gallery.length;
-                    setSelectedImg(product.gallery[nextIdx]);
+                    const nextIdx = (activeImgIdx + 1) % galleryImages.length;
+                    setActiveImgIdx(nextIdx);
+                    setSelectedImg(galleryImages[nextIdx]);
                   }}
                   className="absolute right-2 sm:right-6 p-3 rounded-full bg-gray-900/90 hover:bg-gray-800 text-white border border-gray-700 transition flex items-center justify-center shadow-xl cursor-pointer"
                   aria-label="Next Image"
@@ -791,20 +831,24 @@ export const ProductDetailPage = () => {
           </div>
 
           {/* Bottom Gallery Thumbnails */}
-          {product.gallery.length > 1 && (
+          {galleryImages.length > 1 && (
             <div
               onClick={(e) => e.stopPropagation()}
-              className="flex items-center gap-3 overflow-x-auto pt-4 max-w-full"
+              className="flex items-center gap-3 overflow-x-auto pt-4 max-w-full [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
             >
-              {product.gallery.map((img, idx) => (
+              {galleryImages.map((img, idx) => (
                 <button
                   key={idx}
-                  onClick={() => setSelectedImg(img)}
-                  className={`w-14 h-14 sm:w-16 sm:h-16 rounded-xl overflow-hidden border-2 transition shrink-0 ${
-                    selectedImg === img ? 'border-cyan-400 shadow-lg ring-2 ring-cyan-400/40' : 'border-gray-800 opacity-50 hover:opacity-100'
+                  onClick={() => {
+                    setZoomImage('');
+                    setActiveImgIdx(idx);
+                    setSelectedImg(img);
+                  }}
+                  className={`w-14 h-14 sm:w-16 sm:h-16 rounded-xl overflow-hidden border-2 transition shrink-0 bg-gray-900 p-0.5 cursor-pointer ${
+                    !zoomImage && activeImgIdx === idx ? 'border-cyan-400 shadow-lg ring-2 ring-cyan-400/40' : 'border-gray-800 opacity-50 hover:opacity-100'
                   }`}
                 >
-                  <img src={img} alt="thumbnail" className="w-full h-full object-cover" />
+                  <img src={img} alt="thumbnail" draggable={false} className="w-full h-full object-contain rounded-lg" />
                 </button>
               ))}
             </div>

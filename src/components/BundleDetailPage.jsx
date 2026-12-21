@@ -3,6 +3,7 @@ import { useShop } from '../context/ShopContext';
 import { ArrowLeft, ShoppingCart, MessageSquare, ShieldCheck, RefreshCw, Truck, ChevronDown, Package } from 'lucide-react';
 import { DiwaliPriceDisplay } from './DiwaliPriceDisplay';
 import { getEoyPricing } from '../utils/eoySale';
+import { ProductImageGallery } from './ProductImageGallery';
 
 export const BundleDetailPage = ({ bundle }) => {
   const { setActivePage, addToCart, setIsCartOpen, productsList, user, setIsAuthModalOpen, buyNowCheckout, addToast } = useShop();
@@ -156,19 +157,22 @@ export const BundleDetailPage = ({ bundle }) => {
       <div className="w-full pb-10 border-b border-gray-100">
         <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 xl:gap-12 items-start">
           
-          {/* Left Column: Image - flush from left edge of screen all the way to right details column */}
+          {/* Left Column: Image - Constant-Height Swipeable Gallery */}
           <div className="lg:col-span-7 xl:col-span-7 2xl:col-span-7 w-full flex flex-col justify-start pl-0 pr-0">
-            <div className="w-full flex items-center justify-center relative select-none bg-white p-2 sm:p-4">
-              <span className="absolute top-4 left-4 bg-[#3B429F] text-white text-[10px] font-black uppercase tracking-widest px-3 py-1.5 rounded-full z-10 shadow-md flex items-center gap-1.5">
-                <Package className="w-3.5 h-3.5" />
-                Bundle Offer
-              </span>
-              <img 
-                src={bundle.image} 
-                alt={bundle.name}
-                className="w-full max-w-full h-auto max-h-[70vh] lg:max-h-[75vh] object-contain mx-auto block"
-              />
-            </div>
+            <ProductImageGallery
+              images={
+                Array.isArray(bundle.gallery) && bundle.gallery.length > 0
+                  ? bundle.gallery
+                  : [bundle.image]
+              }
+              alt={bundle.name}
+              badge={
+                <span className="absolute top-4 left-4 bg-[#3B429F] text-white text-[10px] font-black uppercase tracking-widest px-3 py-1.5 rounded-full z-20 shadow-md flex items-center gap-1.5 pointer-events-none">
+                  <Package className="w-3.5 h-3.5" />
+                  Bundle Offer
+                </span>
+              }
+            />
           </div>
 
           {/* Right Column: Info & Actions */}

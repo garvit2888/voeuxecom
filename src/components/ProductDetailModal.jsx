@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { useShop } from '../context/ShopContext';
 import { CAR_MODELS } from '../data/products';
 import { DiwaliPriceDisplay } from './DiwaliPriceDisplay';
+import { ProductImageGallery } from './ProductImageGallery';
 import { isProductOutOfStock, isProductLowStockUrgent } from '../utils/eoySale';
 import { VIRTUAL_FIT_SUPPORTED_IDS } from './VirtualFitPage';
 import {
@@ -38,7 +39,10 @@ export const ProductDetailModal = () => {
   if (!selectedProductModal) return null;
 
   const product = selectedProductModal;
-  const [selectedImg, setSelectedImg] = useState(product.image);
+  const galleryImages = Array.isArray(product.gallery) && product.gallery.length > 0 ? product.gallery : [product.image];
+  const [activeImgIdx, setActiveImgIdx] = useState(0);
+  const [selectedImg, setSelectedImg] = useState(galleryImages[0] || product.image);
+  const zoomSwipeStartX = useRef(null);
   const [is360Mode, setIs360Mode] = useState(false);
   const [rotationAngle, setRotationAngle] = useState(0);
   const [checkMake, setCheckMake] = useState('');
@@ -125,43 +129,20 @@ export const ProductDetailModal = () => {
         {/* Modal Main Content Container */}
         <div className="overflow-y-auto p-4 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
           
-          {/* Left Column: Image Gallery, 360 Spin & Trust Badges */}
+          {/* Left Column: Constant-Height Swipeable Image Gallery */}
           <div className="lg:col-span-6 space-y-5">
-            
-            {/* Image Box - Borderless Pure Fitted Design */}
-            <div
-              onClick={() => setIsZoomOpen(true)}
-              className="relative aspect-[4/3] rounded-2xl overflow-hidden flex items-center justify-center group cursor-pointer"
-            >
-              {outOfStock && (
-                <span className="absolute top-3 left-3 z-10 bg-black text-white text-[10px] font-bold uppercase tracking-[0.18em] px-2.5 py-1">
-                  OUT OF STOCK
-                </span>
-              )}
-              <img
-                src={selectedImg}
-                alt={product.name}
-                className={`w-full h-full object-contain transition-transform duration-500 ${
-                  outOfStock ? 'grayscale contrast-105 opacity-80' : 'group-hover:scale-105'
-                }`}
-              />
-            </div>
-
-            {/* Thumbnail Carousel Bar */}
-            <div className="flex items-center gap-3 overflow-x-auto pb-1">
-              {product.gallery.map((img, idx) => (
-                <button
-                  key={idx}
-                  onClick={() => setSelectedImg(img)}
-                  className={`w-16 h-16 rounded-xl overflow-hidden border-2 transition shrink-0 ${
-                    selectedImg === img ? 'border-[#3B429F] shadow-md ring-2 ring-indigo-200' : 'border-gray-200 opacity-70 hover:opacity-100'
-                  }`}
-                >
-                  <img src={img} alt="thumbnail" className={`w-full h-full object-cover ${outOfStock ? 'grayscale opacity-80' : ''}`} />
-                </button>
-              ))}
-            </div>
-
+            <ProductImageGallery
+              images={galleryImages}
+              alt={product.name}
+              outOfStock={outOfStock}
+              compact
+              activeIndex={activeImgIdx}
+              onIndexChange={(idx, img) => {
+                setActiveImgIdx(idx);
+                setSelectedImg(img || '');
+              }}
+              onImageClick={() => setIsZoomOpen(true)}
+            />
           </div>
 
           {/* Right Column: Clean Product Info & Pricing */}
@@ -628,23 +609,43 @@ export const ProductDetailModal = () => {
           {/* Center Main Zoomed Image Container */}
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative flex-1 w-full max-w-5xl flex items-center justify-center py-4"
+            onTouchStart={(e) => {
+              if (galleryImages.length > 1) {
+                zoomSwipeStartX.current = e.touches[0]?.clientX ?? null;
+              }
+            }}
+            onTouchEnd={(e) => {
+              if (galleryImages.length <= 1 || zoomSwipeStartX.current === null) return;
+              const endX = e.changedTouches[0]?.clientX ?? zoomSwipeStartX.current;
+              const dx = endX - zoomSwipeStartX.current;
+              zoomSwipeStartX.current = null;
+              if (Math.abs(dx) > 40) {
+                const next =
+                  dx < 0
+                    ? (activeImgIdx + 1) % galleryImages.length
+                    : (activeImgIdx - 1 + galleryImages.length) % galleryImages.length;
+                setActiveImgIdx(next);
+                setSelectedImg(galleryImages[next]);
+              }
+            }}
+            className="relative flex-1 w-full max-w-5xl h-[70vh] flex items-center justify-center py-4 overflow-hidden"
           >
             <img
-              src={selectedImg}
+              src={galleryImages[activeImgIdx] || selectedImg}
               alt={product.name}
-              className="max-h-[75vh] max-w-full object-contain rounded-2xl shadow-2xl transition-all duration-300"
+              draggable={false}
+              className="w-full h-full max-h-[75vh] max-w-full object-contain rounded-2xl shadow-2xl transition-opacity duration-200"
             />
 
             {/* Prev & Next Controls if Gallery has multiple items */}
-            {product.gallery.length > 1 && (
+            {galleryImages.length > 1 && (
               <>
                 <button
                   onClick={(e) => {
                     e.stopPropagation();
-                    const currentIdx = product.gallery.indexOf(selectedImg);
-                    const prevIdx = (currentIdx - 1 + product.gallery.length) % product.gallery.length;
-                    setSelectedImg(product.gallery[prevIdx]);
+                    const prevIdx = (activeImgIdx - 1 + galleryImages.length) % galleryImages.length;
+                    setActiveImgIdx(prevIdx);
+                    setSelectedImg(galleryImages[prevIdx]);
                   }}
                   className="absolute left-2 sm:left-6 p-3 rounded-full bg-gray-900/90 hover:bg-gray-800 text-white border border-gray-700 transition flex items-center justify-center shadow-xl"
                   aria-label="Previous Image"
@@ -655,9 +656,9 @@ export const ProductDetailModal = () => {
                 <button
                   onClick={(e) => {
                     e.stopPropagation();
-                    const currentIdx = product.gallery.indexOf(selectedImg);
-                    const nextIdx = (currentIdx + 1) % product.gallery.length;
-                    setSelectedImg(product.gallery[nextIdx]);
+                    const nextIdx = (activeImgIdx + 1) % galleryImages.length;
+                    setActiveImgIdx(nextIdx);
+                    setSelectedImg(galleryImages[nextIdx]);
                   }}
                   className="absolute right-2 sm:right-6 p-3 rounded-full bg-gray-900/90 hover:bg-gray-800 text-white border border-gray-700 transition flex items-center justify-center shadow-xl"
                   aria-label="Next Image"
@@ -669,20 +670,23 @@ export const ProductDetailModal = () => {
           </div>
 
           {/* Bottom Gallery Thumbnails */}
-          {product.gallery.length > 1 && (
+          {galleryImages.length > 1 && (
             <div
               onClick={(e) => e.stopPropagation()}
               className="flex items-center gap-3 overflow-x-auto pt-4 max-w-full"
             >
-              {product.gallery.map((img, idx) => (
+              {galleryImages.map((img, idx) => (
                 <button
                   key={idx}
-                  onClick={() => setSelectedImg(img)}
+                  onClick={() => {
+                    setActiveImgIdx(idx);
+                    setSelectedImg(img);
+                  }}
                   className={`w-14 h-14 sm:w-16 sm:h-16 rounded-xl overflow-hidden border-2 transition shrink-0 ${
-                    selectedImg === img ? 'border-cyan-400 shadow-lg ring-2 ring-cyan-400/40' : 'border-gray-800 opacity-50 hover:opacity-100'
+                    activeImgIdx === idx ? 'border-cyan-400 shadow-lg ring-2 ring-cyan-400/40' : 'border-gray-800 opacity-50 hover:opacity-100'
                   }`}
                 >
-                  <img src={img} alt="thumbnail" className="w-full h-full object-cover" />
+                  <img src={img} alt="thumbnail" className="w-full h-full object-contain" />
                 </button>
               ))}
             </div>
