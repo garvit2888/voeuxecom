@@ -60,11 +60,19 @@ export const Navbar = () => {
       {/* Top Header Bar (Desktop Sticky Header & News Ticker) */}
       <header className="sticky top-0 z-40 w-full bg-slate-950 text-white border-b border-slate-800 shadow-md">
         
-        {/* 28th Dec End of Year Sale News Ticker Banner (Automatically reverts to VOEUX5 after 28th Dec ends) */}
+        {/* Two-Phase End of Year Sale News Ticker (Mobile & Desktop — VOEUXEOY10 10% OFF till 12 AM -> VOEUXEOY15 15% OFF on 28th Dec) */}
         {eoyActive ? (
           <div className="bg-gradient-to-r from-amber-950 via-[#78350F] to-amber-950 text-white text-[11px] py-1.5 overflow-hidden relative border-b border-amber-500/30">
             <div className="animate-news-ticker tracking-wide font-semibold">
-              ✨ VOEUX END OF YEAR SALE ({eoyPhase === 'upcoming' ? 'STARTS 12 AM MIDNIGHT TONIGHT · 28TH DEC' : '28TH DEC · LIVE NOW'}) — USE CODE <span className="text-yellow-300 font-extrabold bg-black/50 px-2 py-0.5 rounded border border-yellow-300/60">VOEUXEOY15</span> FOR 15% OFF ON ANDROID PLAYERS, COMBO BUNDLES, SOUNDBAR, SUBWOOFER &amp; SPEAKERS ✨ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ✨ VOEUX END OF YEAR SALE ({eoyPhase === 'upcoming' ? 'STARTS 12 AM MIDNIGHT TONIGHT · 28TH DEC' : '28TH DEC · LIVE NOW'}) — USE CODE <span className="text-yellow-300 font-extrabold bg-black/50 px-2 py-0.5 rounded border border-yellow-300/60">VOEUXEOY15</span> FOR 15% OFF ON ANDROID PLAYERS, COMBO BUNDLES, SOUNDBAR, SUBWOOFER &amp; SPEAKERS ✨
+              {eoyPhase === 'eoy10' ? (
+                <>
+                  ✨ VOEUX END OF YEAR SALE — TILL 12 AM MIDNIGHT: USE CODE <span className="text-yellow-300 font-extrabold bg-black/50 px-2 py-0.5 rounded border border-yellow-300/60">VOEUXEOY10</span> FOR 10% OFF &bull; 28TH DEC SALE (STARTS 12 AM TONIGHT): USE CODE <span className="text-yellow-300 font-extrabold bg-black/50 px-2 py-0.5 rounded border border-yellow-300/60">VOEUXEOY15</span> FOR 15% OFF ✨ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ✨ VOEUX END OF YEAR SALE — TILL 12 AM MIDNIGHT: USE CODE <span className="text-yellow-300 font-extrabold bg-black/50 px-2 py-0.5 rounded border border-yellow-300/60">VOEUXEOY10</span> FOR 10% OFF &bull; 28TH DEC SALE (STARTS 12 AM TONIGHT): USE CODE <span className="text-yellow-300 font-extrabold bg-black/50 px-2 py-0.5 rounded border border-yellow-300/60">VOEUXEOY15</span> FOR 15% OFF ✨
+                </>
+              ) : (
+                <>
+                  ✨ VOEUX 28TH DEC END OF YEAR SALE LIVE NOW — USE CODE <span className="text-yellow-300 font-extrabold bg-black/50 px-2 py-0.5 rounded border border-yellow-300/60">VOEUXEOY15</span> FOR 15% OFF ON ANDROID PLAYERS, COMBO BUNDLES, SOUNDBAR, SUBWOOFER &amp; SPEAKERS ✨ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ✨ VOEUX 28TH DEC END OF YEAR SALE LIVE NOW — USE CODE <span className="text-yellow-300 font-extrabold bg-black/50 px-2 py-0.5 rounded border border-yellow-300/60">VOEUXEOY15</span> FOR 15% OFF ON ANDROID PLAYERS, COMBO BUNDLES, SOUNDBAR, SUBWOOFER &amp; SPEAKERS ✨
+                </>
+              )}
             </div>
           </div>
         ) : (
@@ -279,15 +287,23 @@ export const Navbar = () => {
                 </button>
               </div>
 
-              {/* Mobile & Tablet 28th Dec End of Year Sale Strip */}
+              {/* Mobile & Tablet End of Year Sale Strip (VOEUXEOY10 till midnight -> VOEUXEOY15 on 28th Dec) */}
               {eoyActive && (
                 <div className="mb-6 p-3 bg-amber-950/75 border border-amber-400/45 rounded-xl text-left space-y-1">
                   <p className="text-[10px] uppercase tracking-[0.22em] text-amber-300 font-bold">
-                    ✨ VOEUX 28TH DEC SALE ({eoyPhase === 'upcoming' ? 'STARTS 12 AM TONIGHT' : 'LIVE TODAY'})
+                    {eoyPhase === 'eoy10'
+                      ? '✨ VOEUX END OF YEAR SALE'
+                      : '✨ VOEUX 28TH DEC SALE (LIVE TODAY)'}
                   </p>
-                  <p className="text-xs text-white font-semibold leading-snug">
-                    Use code <span className="text-yellow-300 font-black">VOEUXEOY15</span> for 15% OFF on Android Players, Combo Bundles, Soundbar, Subwoofer &amp; Speakers
-                  </p>
+                  {eoyPhase === 'eoy10' ? (
+                    <p className="text-xs text-white font-semibold leading-snug">
+                      Till 12 AM Midnight: Code <span className="text-yellow-300 font-black">VOEUXEOY10</span> (10% OFF) &bull; 28th Dec (12 AM): Code <span className="text-yellow-300 font-black">VOEUXEOY15</span> (15% OFF)
+                    </p>
+                  ) : (
+                    <p className="text-xs text-white font-semibold leading-snug">
+                      Use code <span className="text-yellow-300 font-black">VOEUXEOY15</span> for 15% OFF on Android Players, Combo Bundles, Soundbar, Subwoofer &amp; Speakers
+                    </p>
+                  )}
                 </div>
               )}
 

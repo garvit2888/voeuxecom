@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useShop } from '../context/ShopContext';
 import { ArrowLeft, ShoppingCart, MessageSquare, ShieldCheck, RefreshCw, Truck, ChevronDown, Package } from 'lucide-react';
 import { DiwaliPriceDisplay } from './DiwaliPriceDisplay';
-import { getEoyPricing, isEoySaleActive } from '../utils/eoySale';
+import { getEoyPricing, getEoySalePhase } from '../utils/eoySale';
 import { ProductImageGallery } from './ProductImageGallery';
 
 export const BundleDetailPage = ({ bundle }) => {
@@ -13,10 +13,10 @@ export const BundleDetailPage = ({ bundle }) => {
   const [carMake, setCarMake] = useState('');
   const [carModel, setCarModel] = useState('');
   const [carYear, setCarYear] = useState('2026');
-  const [saleActive, setSaleActive] = useState(() => isEoySaleActive());
+  const [salePhase, setSalePhase] = useState(() => getEoySalePhase());
 
   useEffect(() => {
-    const check = () => setSaleActive(isEoySaleActive());
+    const check = () => setSalePhase(getEoySalePhase());
     const interval = setInterval(check, 1000);
     return () => clearInterval(interval);
   }, []);
@@ -207,7 +207,7 @@ export const BundleDetailPage = ({ bundle }) => {
                   { value: 'mix', label: '2x 6-Inch + 2x 6.5-Inch Speakers' },
                 ].map((opt) => {
                   const vPrice = getPriceForVariant(opt.value);
-                  const { salePrice: vAfterSale, hasSaleDiscount } = getEoyPricing(bundle, vPrice, saleActive);
+                  const { salePrice: vAfterSale, hasSaleDiscount } = getEoyPricing(bundle, vPrice, salePhase);
                   return (
                     <label
                       key={opt.value}

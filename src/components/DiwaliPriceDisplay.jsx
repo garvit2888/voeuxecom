@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { getEoyPricing, isEoySaleActive } from '../utils/eoySale';
+import { getEoyPricing, getEoySalePhase } from '../utils/eoySale';
 
 /**
  * DiwaliPriceDisplay Component (Now powering VOEUX® End of Year 10% OFF Sale)
@@ -17,10 +17,10 @@ export const DiwaliPriceDisplay = ({
   theme = 'light', // 'light' | 'dark'
 }) => {
   const [isCutAnimated, setIsCutAnimated] = useState(false);
-  const [saleActive, setSaleActive] = useState(() => isEoySaleActive());
+  const [salePhase, setSalePhase] = useState(() => getEoySalePhase());
 
   useEffect(() => {
-    const check = () => setSaleActive(isEoySaleActive());
+    const check = () => setSalePhase(getEoySalePhase());
     check();
     const interval = setInterval(check, 1000);
     return () => clearInterval(interval);
@@ -32,9 +32,9 @@ export const DiwaliPriceDisplay = ({
       setIsCutAnimated(true);
     }, 240);
     return () => clearTimeout(timer);
-  }, [product?.id, overridePrice, saleActive]);
+  }, [product?.id, overridePrice, salePhase]);
 
-  const pricing = getEoyPricing(product, overridePrice, saleActive);
+  const pricing = getEoyPricing(product, overridePrice, salePhase);
   const regularPrice = pricing.regularPrice;
   const mrp = overrideMrp !== null ? Number(overrideMrp) : pricing.mrp;
   const salePrice = pricing.salePrice;
@@ -119,14 +119,14 @@ export const DiwaliPriceDisplay = ({
           </span>
         )}
 
-        {/* Subtle Editorial 15% Off Indicator (Zero boxy clutter) */}
-        {showBadge && (
+        {/* Subtle Editorial Discount Indicator (10% OFF · VOEUXEOY10 till midnight -> 15% OFF · VOEUXEOY15 on 28th Dec) */}
+        {showBadge && pricing.badgeText && (
           <span
             className={`${sizeClasses.note} font-semibold tracking-wide ${
               isDark ? 'text-amber-300' : 'text-red-600'
             }`}
           >
-            15% OFF · VOEUXEOY15
+            {pricing.badgeText}
           </span>
         )}
       </div>
