@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useShop } from '../context/ShopContext';
-import { ShieldCheck, ArrowUp } from 'lucide-react';
+import { ShieldCheck, ArrowUp, MapPin, Phone } from 'lucide-react';
 
 const MarketplaceLogo = ({ candidates, href, alt, title, imgClassName = '', containerClassName = '' }) => {
   const [index, setIndex] = useState(0);
@@ -55,11 +55,11 @@ export const Footer = () => {
     <footer className="bg-black text-white border-t border-slate-900 pt-12 pb-24 lg:pb-8 text-xs">
       <div className="container mx-auto px-4 space-y-10">
         
-        {/* Links Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 text-left">
+        {/* Links Grid (Responsive across Mobile, Tablet & Desktop) */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10 text-left">
           
-          {/* Brand Info & Logo */}
-          <div className="space-y-3">
+          {/* Brand Info, Logo, Head Office Address & Contact */}
+          <div className="lg:col-span-4 space-y-4">
             <div className="flex items-center cursor-pointer" onClick={() => setActivePage('home')}>
               <img
                 src="/images/voeux_logo.png"
@@ -67,13 +67,35 @@ export const Footer = () => {
                 className="h-16 sm:h-20 w-auto rounded-xl shadow-lg border border-white/20 hover:opacity-95 transition"
               />
             </div>
-            <p className="text-slate-400 text-xs leading-relaxed max-w-xs">
+            <p className="text-slate-400 text-xs leading-relaxed max-w-sm">
               Premium Indian Automotive Electronics. Engineering High-Performance Android Stereos, Soundbars & Car Amplifiers.
             </p>
+
+            {/* Official Office Address & Direct Phone Contact (Desktop & Mobile) */}
+            <div className="pt-3.5 border-t border-slate-800/90 space-y-2.5 text-slate-300 max-w-sm">
+              <h4 className="font-extrabold text-white uppercase text-xs tracking-wider">
+                Head Office &amp; Contact
+              </h4>
+              <div className="flex items-start gap-2.5">
+                <MapPin className="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" />
+                <p className="text-slate-300 text-xs leading-relaxed">
+                  847 Property, Part of Prop No. 847, Ward No-1, Hamilton Road, Kashmere Gate, Central Delhi, New Delhi – 110006
+                </p>
+              </div>
+              <div className="flex items-center gap-2.5 pt-0.5">
+                <Phone className="w-4 h-4 text-cyan-400 shrink-0" />
+                <a
+                  href="tel:+919999484530"
+                  className="font-bold text-white hover:text-cyan-400 transition tracking-wide"
+                >
+                  +91 9999484530
+                </a>
+              </div>
+            </div>
           </div>
 
           {/* Product Links */}
-          <div className="space-y-2.5">
+          <div className="lg:col-span-3 space-y-2.5">
             <h4 className="font-extrabold text-white uppercase text-xs tracking-wider">Products</h4>
             <ul className="space-y-2 text-slate-300">
               <li><button onClick={() => setActivePage('android-players')} className="hover:text-cyan-400 transition cursor-pointer">Android Car Players</button></li>
@@ -86,7 +108,7 @@ export const Footer = () => {
           </div>
 
           {/* Service Links */}
-          <div className="space-y-2.5">
+          <div className="lg:col-span-3 space-y-2.5">
             <h4 className="font-extrabold text-white uppercase text-xs tracking-wider">Services & Information</h4>
             <ul className="space-y-2 text-slate-300">
               <li>
@@ -111,7 +133,7 @@ export const Footer = () => {
           </div>
 
           {/* Marketplace & Social Circular Logos */}
-          <div className="space-y-6">
+          <div className="lg:col-span-2 space-y-6">
             <div className="space-y-2.5">
               <h4 className="font-extrabold text-white uppercase text-xs tracking-wider">Find Us On</h4>
               <div className="flex items-center gap-4 pt-1">
