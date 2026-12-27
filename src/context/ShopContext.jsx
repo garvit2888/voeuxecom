@@ -686,8 +686,15 @@ export const ShopProvider = ({ children }) => {
 
     // 2. End of Year Sale Promo Code (10% OFF on Android Players, Underseat Subwoofer, Soundbar & 6"/6.5" Car Speakers)
     if (code === 'VOEUXEOY10') {
+      throw new Error('Code "VOEUXEOY10" has been replaced by "VOEUXEOY15" (15% OFF) for our 28th December Sale (starts 12:00 AM Midnight tonight).');
+    }
+
+    if (code === 'VOEUXEOY15') {
       if (!isEoySaleActive()) {
-        throw new Error('The VOEUX End of Year Sale (code "VOEUXEOY10") has ended.');
+        if (Date.now() < new Date('2026-12-28T00:00:00+05:30').getTime()) {
+          throw new Error('Code "VOEUXEOY15" (15% OFF) goes live tonight at 12:00 AM Midnight for our 28th December Sale!');
+        }
+        throw new Error('The VOEUX 28th December Sale (code "VOEUXEOY15") has ended.');
       }
       const eligibleSubtotal = (cart || []).reduce((sum, item) => {
         if (item && item.product && isEoyEligibleProduct(item.product)) {
@@ -696,9 +703,9 @@ export const ShopProvider = ({ children }) => {
         return sum;
       }, 0);
       if (eligibleSubtotal <= 0) {
-        throw new Error('Code "VOEUXEOY10" is valid on Car Android Players, Soundbars, Underseat Subwoofers, Car Speakers, and Combo Bundles.');
+        throw new Error('Code "VOEUXEOY15" is valid on Car Android Players, Soundbars, Underseat Subwoofers, Car Speakers, and Combo Bundles.');
       }
-      return { valid: true, type: 'PROMO', discountAmount: Math.round(eligibleSubtotal * 0.10), code };
+      return { valid: true, type: 'PROMO', discountAmount: Math.round(eligibleSubtotal * 0.15), code };
     }
 
     // 3. Standard Static Promo Codes (Universal — 1 use per account)

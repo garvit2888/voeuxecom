@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { isDiwaliSaleActive } from '../utils/diwaliOffers';
+import { isNewYearCelebrationActive } from '../utils/eoySale';
 
 /**
  * Celebratory Diwali Firecracker Rockets Canvas Animation
@@ -13,8 +13,8 @@ export const DiwaliFireworks = () => {
   const isSpawningRef = useRef(true);
 
   useEffect(() => {
-    // Only run if Diwali Sale is active
-    if (!isDiwaliSaleActive()) {
+    // Run celebratory firecrackers for 15 seconds on load during End of Year / New Year season
+    if (!isNewYearCelebrationActive()) {
       setIsActive(false);
       return;
     }
@@ -262,7 +262,7 @@ export const DiwaliFireworks = () => {
   return (
     <canvas
       ref={canvasRef}
-      className="fixed inset-0 pointer-events-none z-[100] w-full h-full select-none"
+      className="fixed inset-0 pointer-events-none z-[9998] w-full h-full select-none"
     />
   );
 };

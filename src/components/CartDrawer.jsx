@@ -67,10 +67,10 @@ export const CartDrawer = () => {
     ? 399 
     : (hasSpeakerProduct ? 199 : (hasAmpProduct ? 150 : 0));
 
-  // Enforce no-coupon rule on bundles EXCEPT for VOEUXEOY10 during active End of Year Sale
+  // Enforce no-coupon rule on bundles EXCEPT for VOEUXEOY15 during active 28th Dec End of Year Sale
   useEffect(() => {
     if (hasBundleProduct && appliedVoucherCode) {
-      const allowEoyOnBundle = appliedVoucherCode === 'VOEUXEOY10' && isEoySaleActive();
+      const allowEoyOnBundle = appliedVoucherCode === 'VOEUXEOY15' && isEoySaleActive();
       if (!allowEoyOnBundle) {
         setAppliedVoucherCode('');
         setDiscountAmount(0);
@@ -81,16 +81,16 @@ export const CartDrawer = () => {
     }
   }, [hasBundleProduct, appliedVoucherCode, addToast]);
 
-  // Dynamically recalculate percentage discounts (VOEUXEOY10 / VOEUX5) whenever cart items or quantities change,
-  // and auto-expire VOEUXEOY10 the instant the New Year countdown finishes.
+  // Dynamically recalculate percentage discounts (VOEUXEOY15 / VOEUX5) whenever cart items or quantities change,
+  // and auto-expire VOEUXEOY15 the instant the 28th Dec countdown finishes.
   useEffect(() => {
     if (!appliedVoucherCode) return;
-    if (appliedVoucherCode === 'VOEUXEOY10') {
-      if (!isEoySaleActive()) {
+    if (appliedVoucherCode === 'VOEUXEOY15' || appliedVoucherCode === 'VOEUXEOY10') {
+      if (appliedVoucherCode === 'VOEUXEOY10' || !isEoySaleActive()) {
         setAppliedVoucherCode('');
         setDiscountAmount(0);
         setCouponCode('');
-        addToast('VOEUX End of Year Sale has ended — prices returned to regular.', 'info');
+        addToast('VOEUX Sale offer updated — prices returned to regular.', 'info');
         return;
       }
       const eligibleSubtotal = (cart || []).reduce((sum, item) => {
@@ -103,9 +103,9 @@ export const CartDrawer = () => {
         setAppliedVoucherCode('');
         setDiscountAmount(0);
         setCouponCode('');
-        addToast('Code "VOEUXEOY10" removed (no eligible items in cart).', 'info');
+        addToast('Code "VOEUXEOY15" removed (no eligible items in cart).', 'info');
       } else {
-        setDiscountAmount(Math.round(eligibleSubtotal * 0.10));
+        setDiscountAmount(Math.round(eligibleSubtotal * 0.15));
       }
     } else if (appliedVoucherCode === 'VOEUX5') {
       setDiscountAmount(Math.round(cartTotal * 0.05));
@@ -193,13 +193,15 @@ export const CartDrawer = () => {
       return;
     }
 
-    // 2. Prevent combining bundles with coupons EXCEPT VOEUXEOY10 while End of Year Sale is active
+    // 2. Prevent combining bundles with coupons EXCEPT VOEUXEOY15 while 28th Dec End of Year Sale is active
     const normalizedCandidate = (couponCode || '').trim().toUpperCase();
-    const isEoyBundleAllowed = normalizedCandidate === 'VOEUXEOY10' && isEoySaleActive();
+    const isEoyBundleAllowed = normalizedCandidate === 'VOEUXEOY15' && isEoySaleActive();
     const hasBundle = cart.some(item => item && (item.isBundle || item.noCouponAllowed || (item.product && (item.product.isBundle || item.product.category === 'bundles' || item.product.id?.includes('bundle')))));
     if (hasBundle && !isEoyBundleAllowed) {
       const msg = isEoySaleActive()
-        ? '* ONLY END OF YEAR SALE CODE "VOEUXEOY10" IS APPLICABLE ON COMBO BUNDLES'
+        ? '* ONLY END OF YEAR SALE CODE "VOEUXEOY15" (15% OFF) IS APPLICABLE ON COMBO BUNDLES'
+        : normalizedCandidate === 'VOEUXEOY15'
+        ? '* CODE "VOEUXEOY15" (15% OFF) GOES LIVE TONIGHT AT 12:00 AM MIDNIGHT (28TH DEC)'
         : '* COUPON CODES ARE NOT APPLICABLE ON THIS BUNDLE';
       setCouponError(msg);
       addToast(msg, 'warning');
@@ -430,7 +432,7 @@ export const CartDrawer = () => {
                   <form onSubmit={handleApplyCoupon} className="flex gap-2">
                     <input
                       type="text"
-                      placeholder={appliedVoucherCode ? `${appliedVoucherCode} active (1 code per order)` : 'Enter code (e.g. VOEUXEOY10)'}
+                      placeholder={appliedVoucherCode ? `${appliedVoucherCode} active (1 code per order)` : 'Enter code (e.g. VOEUXEOY15)'}
                       value={couponCode}
                       disabled={isVoeuxCashApplied || Boolean(appliedVoucherCode)}
                       onChange={e => {
@@ -457,11 +459,11 @@ export const CartDrawer = () => {
                       <button
                         type="button"
                         onClick={async () => {
-                          setCouponCode('VOEUXEOY10');
+                          setCouponCode('VOEUXEOY15');
                           setCouponError('');
                           setVerifyingCoupon(true);
                           try {
-                            const res = await verifyAndApplyVoucher('VOEUXEOY10');
+                            const res = await verifyAndApplyVoucher('VOEUXEOY15');
                             if (res && res.valid) {
                               setDiscountAmount(res.discountAmount);
                               setAppliedVoucherCode(res.code);
@@ -475,7 +477,7 @@ export const CartDrawer = () => {
                         }}
                         className="text-[11px] text-red-700 hover:text-red-900 underline underline-offset-2 font-medium text-left cursor-pointer"
                       >
-                        Tap to apply VOEUXEOY10 (10% OFF End of Year Sale)
+                        Tap to apply VOEUXEOY15 (15% OFF — 28th Dec End of Year Sale)
                       </button>
                     )}
 

@@ -119,14 +119,14 @@ export const DiwaliPriceDisplay = ({
           </span>
         )}
 
-        {/* Subtle Editorial 10% Off Indicator (Zero boxy clutter) */}
+        {/* Subtle Editorial 15% Off Indicator (Zero boxy clutter) */}
         {showBadge && (
           <span
             className={`${sizeClasses.note} font-semibold tracking-wide ${
-              isDark ? 'text-red-400' : 'text-red-600'
+              isDark ? 'text-amber-300' : 'text-red-600'
             }`}
           >
-            10% OFF · VOEUXEOY10
+            15% OFF · VOEUXEOY15
           </span>
         )}
       </div>

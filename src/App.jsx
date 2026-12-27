@@ -34,7 +34,7 @@ import { CustomerAssistanceReviews } from './components/CustomerAssistanceReview
 import { PcbQualitySection } from './components/PcbQualitySection';
 import { WhyChooseVoeuxPage } from './components/WhyChooseVoeuxPage';
 import { ChristmasTopBanner } from './components/ChristmasTopBanner';
-import { ChristmasSnowfall } from './components/ChristmasSnowfall';
+import { DiwaliFireworks } from './components/DiwaliFireworks';
 import { SantaSleighFlyby } from './components/SantaSleighFlyby';
 import { VirtualFitPage, AutomotiveDashboardOutline } from './components/VirtualFitPage';
 import { CarFitmentGuidePage } from './components/CarFitmentGuidePage';
@@ -632,9 +632,9 @@ const MainContent = () => {
       )}
 
       <ConfettiOverlay />
-      {/* 15-Second Christmas Snowfall Overlay on Website Load */}
-      <ChristmasSnowfall durationMs={15000} />
-      {/* Santa Claus in Sleigh with Gifts & Reindeer Flyby (on load + every 5 minutes) */}
+      {/* 15-Second Celebratory Firecrackers Overlay on Website Load */}
+      <DiwaliFireworks />
+      {/* "2027 COMING SOON" Golden Comet Diagonal Flyby (on load + every 5 minutes) */}
       <SantaSleighFlyby intervalMs={5 * 60 * 1000} durationMs={10000} />
       <CartDrawer />
       <CustomerAuthModal />
