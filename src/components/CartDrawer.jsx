@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useShop } from '../context/ShopContext';
-import { isEoySaleActive, isEoyEligibleProduct, getActiveEoyOffer } from '../utils/eoySale';
+import { isEoySaleActive, isEoyEligibleProduct, getActiveEoyOffer, getEoyPricing } from '../utils/eoySale';
 import { X, ShoppingCart, Trash2, Plus, Minus, CheckCircle, ArrowRight, MapPin, CreditCard, ShieldCheck, User, Truck, ChevronRight, AlertCircle } from 'lucide-react';
 
 export const CartDrawer = () => {
@@ -75,58 +75,39 @@ export const CartDrawer = () => {
     return () => clearInterval(interval);
   }, []);
 
-  // Enforce no-coupon rule on bundles EXCEPT for the currently active End of Year Sale code (VOEUXEOY10 till midnight -> VOEUXEOY15 on 28th Dec)
-  useEffect(() => {
-    if (hasBundleProduct && appliedVoucherCode) {
-      const allowEoyOnBundle = activeOffer.active && appliedVoucherCode === activeOffer.code;
-      if (!allowEoyOnBundle) {
-        setAppliedVoucherCode('');
-        setDiscountAmount(0);
-        setCouponCode('');
-        setCouponError('');
-        addToast('This coupon code cannot be applied to orders containing bundles.', 'warning');
-      }
-    }
-  }, [hasBundleProduct, appliedVoucherCode, activeOffer, addToast]);
+  // Total automatic instant savings applied across all cart items during New Year's Eve Mega Sale
+  const megaSaleSavingsTotal = cart.reduce((sum, item) => {
+    if (!item || !item.product) return sum;
+    const pricing = getEoyPricing(item.product, null, activeOffer.active);
+    return sum + pricing.discountAmount * Number(item.quantity || 1);
+  }, 0);
 
-  // Dynamically recalculate percentage discounts (VOEUXEOY10 / VOEUXEOY15 / VOEUX5) whenever cart items or phase changes,
-  // and auto-transition cleanly at midnight & at sale end.
+  // Enforce no-coupon rule on bundles and clear extra coupons while automatic Mega Sale flat discount is active
   useEffect(() => {
     if (!appliedVoucherCode) return;
-    if (appliedVoucherCode === 'VOEUXEOY10' || appliedVoucherCode === 'VOEUXEOY15') {
-      if (!activeOffer.active) {
-        setAppliedVoucherCode('');
-        setDiscountAmount(0);
-        setCouponCode('');
-        addToast('VOEUX End of Year Sale has ended — prices returned to regular.', 'info');
-        return;
-      }
-      // If cart stayed open across 12:00 AM Midnight while VOEUXEOY10 was applied, seamlessly upgrade to VOEUXEOY15!
-      const effectiveCode = activeOffer.code;
-      const effectivePercent = activeOffer.discountPercent;
-      if (appliedVoucherCode !== effectiveCode) {
-        setAppliedVoucherCode(effectiveCode);
-        setCouponCode(effectiveCode);
-        addToast(`Sale upgraded to ${activeOffer.percentNumber}% OFF (${effectiveCode})!`, 'success');
-      }
-      const eligibleSubtotal = (cart || []).reduce((sum, item) => {
-        if (item && item.product && isEoyEligibleProduct(item.product)) {
-          return sum + Number(item.product.price || 0) * Number(item.quantity || 1);
-        }
-        return sum;
-      }, 0);
-      if (eligibleSubtotal <= 0) {
-        setAppliedVoucherCode('');
-        setDiscountAmount(0);
-        setCouponCode('');
-        addToast(`Code "${effectiveCode}" removed (no eligible items in cart).`, 'info');
-      } else {
-        setDiscountAmount(Math.round(eligibleSubtotal * effectivePercent));
-      }
-    } else if (appliedVoucherCode === 'VOEUX5') {
+    if (activeOffer.active) {
+      setAppliedVoucherCode('');
+      setDiscountAmount(0);
+      setCouponCode('');
+      setCouponError('');
+      return;
+    }
+    if (hasBundleProduct) {
+      setAppliedVoucherCode('');
+      setDiscountAmount(0);
+      setCouponCode('');
+      setCouponError('');
+      addToast('This coupon code cannot be applied to orders containing bundles.', 'warning');
+    }
+  }, [hasBundleProduct, appliedVoucherCode, activeOffer.active, addToast]);
+
+  // Dynamically recalculate VOEUX5 whenever cart items change (after Mega Sale ends)
+  useEffect(() => {
+    if (!appliedVoucherCode) return;
+    if (appliedVoucherCode === 'VOEUX5') {
       setDiscountAmount(Math.round(cartTotal * 0.05));
     }
-  }, [cart, cartTotal, appliedVoucherCode, activeOffer, addToast]);
+  }, [cart, cartTotal, appliedVoucherCode]);
 
   const voeuxCashDiscountAmount = (isVoeuxCashApplied && voeuxCashBalance >= 150) ? Math.min(voeuxCashBalance, Math.max(0, cartTotal - discountAmount)) : 0;
   const finalTotal = Math.max(0, cartTotal - discountAmount - voeuxCashDiscountAmount + shippingFee);
@@ -209,16 +190,16 @@ export const CartDrawer = () => {
       return;
     }
 
-    // 2. Prevent combining bundles with coupons EXCEPT the currently active End of Year code (VOEUXEOY10 till midnight -> VOEUXEOY15 on 28th Dec)
-    const normalizedCandidate = (couponCode || '').trim().toUpperCase();
-    const isEoyBundleAllowed = activeOffer.active && normalizedCandidate === activeOffer.code;
+    // 2. Prevent stacking additional coupons while New Year's Eve Mega Sale instant discounts are active or on bundles
+    if (activeOffer.active && megaSaleSavingsTotal > 0) {
+      const msg = 'New Year’s Eve Mega Sale instant discount is already applied to your items and cannot be combined with promo codes.';
+      setCouponError(msg);
+      addToast(msg, 'warning');
+      return;
+    }
     const hasBundle = cart.some(item => item && (item.isBundle || item.noCouponAllowed || (item.product && (item.product.isBundle || item.product.category === 'bundles' || item.product.id?.includes('bundle')))));
-    if (hasBundle && !isEoyBundleAllowed) {
-      const msg = activeOffer.active
-        ? normalizedCandidate === 'VOEUXEOY15' && activeOffer.phase === 'eoy10'
-          ? '* CODE "VOEUXEOY15" (15% OFF) STARTS AT 12:00 AM MIDNIGHT — USE "VOEUXEOY10" (10% OFF) TILL MIDNIGHT'
-          : `* ONLY ACTIVE END OF YEAR CODE "${activeOffer.code}" (${activeOffer.percentNumber}% OFF) IS APPLICABLE ON COMBO BUNDLES`
-        : '* COUPON CODES ARE NOT APPLICABLE ON THIS BUNDLE';
+    if (hasBundle) {
+      const msg = '* COUPON CODES ARE NOT APPLICABLE ON THIS BUNDLE';
       setCouponError(msg);
       addToast(msg, 'warning');
       return;
@@ -429,9 +410,25 @@ export const CartDrawer = () => {
                           </button>
                         </div>
 
-                        <span className="text-sm font-extrabold text-[#3B429F]">
-                          ₹{(item.product.price * item.quantity).toLocaleString('en-IN')}
-                        </span>
+                        {(() => {
+                          const itemPricing = getEoyPricing(item.product, null, activeOffer.active);
+                          const regLineTotal = itemPricing.regularPrice * item.quantity;
+                          const saleLineTotal = itemPricing.salePrice * item.quantity;
+                          return itemPricing.hasSaleDiscount ? (
+                            <div className="text-right">
+                              <span className="text-[11px] text-gray-400 line-through mr-1.5 font-semibold">
+                                ₹{regLineTotal.toLocaleString('en-IN')}
+                              </span>
+                              <span className="text-sm font-extrabold text-[#3B429F]">
+                                ₹{saleLineTotal.toLocaleString('en-IN')}
+                              </span>
+                            </div>
+                          ) : (
+                            <span className="text-sm font-extrabold text-[#3B429F]">
+                              ₹{regLineTotal.toLocaleString('en-IN')}
+                            </span>
+                          );
+                        })()}
                       </div>
                     </div>
                   </div>
@@ -468,37 +465,12 @@ export const CartDrawer = () => {
                     </button>
                   </form>
 
-                  {!appliedVoucherCode &&
-                    !isVoeuxCashApplied &&
-                    activeOffer.active &&
-                    cart.some((i) => i && i.product && isEoyEligibleProduct(i.product)) && (
-                      <button
-                        type="button"
-                        onClick={async () => {
-                          const targetCode = activeOffer.code;
-                          setCouponCode(targetCode);
-                          setCouponError('');
-                          setVerifyingCoupon(true);
-                          try {
-                            const res = await verifyAndApplyVoucher(targetCode);
-                            if (res && res.valid) {
-                              setDiscountAmount(res.discountAmount);
-                              setAppliedVoucherCode(res.code);
-                              addToast(`Code "${res.code}" applied! Saved ₹${res.discountAmount}`, 'success');
-                            }
-                          } catch (err) {
-                            setCouponError(err.message || 'Unable to apply code');
-                          } finally {
-                            setVerifyingCoupon(false);
-                          }
-                        }}
-                        className="text-[11px] text-red-700 hover:text-red-900 underline underline-offset-2 font-medium text-left cursor-pointer"
-                      >
-                        {activeOffer.phase === 'eoy10'
-                          ? 'Tap to apply VOEUXEOY10 (10% OFF — Valid Till 12 AM Midnight)'
-                          : 'Tap to apply VOEUXEOY15 (15% OFF — 28th Dec End of Year Sale)'}
-                      </button>
-                    )}
+                  {activeOffer.active && megaSaleSavingsTotal > 0 && (
+                    <div className="flex items-center justify-between p-2.5 bg-emerald-50 border border-emerald-200 rounded-xl text-emerald-800 text-[11px] font-bold">
+                      <span>✨ New Year&apos;s Eve Mega Sale Instant Savings</span>
+                      <span>−₹{megaSaleSavingsTotal.toLocaleString('en-IN')} Applied</span>
+                    </div>
+                  )}
 
                   {/* VOEUX Cash Active Notice */}
                   {isVoeuxCashApplied && (
@@ -881,12 +853,18 @@ export const CartDrawer = () => {
                 )}
               </div>
 
-              {/* Price Breakdown Card */}
-              <div className="space-y-2 text-xs pt-3 border-t border-gray-100 bg-slate-50/70 p-3.5 rounded-2xl border border-slate-200/80">
-                <div className="flex justify-between text-gray-500">
-                  <span>Subtotal ({cart.length} items)</span>
-                  <span className="font-semibold text-gray-900">₹{cartTotal.toLocaleString('en-IN')}</span>
-                </div>
+                {/* Price Breakdown Card */}
+                <div className="space-y-2 text-xs pt-3 border-t border-gray-100 bg-slate-50/70 p-3.5 rounded-2xl border border-slate-200/80">
+                  {activeOffer.active && megaSaleSavingsTotal > 0 && (
+                    <div className="flex justify-between text-emerald-700 font-bold bg-emerald-50 p-2 rounded-xl border border-emerald-100">
+                      <span>✨ Mega Sale Instant Discount</span>
+                      <span>−₹{megaSaleSavingsTotal.toLocaleString('en-IN')} Included</span>
+                    </div>
+                  )}
+                  <div className="flex justify-between text-gray-500">
+                    <span>Subtotal ({cart.length} items)</span>
+                    <span className="font-semibold text-gray-900">₹{cartTotal.toLocaleString('en-IN')}</span>
+                  </div>
                 {discountAmount > 0 && (
                   <div className="flex justify-between text-emerald-600 font-bold bg-emerald-50 p-2 rounded-xl border border-emerald-100">
                     <span>Voucher Discount ({appliedVoucherCode || 'PROMO'})</span>

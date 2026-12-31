@@ -5,7 +5,7 @@ import { ProductImageGallery } from './ProductImageGallery';
 import { CAR_MODELS } from '../data/products';
 import { ProductCard } from './ProductCard';
 import { DiwaliPriceDisplay } from './DiwaliPriceDisplay';
-import { isProductOutOfStock, isProductLowStockUrgent } from '../utils/eoySale';
+import { isProductOutOfStock, isProductLowStockUrgent, getEffectiveUnitPrice } from '../utils/eoySale';
 import { VIRTUAL_FIT_SUPPORTED_IDS } from './VirtualFitPage';
 import {
   ShieldCheck,
@@ -368,7 +368,8 @@ export const ProductDetailPage = () => {
                   <button
                     onClick={() => {
                       const carDetails = carMake ? ` for my ${carMake} ${carModel} (${carYear})` : '';
-                      const waText = encodeURIComponent(`Hello VOEUX Team, I am interested in ordering the "${finalProduct.name}" (₹${finalProduct.price?.toLocaleString('en-IN')})${carDetails}. Could you please assist me with order, payment, and delivery?`);
+                      const effectivePrice = getEffectiveUnitPrice(finalProduct);
+                      const waText = encodeURIComponent(`Hello VOEUX Team, I am interested in ordering the "${finalProduct.name}" (₹${effectivePrice?.toLocaleString('en-IN')})${carDetails}. Could you please assist me with order, payment, and delivery?`);
                       window.open(`https://wa.me/919999484530?text=${waText}`, '_blank');
                     }}
                     className="w-full bg-[#25D366] hover:bg-[#1EBE5D] text-white text-xs font-bold py-2.5 rounded-xl transition flex items-center justify-center gap-2 cursor-pointer"

@@ -4,29 +4,20 @@ import { Clock } from 'lucide-react';
 
 /**
  * EoyCountdownTimer
- * Responsive across Mobile, Tablet/iPad, and Desktop:
- * - Phase 'eoy10' (Till 12:00 AM Midnight Tonight):
- *     Counts down to "28TH DEC 15% OFF SALE STARTS AT 12 AM IN"
- * - Phase 'eoy15' (All Day Tomorrow 28th December):
- *     Counts down to "28TH DEC 15% OFF SALE ENDS IN"
+ * Live countdown for VOEUX® New Year's Eve Mega Sale across Mobile, Tablet & Desktop.
+ * Counts down to New Year's Midnight (Jan 1, 2027 00:00:00 IST) and automatically
+ * reverts all prices back to original the instant the countdown finishes.
  */
 export const EoyCountdownTimer = ({ onExpire }) => {
   const computeSnapshot = () => {
     const phase = getEoySalePhase();
-    const now = Date.now();
-    if (phase === 'eoy10') {
-      return {
-        phase,
-        remaining: Math.max(0, EOY_SALE_CONFIG.eoy15StartDateMs - now),
-      };
+    if (phase !== 'live') {
+      return { phase: 'ended', remaining: 0 };
     }
-    if (phase === 'eoy15') {
-      return {
-        phase,
-        remaining: Math.max(0, EOY_SALE_CONFIG.eoy15EndDateMs - now),
-      };
-    }
-    return { phase: 'ended', remaining: 0 };
+    return {
+      phase: 'live',
+      remaining: Math.max(0, EOY_SALE_CONFIG.endDateMs - Date.now()),
+    };
   };
 
   const [snapshot, setSnapshot] = useState(computeSnapshot);
@@ -35,7 +26,7 @@ export const EoyCountdownTimer = ({ onExpire }) => {
     const update = () => {
       const next = computeSnapshot();
       setSnapshot(next);
-      if (next.phase === 'ended' && onExpire) {
+      if ((next.phase === 'ended' || next.remaining <= 0) && onExpire) {
         onExpire();
       }
     };
@@ -55,18 +46,13 @@ export const EoyCountdownTimer = ({ onExpire }) => {
   const minutes = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
   const seconds = Math.floor((timeLeft % (1000 * 60)) / 1000);
 
-  const labelText =
-    snapshot.phase === 'eoy10'
-      ? '28TH DEC 15% OFF SALE STARTS AT 12 AM IN'
-      : '28TH DEC 15% OFF SALE ENDS IN';
-
   return (
     <div className="flex flex-col items-center justify-center w-full select-none">
       {/* Header */}
       <div className="flex items-center justify-center gap-1.5 sm:gap-2 mb-2 sm:mb-3 text-center px-2">
         <Clock className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-amber-400 animate-pulse shrink-0" />
         <span className="text-[9.5px] sm:text-xs md:text-sm font-black tracking-[0.15em] sm:tracking-[0.22em] text-amber-100 uppercase">
-          {labelText}
+          NEW YEAR&apos;S EVE MEGA SALE ENDS IN
         </span>
       </div>
 

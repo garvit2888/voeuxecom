@@ -1,7 +1,7 @@
 import React, { createContext, useContext, useState, useEffect, useMemo } from 'react';
 import { PRODUCTS } from '../data/products';
 import { fetchLiveFlipkartPrice } from '../utils/flipkartPriceScraper';
-import { isEoySaleActive, isEoyEligibleProduct, isProductOutOfStock, getEoySalePhase } from '../utils/eoySale';
+import { isEoySaleActive, isEoyEligibleProduct, isProductOutOfStock, getEoySalePhase, getEffectiveUnitPrice } from '../utils/eoySale';
 
 const ShopContext = createContext();
 
@@ -390,7 +390,18 @@ export const ShopProvider = ({ children }) => {
     return true;
   };
 
-  const cartTotal = cart.reduce((sum, item) => sum + item.product.price * item.quantity, 0);
+  const [liveSalePhase, setLiveSalePhase] = useState(() => getEoySalePhase());
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setLiveSalePhase(getEoySalePhase());
+    }, 1000);
+    return () => clearInterval(timer);
+  }, []);
+
+  const cartTotal = cart.reduce((sum, item) => {
+    const unitPrice = liveSalePhase === 'live' ? getEffectiveUnitPrice(item.product) : Number(item.product?.price || 0);
+    return sum + unitPrice * item.quantity;
+  }, 0);
   const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
 
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
@@ -685,44 +696,13 @@ export const ShopProvider = ({ children }) => {
     }
 
     // 2. End of Year Sale Promo Code (10% OFF on Android Players, Underseat Subwoofer, Soundbar & 6"/6.5" Car Speakers)
-    if (code === 'VOEUXEOY10') {
-      const phase = getEoySalePhase();
-      if (phase !== 'eoy10') {
-        if (phase === 'eoy15') {
-          throw new Error('Code "VOEUXEOY10" ended at midnight — use code "VOEUXEOY15" today (28th Dec) for 15% OFF!');
-        }
-        throw new Error('The VOEUX End of Year Sale (code "VOEUXEOY10") has ended.');
-      }
-      const eligibleSubtotal = (cart || []).reduce((sum, item) => {
-        if (item && item.product && isEoyEligibleProduct(item.product)) {
-          return sum + Number(item.product.price || 0) * Number(item.quantity || 1);
-        }
-        return sum;
-      }, 0);
-      if (eligibleSubtotal <= 0) {
-        throw new Error('Code "VOEUXEOY10" is valid on Car Android Players, Soundbars, Underseat Subwoofers, Car Speakers, and Combo Bundles.');
-      }
-      return { valid: true, type: 'PROMO', discountAmount: Math.round(eligibleSubtotal * 0.10), code };
+    // 2. While New Year's Eve Mega Sale instant flat discounts (up to ₹1,500 OFF) are auto-applied, prevent promo stacking
+    if (isEoySaleActive()) {
+      throw new Error('VOEUX New Year’s Eve Mega Sale instant discount is already applied to your cart items and cannot be combined with promo codes.');
     }
 
-    if (code === 'VOEUXEOY15') {
-      const phase = getEoySalePhase();
-      if (phase !== 'eoy15') {
-        if (phase === 'eoy10') {
-          throw new Error('Code "VOEUXEOY15" (15% OFF) starts tonight at 12:00 AM Midnight (28th Dec). Till midnight, use code "VOEUXEOY10" for 10% OFF!');
-        }
-        throw new Error('The VOEUX 28th December Sale (code "VOEUXEOY15") has ended.');
-      }
-      const eligibleSubtotal = (cart || []).reduce((sum, item) => {
-        if (item && item.product && isEoyEligibleProduct(item.product)) {
-          return sum + Number(item.product.price || 0) * Number(item.quantity || 1);
-        }
-        return sum;
-      }, 0);
-      if (eligibleSubtotal <= 0) {
-        throw new Error('Code "VOEUXEOY15" is valid on Car Android Players, Soundbars, Underseat Subwoofers, Car Speakers, and Combo Bundles.');
-      }
-      return { valid: true, type: 'PROMO', discountAmount: Math.round(eligibleSubtotal * 0.15), code };
+    if (code === 'VOEUXEOY10' || code === 'VOEUXEOY15') {
+      throw new Error(`Code "${code}" has ended.`);
     }
 
     // 3. Standard Static Promo Codes (Universal — 1 use per account)
@@ -1080,7 +1060,8 @@ export const ShopProvider = ({ children }) => {
       items: cart.map(i => ({
         id: i.product.id,
         name: i.product.name,
-        price: i.product.price,
+        price: getEffectiveUnitPrice(i.product),
+        regularPrice: i.product.price,
         quantity: i.quantity,
         image: i.product.image,
         carMake: i.product.carMake,
