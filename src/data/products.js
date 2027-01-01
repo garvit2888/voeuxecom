@@ -159,7 +159,11 @@ const RAW_PRODUCTS = [
     isBestseller: true,
     image: '/images/voeux_dual_knob_piano_hero.jpg',
     featuresBannerImage: '/images/dual_knob_piano_features.jpg',
-    gallery: ['/images/voeux_dual_knob_piano_hero.jpg'],
+    gallery: [
+      '/images/voeux_dual_knob_piano_hero.jpg',
+      '/images/voeux_x80_gallery_2.jpg',
+      '/images/voeux_x80_gallery_3.jpg'
+    ],
     unboxingVideo: '/videos/voeux_dual_knob_piano_unboxing.mp4',
     shortSpecs: [
       '10.1 Inch QLED Touchscreen Display',
