@@ -3,6 +3,7 @@ import { useShop } from '../context/ShopContext';
 import { PRODUCTS } from '../data/products';
 import { Search, ShoppingCart, Menu, X, User, ChevronRight } from 'lucide-react';
 import { isEoyBannerActive, getEoySalePhase } from '../utils/eoySale';
+import { VoeuxStoriesDesktop } from './VoeuxStoriesDesktop';
 
 export const Navbar = () => {
   const {
@@ -108,9 +109,11 @@ export const Navbar = () => {
               ))}
             </div>
 
-            {/* Right: Search Icon, Profile Icon, Cart Icon with Red Counter Badge */}
-            <div className="flex items-center space-x-5 text-slate-200 shrink-0">
-              
+            {/* Right: VOEUX Stories Circle (Desktop Only), Search Icon, Profile Icon, Cart Icon */}
+            <div className="flex items-center space-x-4 xl:space-x-5 text-slate-200 shrink-0">
+              {/* Instagram-Style VOEUX® Stories Circle (Beside Search Icon — Desktop Only) */}
+              <VoeuxStoriesDesktop />
+
               {/* Search Toggle Icon */}
               <div className="relative">
                 <button
