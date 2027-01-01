@@ -234,8 +234,10 @@ export const Navbar = () => {
           />
         </div>
 
-        {/* Right: Account & Cart Buttons */}
-        <div className="flex items-center gap-3">
+        {/* Right: VOEUX Stories Circle, Account (Person Icon) & Cart Buttons */}
+        <div className="flex items-center gap-2.5 sm:gap-3">
+          <VoeuxStoriesDesktop compactMobile />
+
           <button
             onClick={handleAccountClick}
             className="p-1 text-white hover:text-indigo-100 transition cursor-pointer active:scale-95"

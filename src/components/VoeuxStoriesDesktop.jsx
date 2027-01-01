@@ -56,7 +56,7 @@ const VOEUX_STORIES = [
  * with segmented progress bars, auto-advance, tap/arrow navigation, sound & pause controls,
  * side preview cards, and direct "View Product" CTA.
  */
-export const VoeuxStoriesDesktop = () => {
+export const VoeuxStoriesDesktop = ({ compactMobile = false }) => {
   const { setSelectedProductModal, productsList } = useShop();
   const catalog = productsList || PRODUCTS;
 
@@ -70,6 +70,12 @@ export const VoeuxStoriesDesktop = () => {
   const videoRef = useRef(null);
   const rafRef = useRef(null);
   const holdStartRef = useRef(0);
+  const touchGestureRef = useRef({
+    startX: 0,
+    startY: 0,
+    startTime: 0,
+    swiped: false,
+  });
 
   const currentStory = VOEUX_STORIES[storyIdx] || VOEUX_STORIES[0];
   const currentProduct = catalog.find((p) => p.id === currentStory.productId);
@@ -210,25 +216,31 @@ export const VoeuxStoriesDesktop = () => {
         }
       `}</style>
 
-      {/* Desktop-Only Instagram-Style VOEUX® Story Circle Button (Beside Search Icon) */}
+      {/* Instagram-Style VOEUX® Story Circle Button (Desktop Navbar OR Mobile Capsule Nav) */}
       <button
         type="button"
         onClick={openFromNavbar}
         title="Watch VOEUX® Unboxing Stories"
         aria-label="Watch VOEUX Unboxing Stories"
-        className="hidden lg:inline-flex items-center gap-2 group cursor-pointer relative focus:outline-none"
+        className={`${
+          compactMobile ? 'inline-flex lg:hidden' : 'hidden lg:inline-flex'
+        } items-center justify-center group cursor-pointer relative focus:outline-none active:scale-95 transition-transform`}
       >
-        <span className="relative w-9 h-9 rounded-full flex items-center justify-center p-[2.2px] overflow-hidden shadow-[0_0_14px_rgba(236,72,153,0.35)] group-hover:scale-105 transition-transform">
+        <span
+          className={`relative ${
+            compactMobile ? 'w-7 h-7 p-[2px]' : 'w-9 h-9 p-[2.2px]'
+          } rounded-full flex items-center justify-center overflow-hidden shadow-[0_0_14px_rgba(236,72,153,0.4)] group-hover:scale-105 transition-transform`}
+        >
           {/* Animated Instagram-Style Multi-Hue Ring */}
           <span
             className={`absolute inset-0 rounded-full ${
               allSeen
-                ? 'bg-gradient-to-tr from-slate-500 via-indigo-400 to-slate-400'
+                ? 'bg-gradient-to-tr from-slate-400 via-indigo-300 to-slate-300'
                 : 'voeux-story-ring-gradient'
             }`}
           />
           {/* Inner Black Avatar Circle with VOEUX® Logo */}
-          <span className="relative z-10 w-full h-full rounded-full bg-black border-[1.5px] border-slate-950 flex items-center justify-center overflow-hidden px-1">
+          <span className="relative z-10 w-full h-full rounded-full bg-black border border-slate-950 flex items-center justify-center overflow-hidden px-0.5">
             <img
               src="/images/voeux_logo.png"
               alt="VOEUX Stories"
@@ -238,16 +250,16 @@ export const VoeuxStoriesDesktop = () => {
         </span>
       </button>
 
-      {/* Fullscreen Instagram Web Desktop Stories Overlay */}
+      {/* Fullscreen Instagram Stories Overlay (Mobile, Tablet & Desktop) */}
       {isOpen &&
         typeof document !== 'undefined' &&
         createPortal(
           <div
             onClick={closeStories}
-            className="hidden lg:flex fixed inset-0 z-[200] bg-black/95 backdrop-blur-md items-center justify-center select-none animate-in fade-in duration-200"
+            className="flex fixed inset-0 z-[200] bg-black sm:bg-black/95 backdrop-blur-md items-center justify-center select-none animate-in fade-in duration-200"
           >
-            {/* Top-Left VOEUX Brand Mark & Top-Right Close Button (Instagram Web Layout) */}
-            <div className="absolute top-6 left-8 z-30 flex items-center gap-2.5 pointer-events-none">
+            {/* Desktop Top-Left VOEUX Brand Mark & Top-Right Close Button */}
+            <div className="hidden lg:flex absolute top-6 left-8 z-30 items-center gap-2.5 pointer-events-none">
               <img
                 src="/images/voeux_logo.png"
                 alt="VOEUX®"
@@ -265,18 +277,18 @@ export const VoeuxStoriesDesktop = () => {
                 closeStories();
               }}
               aria-label="Close VOEUX Stories"
-              className="absolute top-6 right-8 z-30 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition cursor-pointer"
+              className="hidden lg:flex absolute top-6 right-8 z-30 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white items-center justify-center transition cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
 
-            {/* Desktop Three-Panel Instagram Web Stage (Prev Preview | Active Story | Next Preview) */}
+            {/* Responsive Story Stage: Fullscreen on Mobile, Centered Card on Tablet, 3-Panel on Desktop */}
             <div
               onClick={(e) => e.stopPropagation()}
-              className="relative flex items-center justify-center gap-7 xl:gap-10"
+              className="relative w-full sm:w-auto h-full sm:h-auto flex items-center justify-center gap-7 xl:gap-10"
             >
-              {/* Left Dimmed Previous Story Preview Card (Instagram Desktop Style) */}
-              <div className="w-[175px] xl:w-[200px] flex justify-end">
+              {/* Left Dimmed Previous Story Preview Card (Desktop Only) */}
+              <div className="hidden lg:flex w-[175px] xl:w-[200px] justify-end">
                 {storyIdx > 0 && (
                   <button
                     type="button"
@@ -306,18 +318,69 @@ export const VoeuxStoriesDesktop = () => {
                 )}
               </div>
 
-              {/* Prev Arrow Button */}
+              {/* Prev Arrow Button (Desktop) */}
               <button
                 type="button"
                 onClick={goPrev}
                 aria-label="Previous story"
-                className="w-10 h-10 rounded-full bg-white/15 hover:bg-white/30 text-white flex items-center justify-center transition cursor-pointer shrink-0"
+                className="hidden lg:flex w-10 h-10 rounded-full bg-white/15 hover:bg-white/30 text-white items-center justify-center transition cursor-pointer shrink-0"
               >
                 <ChevronLeft className="w-5 h-5" />
               </button>
 
               {/* ==================== ACTIVE 9:16 INSTAGRAM STORY PLAYER ==================== */}
-              <div className="relative h-[84vh] max-h-[770px] aspect-[9/16] rounded-2xl overflow-hidden bg-black shadow-[0_25px_80px_rgba(0,0,0,0.85)] border border-white/15 flex flex-col justify-between">
+              <div
+                onTouchStart={(e) => {
+                  const t = e.touches[0];
+                  if (!t) return;
+                  touchGestureRef.current = {
+                    startX: t.clientX,
+                    startY: t.clientY,
+                    startTime: Date.now(),
+                    swiped: false,
+                  };
+                  setIsPaused(true);
+                }}
+                onTouchMove={(e) => {
+                  const t = e.touches[0];
+                  if (!t) return;
+                  const dx = t.clientX - touchGestureRef.current.startX;
+                  const dy = t.clientY - touchGestureRef.current.startY;
+                  if (Math.abs(dx) > 28 || Math.abs(dy) > 28) {
+                    touchGestureRef.current.swiped = true;
+                  }
+                }}
+                onTouchEnd={(e) => {
+                  const t = e.changedTouches[0];
+                  const { startX, startY, startTime, swiped } = touchGestureRef.current;
+                  const heldMs = Date.now() - startTime;
+                  setIsPaused(false);
+                  if (!t) return;
+
+                  const dx = t.clientX - startX;
+                  const dy = t.clientY - startY;
+
+                  // Swipe down to close (like native Instagram mobile)
+                  if (dy > 85 && Math.abs(dy) > Math.abs(dx)) {
+                    touchGestureRef.current.blockClickUntil = Date.now() + 320;
+                    closeStories();
+                    return;
+                  }
+                  // Horizontal swipe left/right between stories
+                  if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
+                    touchGestureRef.current.blockClickUntil = Date.now() + 320;
+                    if (dx < 0) goNext();
+                    else goPrev();
+                    return;
+                  }
+                  // Long-press hold (> 240ms) simply resumes on finger lift without skipping
+                  if (heldMs >= 240 || swiped) {
+                    touchGestureRef.current.blockClickUntil = Date.now() + 320;
+                    return;
+                  }
+                }}
+                className="relative w-full h-[100dvh] sm:w-auto sm:h-[85vh] sm:max-h-[770px] sm:aspect-[9/16] sm:rounded-2xl overflow-hidden bg-black shadow-[0_25px_80px_rgba(0,0,0,0.85)] sm:border border-white/15 flex flex-col justify-between"
+              >
                 {/* Main Story Video */}
                 <video
                   ref={videoRef}
@@ -386,13 +449,17 @@ export const VoeuxStoriesDesktop = () => {
                       </div>
                     </div>
 
-                    {/* Pause/Play & Mute/Unmute Controls */}
-                    <div className="flex items-center gap-1.5 shrink-0">
+                    {/* Pause/Play, Mute/Unmute & Mobile Close Controls */}
+                    <div
+                      onTouchStart={(e) => e.stopPropagation()}
+                      onTouchEnd={(e) => e.stopPropagation()}
+                      className="flex items-center gap-1.5 shrink-0"
+                    >
                       <button
                         type="button"
                         onClick={() => setIsPaused((p) => !p)}
                         aria-label={isPaused ? 'Play story' : 'Pause story'}
-                        className="w-8 h-8 rounded-full bg-black/40 hover:bg-black/65 text-white flex items-center justify-center transition cursor-pointer"
+                        className="w-8 h-8 rounded-full bg-black/45 hover:bg-black/70 text-white flex items-center justify-center transition cursor-pointer"
                       >
                         {isPaused ? (
                           <Play className="w-4 h-4" />
@@ -404,13 +471,22 @@ export const VoeuxStoriesDesktop = () => {
                         type="button"
                         onClick={() => setIsMuted((m) => !m)}
                         aria-label={isMuted ? 'Unmute story' : 'Mute story'}
-                        className="w-8 h-8 rounded-full bg-black/40 hover:bg-black/65 text-white flex items-center justify-center transition cursor-pointer"
+                        className="w-8 h-8 rounded-full bg-black/45 hover:bg-black/70 text-white flex items-center justify-center transition cursor-pointer"
                       >
                         {isMuted ? (
                           <VolumeX className="w-4 h-4" />
                         ) : (
                           <Volume2 className="w-4 h-4" />
                         )}
+                      </button>
+                      {/* Mobile & Tablet Inline Close Button (Native Instagram App Position) */}
+                      <button
+                        type="button"
+                        onClick={closeStories}
+                        aria-label="Close story"
+                        className="lg:hidden w-8 h-8 rounded-full bg-black/45 hover:bg-black/70 text-white flex items-center justify-center transition cursor-pointer"
+                      >
+                        <X className="w-4 h-4" />
                       </button>
                     </div>
                   </div>
@@ -419,7 +495,10 @@ export const VoeuxStoriesDesktop = () => {
                 {/* Invisible Instagram Left / Right Tap Zones + Hold-to-Pause */}
                 <div className="relative z-10 flex-1 grid grid-cols-12">
                   <div
-                    onClick={goPrev}
+                    onClick={() => {
+                      if ((touchGestureRef.current.blockClickUntil || 0) > Date.now()) return;
+                      goPrev();
+                    }}
                     className="col-span-4 h-full cursor-pointer"
                     title="Previous story"
                   />
@@ -444,14 +523,21 @@ export const VoeuxStoriesDesktop = () => {
                     title="Hold to pause"
                   />
                   <div
-                    onClick={goNext}
+                    onClick={() => {
+                      if ((touchGestureRef.current.blockClickUntil || 0) > Date.now()) return;
+                      goNext();
+                    }}
                     className="col-span-4 h-full cursor-pointer"
                     title="Next story"
                   />
                 </div>
 
                 {/* Bottom Product Title & Direct "View Product" CTA Pill */}
-                <div className="relative z-20 px-4 pb-4 pt-10 bg-gradient-to-t from-black/85 via-black/45 to-transparent flex flex-col items-center text-center gap-2.5">
+                <div
+                  onTouchStart={(e) => e.stopPropagation()}
+                  onTouchEnd={(e) => e.stopPropagation()}
+                  className="relative z-20 px-4 pb-6 sm:pb-4 pt-10 bg-gradient-to-t from-black/85 via-black/45 to-transparent flex flex-col items-center text-center gap-2.5"
+                >
                   <p className="text-xs font-bold text-white drop-shadow">
                     {currentStory.title}
                   </p>
@@ -471,18 +557,18 @@ export const VoeuxStoriesDesktop = () => {
                 </div>
               </div>
 
-              {/* Next Arrow Button */}
+              {/* Next Arrow Button (Desktop) */}
               <button
                 type="button"
                 onClick={goNext}
                 aria-label="Next story"
-                className="w-10 h-10 rounded-full bg-white/15 hover:bg-white/30 text-white flex items-center justify-center transition cursor-pointer shrink-0"
+                className="hidden lg:flex w-10 h-10 rounded-full bg-white/15 hover:bg-white/30 text-white items-center justify-center transition cursor-pointer shrink-0"
               >
                 <ChevronRight className="w-5 h-5" />
               </button>
 
-              {/* Right Dimmed Next Story Preview Card (Instagram Desktop Style) */}
-              <div className="w-[175px] xl:w-[200px] flex justify-start">
+              {/* Right Dimmed Next Story Preview Card (Desktop Only) */}
+              <div className="hidden lg:flex w-[175px] xl:w-[200px] justify-start">
                 {storyIdx + 1 < VOEUX_STORIES.length && (
                   <button
                     type="button"
