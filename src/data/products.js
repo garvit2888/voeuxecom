@@ -30,6 +30,7 @@ const RAW_PRODUCTS = [
       '/images/voeux_x80_gallery_2.jpg',
       '/images/voeux_x80_gallery_3.jpg'
     ],
+    unboxingVideo: '/videos/voeux_x80_dual_knob_unboxing.mp4',
     shortSpecs: [
       '10.1" IPS Touchscreen Display',
       '4GB RAM + 64GB Storage',

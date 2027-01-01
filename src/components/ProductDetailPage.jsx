@@ -140,6 +140,8 @@ export const ProductDetailPage = () => {
       ? '/videos/voeux_single_knob_piano_unboxing.mp4'
       : isTS7
       ? '/videos/voeux_ts7_9inch_unboxing.mp4'
+      : isX80
+      ? '/videos/voeux_x80_dual_knob_unboxing.mp4'
       : null);
 
   const [isDesktopViewport, setIsDesktopViewport] = useState(() =>
