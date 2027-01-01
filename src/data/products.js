@@ -285,10 +285,10 @@ const RAW_PRODUCTS = [
     image: '/images/voeux_single_knob_piano_stereo.png',
     gallery: [
       '/images/voeux_single_knob_piano_stereo.png',
-      '/images/voeux_single_knob_piano_dashboard.jpg',
-      '/images/voeux_single_knob_piano_carplay_androidauto.jpg',
-      '/images/voeux_single_knob_piano_gemstone_front.jpg',
-      '/images/voeux_single_knob_piano_rear.jpg'
+      '/images/voeux_single_knob_piano_dashboard_v2.jpg',
+      '/images/voeux_single_knob_piano_carplay_androidauto_v2.jpg',
+      '/images/voeux_single_knob_piano_gemstone_front_v2.jpg',
+      '/images/voeux_single_knob_piano_rear_v2.jpg'
     ],
     shortSpecs: [
       'Single Knob & Physical Piano Buttons Design',
