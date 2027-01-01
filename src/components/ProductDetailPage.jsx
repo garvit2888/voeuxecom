@@ -22,8 +22,77 @@ import {
   HelpCircle,
   Zap,
   ShoppingCart,
-  Monitor
+  Monitor,
+  Volume2,
+  VolumeX
 } from 'lucide-react';
+
+const UnboxingVideoShowcase = ({ src, productName }) => {
+  const videoRef = useRef(null);
+  const [isMuted, setIsMuted] = useState(true);
+
+  useEffect(() => {
+    const el = videoRef.current;
+    if (!el) return;
+    el.defaultMuted = true;
+    el.muted = true;
+    setIsMuted(true);
+    const attemptPlay = () => {
+      el.play().catch(() => {});
+    };
+    attemptPlay();
+    document.addEventListener('visibilitychange', attemptPlay);
+    return () => document.removeEventListener('visibilitychange', attemptPlay);
+  }, [src]);
+
+  const toggleSound = () => {
+    const el = videoRef.current;
+    if (!el) return;
+    const nextMuted = !isMuted;
+    el.muted = nextMuted;
+    setIsMuted(nextMuted);
+    if (el.paused) {
+      el.play().catch(() => {});
+    }
+  };
+
+  return (
+    <div className="w-full flex flex-col items-center text-center">
+      <span className="text-[10px] font-bold uppercase tracking-[0.26em] text-[#3B429F]">
+        OFFICIAL VOEUX® UNBOXING
+      </span>
+      <h3 className="text-base sm:text-lg font-extrabold text-gray-900 mt-1 mb-4">
+        Inside the Box — Unboxing Preview
+      </h3>
+
+      <div className="relative w-full max-w-[320px] sm:max-w-[360px] xl:max-w-[380px] aspect-[9/16] rounded-2xl overflow-hidden bg-black shadow-lg border border-gray-200/80">
+        <video
+          ref={videoRef}
+          src={src}
+          autoPlay
+          loop
+          muted={isMuted}
+          playsInline
+          preload="auto"
+          aria-label={`${productName} Unboxing Video`}
+          onEnded={(e) => {
+            e.currentTarget.currentTime = 0;
+            e.currentTarget.play().catch(() => {});
+          }}
+          className="w-full h-full object-cover block"
+        />
+        <button
+          type="button"
+          onClick={toggleSound}
+          aria-label={isMuted ? 'Unmute unboxing video' : 'Mute unboxing video'}
+          className="absolute bottom-3 right-3 z-10 w-9 h-9 rounded-full bg-black/65 hover:bg-black/85 text-white border border-white/20 backdrop-blur-xs flex items-center justify-center transition cursor-pointer"
+        >
+          {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
+        </button>
+      </div>
+    </div>
+  );
+};
 
 export const ProductDetailPage = () => {
   const {
@@ -64,6 +133,21 @@ export const ProductDetailPage = () => {
   const isUnderseatSubwoofer = (product?.id === 'voeux-svx-und001-underseat-subwoofer' || product?.id?.includes('und001') || product?.category === 'subwoofers') && !isSoundbar;
   const isTS7 = product?.id?.includes('ts7') || product?.name?.toLowerCase().includes('ts7') || product?.name?.toLowerCase().includes('carbon black');
   const isX80 = product?.id?.includes('x80') || product?.name?.toLowerCase().includes('x80');
+  const isSingleKnobPiano = product?.id === 'voeux-single-knob-piano-4-64' || product?.id?.startsWith('voeux-single-knob-piano');
+  const unboxingVideoSrc = product?.unboxingVideo || (isSingleKnobPiano ? '/videos/voeux_single_knob_piano_unboxing.mp4' : null);
+
+  const [isDesktopViewport, setIsDesktopViewport] = useState(() =>
+    typeof window !== 'undefined' ? window.matchMedia('(min-width: 1024px)').matches : true
+  );
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const mq = window.matchMedia('(min-width: 1024px)');
+    const onChange = (e) => setIsDesktopViewport(e.matches);
+    setIsDesktopViewport(mq.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
   
   const featuresImage = isSoundbar ? null : (product?.featuresBannerImage || 
     (isDualKnobPiano ? '/images/dual_knob_piano_features.jpg' :
@@ -225,6 +309,13 @@ export const ProductDetailPage = () => {
                 setIsZoomOpen(true);
               }}
             />
+
+            {/* Desktop Unboxing Video — Fills the space below Product Images on the left of Product Details & Specifications, above PCB section */}
+            {unboxingVideoSrc && isDesktopViewport && (
+              <div className="hidden lg:flex w-full mt-8 pt-8 border-t border-gray-100 px-6 lg:px-8 justify-center">
+                <UnboxingVideoShowcase src={unboxingVideoSrc} productName={product.name} />
+              </div>
+            )}
           </div>
 
           {/* Right Column: Clean Product Info & Pricing */}
@@ -467,6 +558,13 @@ export const ProductDetailPage = () => {
               </div>
 
             </div>
+
+            {/* Mobile & Tablet Unboxing Video — Strictly Below Product Specifications and Above "ENGINEERED FROM THE CIRCUIT UP" */}
+            {unboxingVideoSrc && !isDesktopViewport && (
+              <div className="flex lg:hidden w-full pt-8 mt-4 border-t border-gray-200 justify-center">
+                <UnboxingVideoShowcase src={unboxingVideoSrc} productName={product.name} />
+              </div>
+            )}
 
           </div>
 

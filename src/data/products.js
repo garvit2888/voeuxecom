@@ -290,6 +290,7 @@ const RAW_PRODUCTS = [
       '/images/voeux_single_knob_piano_gemstone_front_v2.jpg',
       '/images/voeux_single_knob_piano_rear_v2.jpg'
     ],
+    unboxingVideo: '/videos/voeux_single_knob_piano_unboxing.mp4',
     shortSpecs: [
       'Single Knob & Physical Piano Buttons Design',
       '4GB RAM + 64GB Storage',
