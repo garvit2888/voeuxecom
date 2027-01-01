@@ -25,6 +25,13 @@ const UNBOXING_ITEMS = [
     videoSrc: '/videos/voeux_single_knob_piano_unboxing.mp4',
     posterSrc: '/images/voeux_single_knob_piano_stereo.png',
   },
+  {
+    productId: 'voeux-hyperdrive-lite-9',
+    shortTitle: 'Dual Knob Piano 10.1" QLED',
+    subtitle: '4GB + 64GB • Dual Knobs & Piano Buttons • AHD Camera',
+    videoSrc: '/videos/voeux_dual_knob_piano_unboxing.mp4',
+    posterSrc: '/images/voeux_dual_knob_piano_hero.jpg',
+  },
 ];
 
 /**
@@ -139,12 +146,25 @@ export const UnboxingVideosCarousel = ({ compact = false }) => {
     }
   }, []);
 
-  // Control playback: on Desktop all 3 visible videos loop; on Mobile only the front active video plays
+  const getSignedCircularOffset = (idx) => {
+    const n = UNBOXING_ITEMS.length;
+    const rel = (idx - activeIdx + n) % n;
+    // For 4 items: 0 = center front, 1 = right, 2 = back of circle, 3 -> -1 = left
+    if (rel > Math.floor(n / 2)) return rel - n;
+    return rel;
+  };
+
+  // Control playback: on Desktop play the 3 front-visible cards (rel in -1, 0, +1);
+  // on Mobile play only the front active card (rel === 0)
   useEffect(() => {
     if (!hasEnteredView) return;
     videoRefs.current.forEach((vid, idx) => {
       if (!vid) return;
-      const shouldPlay = isDesktop || idx === activeIdx;
+      const n = UNBOXING_ITEMS.length;
+      let rel = (idx - activeIdx + n) % n;
+      if (rel > Math.floor(n / 2)) rel -= n;
+      const isFrontThree = rel === -1 || rel === 0 || rel === 1;
+      const shouldPlay = isDesktop ? isFrontThree : rel === 0;
       const shouldMute = unmutedIdx !== idx;
       vid.muted = shouldMute;
       if (shouldPlay) {
@@ -271,12 +291,6 @@ export const UnboxingVideosCarousel = ({ compact = false }) => {
     }
   };
 
-  const getSignedCircularOffset = (idx) => {
-    let rel = (idx - activeIdx + UNBOXING_ITEMS.length) % UNBOXING_ITEMS.length;
-    if (rel === 2) rel = -1; // -1 = left/behind-left, 0 = center front, +1 = right/behind-right
-    return rel;
-  };
-
   const dragRatio = dragX / 200; // -0.85 .. +0.85
 
   return (
@@ -367,22 +381,22 @@ export const UnboxingVideosCarousel = ({ compact = false }) => {
             </div>
           </div>
 
-          {/* 3 Video Cards Positioned on a Continuous 3D Circular Orbit */}
+          {/* 4 Video Cards Positioned on a Continuous 360° 3D Circular Orbit */}
           {UNBOXING_ITEMS.map((item, idx) => {
-            const rel = getSignedCircularOffset(idx); // -1, 0, or +1
+            const rel = getSignedCircularOffset(idx); // -1, 0, +1, or 2 (back of circle)
             const isCenter = rel === 0;
+            const isBack = Math.abs(rel) >= 2;
             const matchedProduct = catalog.find((p) => p.id === item.productId);
             const isUnmuted = unmutedIdx === idx;
 
-            // Compute 3D Circular Orbit Transform for Mobile (1 front + 2 tucked behind in circle)
-            // vs Desktop (all 3 visible side-by-side on circular arc and swipeable)
             let transformStr;
             let zIndex;
             let cardOpacity;
             let filterStr = 'none';
 
             if (isDesktop) {
-              // Desktop: All 3 videos visible at once, arranged along a 3D circular stage
+              // Desktop: 3 videos visible in front at once (-1 Left, 0 Center, +1 Right);
+              // 4th video sits tucked behind at the back of the 3D circle (rel === 2)
               const baseSpread =
                 typeof window !== 'undefined' && window.innerWidth >= 1280 ? 360 : 310;
               if (rel === 0) {
@@ -397,14 +411,19 @@ export const UnboxingVideosCarousel = ({ compact = false }) => {
                 transformStr = `translate3d(${tx}px, 12px, -95px) rotateY(-14deg) scale(0.89)`;
                 zIndex = dragX < 0 ? 25 : 20;
                 cardOpacity = 0.9;
-              } else {
+              } else if (rel === -1) {
                 const tx = -baseSpread + dragX * 0.45;
                 transformStr = `translate3d(${tx}px, 12px, -95px) rotateY(14deg) scale(0.89)`;
                 zIndex = dragX > 0 ? 25 : 20;
                 cardOpacity = 0.9;
+              } else {
+                // Back of the 360° circle
+                transformStr = `translate3d(0px, 24px, -240px) rotateY(0deg) scale(0.72)`;
+                zIndex = 8;
+                cardOpacity = 0;
               }
             } else {
-              // Mobile & Tablet: ONLY 1 active video in front; the other 2 sit behind it in a 3D circular loop!
+              // Mobile & Tablet: ONLY 1 active video in front; neighbors sit tucked behind on the circular ring
               if (rel === 0) {
                 const tx = dragX * 0.88;
                 const ry = -dragRatio * 15;
@@ -414,7 +433,6 @@ export const UnboxingVideosCarousel = ({ compact = false }) => {
                 zIndex = 30;
                 cardOpacity = 1;
               } else if (rel === 1) {
-                // Tucked behind right shoulder of active video on circular ring
                 const promote = dragX < 0 ? Math.min(1, Math.abs(dragRatio)) : 0;
                 const tx = 36 - promote * 22;
                 const tz = -115 + promote * 75;
@@ -423,8 +441,7 @@ export const UnboxingVideosCarousel = ({ compact = false }) => {
                 zIndex = dragX < 0 ? 24 : 15;
                 cardOpacity = 0.48 + promote * 0.45;
                 filterStr = `brightness(${0.55 + promote * 0.4})`;
-              } else {
-                // Tucked behind left shoulder of active video on circular ring
+              } else if (rel === -1) {
                 const promote = dragX > 0 ? Math.min(1, Math.abs(dragRatio)) : 0;
                 const tx = -36 + promote * 22;
                 const tz = -115 + promote * 75;
@@ -433,6 +450,11 @@ export const UnboxingVideosCarousel = ({ compact = false }) => {
                 zIndex = dragX > 0 ? 24 : 15;
                 cardOpacity = 0.48 + promote * 0.45;
                 filterStr = `brightness(${0.55 + promote * 0.4})`;
+              } else {
+                // Back of the 360° circle
+                transformStr = `translate3d(0px, 18px, -210px) rotateY(0deg) scale(0.74)`;
+                zIndex = 5;
+                cardOpacity = 0;
               }
             }
 
@@ -440,7 +462,7 @@ export const UnboxingVideosCarousel = ({ compact = false }) => {
               <div
                 key={item.productId}
                 onClick={() => {
-                  if (dragStateRef.current.moved) return;
+                  if (dragStateRef.current.moved || isBack) return;
                   if (!isCenter) {
                     rotateCircle(rel);
                   }
@@ -450,6 +472,7 @@ export const UnboxingVideosCarousel = ({ compact = false }) => {
                   zIndex,
                   opacity: cardOpacity,
                   filter: filterStr,
+                  pointerEvents: isBack ? 'none' : 'auto',
                   transition: isDragging
                     ? 'none'
                     : 'transform 520ms cubic-bezier(0.22, 1, 0.36, 1), opacity 420ms ease, filter 420ms ease',
@@ -482,8 +505,8 @@ export const UnboxingVideosCarousel = ({ compact = false }) => {
                     className="w-full h-full object-cover block pointer-events-none"
                   />
 
-                  {/* Sound Toggle (Visible on Front Card on Mobile, or All 3 on Desktop) */}
-                  {(isCenter || isDesktop) && (
+                  {/* Sound Toggle (Visible on Front Card on Mobile, or Front 3 on Desktop) */}
+                  {!isBack && (isCenter || isDesktop) && (
                     <button
                       type="button"
                       onClick={(e) => {
@@ -553,3 +576,4 @@ export const UnboxingVideosCarousel = ({ compact = false }) => {
     </section>
   );
 };
+

@@ -157,9 +157,10 @@ const RAW_PRODUCTS = [
     isNew: true,
     isTrending: true,
     isBestseller: true,
-    image: '/images/voeux_dual_knob_piano_stereo.jpg',
+    image: '/images/voeux_dual_knob_piano_hero.jpg',
     featuresBannerImage: '/images/dual_knob_piano_features.jpg',
-    gallery: ['/images/voeux_dual_knob_piano_stereo.jpg'],
+    gallery: ['/images/voeux_dual_knob_piano_hero.jpg'],
+    unboxingVideo: '/videos/voeux_dual_knob_piano_unboxing.mp4',
     shortSpecs: [
       '10.1 Inch QLED Touchscreen Display',
       'Dual Knob & Piano Buttons Design',
@@ -204,8 +205,7 @@ const RAW_PRODUCTS = [
     ],
     reviews: [],
     launchDate: '2026-08-05',
-    stock: 0,
-    outOfStock: true
+    stock: 30
   },
   {
     id: 'voeux-carbon-black-ts7-4-64',

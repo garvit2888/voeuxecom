@@ -196,8 +196,7 @@ export const isProductOutOfStock = (product) => {
   return Boolean(
     product.outOfStock ||
       product.stock === 0 ||
-      product.id === 'voeux-svx001-6inch-speakers' ||
-      product.id === 'voeux-hyperdrive-lite-9'
+      product.id === 'voeux-svx001-6inch-speakers'
   );
 };
 
