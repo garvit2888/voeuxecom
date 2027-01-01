@@ -226,6 +226,7 @@ const RAW_PRODUCTS = [
       '/images/voeux_ts7_9inch_warranty.jpg',
       '/images/voeux_ts7_9inch_in_the_box.jpg'
     ],
+    unboxingVideo: '/videos/voeux_ts7_9inch_unboxing.mp4',
     shortSpecs: [
       '9 Inch QLED Touchscreen Display',
       '4GB RAM + 64GB Storage (TS7 4-Core)',

@@ -134,7 +134,13 @@ export const ProductDetailPage = () => {
   const isTS7 = product?.id?.includes('ts7') || product?.name?.toLowerCase().includes('ts7') || product?.name?.toLowerCase().includes('carbon black');
   const isX80 = product?.id?.includes('x80') || product?.name?.toLowerCase().includes('x80');
   const isSingleKnobPiano = product?.id === 'voeux-single-knob-piano-4-64' || product?.id?.startsWith('voeux-single-knob-piano');
-  const unboxingVideoSrc = product?.unboxingVideo || (isSingleKnobPiano ? '/videos/voeux_single_knob_piano_unboxing.mp4' : null);
+  const unboxingVideoSrc =
+    product?.unboxingVideo ||
+    (isSingleKnobPiano
+      ? '/videos/voeux_single_knob_piano_unboxing.mp4'
+      : isTS7
+      ? '/videos/voeux_ts7_9inch_unboxing.mp4'
+      : null);
 
   const [isDesktopViewport, setIsDesktopViewport] = useState(() =>
     typeof window !== 'undefined' ? window.matchMedia('(min-width: 1024px)').matches : true
