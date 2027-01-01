@@ -312,10 +312,6 @@ export const ProductDetailPage = () => {
                 setActiveImgIdx(idx);
                 setSelectedImg(img || '');
               }}
-              onImageClick={() => {
-                setZoomImage('');
-                setIsZoomOpen(true);
-              }}
             />
 
             {/* Desktop Unboxing Video — Fills the space below Product Images on the left of Product Details & Specifications, above PCB section */}

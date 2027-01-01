@@ -17,7 +17,6 @@ export const ProductImageGallery = ({
   compact = false,
   activeIndex: controlledIndex,
   onIndexChange,
-  onImageClick,
 }) => {
   const gallery = useMemo(() => {
     const valid = (Array.isArray(images) ? images : []).filter(Boolean);
@@ -183,13 +182,6 @@ export const ProductImageGallery = ({
     }
   };
 
-  const handleSlideClick = () => {
-    if (mouseDragRef.current.moved) return;
-    if (onImageClick) {
-      onImageClick(gallery[activeIdx], activeIdx);
-    }
-  };
-
   const viewportHeightClass = compact
     ? 'h-[280px] sm:h-[360px] lg:h-[400px]'
     : 'h-[350px] sm:h-[450px] md:h-[520px] lg:h-[580px] xl:h-[640px]';
@@ -217,12 +209,11 @@ export const ProductImageGallery = ({
           onMouseMove={handleMouseMove}
           onMouseUp={handleMouseUp}
           onMouseLeave={handleMouseUp}
-          onClick={handleSlideClick}
           style={{ WebkitOverflowScrolling: 'touch' }}
           className={`flex w-full h-full overflow-x-auto snap-x snap-mandatory scroll-smooth [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden ${
             gallery.length > 1
               ? 'cursor-grab active:cursor-grabbing'
-              : 'cursor-pointer'
+              : 'cursor-default'
           }`}
         >
           {gallery.map((imgSrc, idx) => (
@@ -321,3 +312,4 @@ export const ProductImageGallery = ({
     </div>
   );
 };
+

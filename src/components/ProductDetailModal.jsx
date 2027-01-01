@@ -141,7 +141,6 @@ export const ProductDetailModal = () => {
                 setActiveImgIdx(idx);
                 setSelectedImg(img || '');
               }}
-              onImageClick={() => setIsZoomOpen(true)}
             />
           </div>
 
