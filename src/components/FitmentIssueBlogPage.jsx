@@ -4,6 +4,7 @@ import { PRODUCTS } from '../data/products';
 import { CAR_FITMENT_GUIDES } from '../data/carGuides';
 import { FITMENT_ISSUE_BLOGS, getFitmentIssueBlogBySlug } from '../data/fitmentIssueBlogs';
 import { DiwaliPriceDisplay } from './DiwaliPriceDisplay';
+import { UnboxingVideosCarousel } from './UnboxingVideosCarousel';
 import { isProductOutOfStock, isProductLowStockUrgent } from '../utils/eoySale';
 import {
   ArrowLeft,
@@ -349,6 +350,9 @@ export const FitmentIssueBlogPage = ({ slug }) => {
           </button>
         </section>
 
+        {/* Circular 3D Swipeable Unboxing Videos Showcase */}
+        <UnboxingVideosCarousel key={article.slug} compact />
+
         {/* Section 5: Editorial FAQ (Clean Hairline Dividers, Zero Boxes) */}
         <section className="py-12 border-b border-gray-200">
           <p className="text-[11px] uppercase tracking-[0.24em] text-[#3B429F] font-semibold">
@@ -425,3 +429,4 @@ export const FitmentIssueBlogPage = ({ slug }) => {
     </article>
   );
 };
+

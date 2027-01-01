@@ -37,6 +37,7 @@ import { ChristmasTopBanner } from './components/ChristmasTopBanner';
 import { DiwaliFireworks } from './components/DiwaliFireworks';
 import { SantaSleighFlyby } from './components/SantaSleighFlyby';
 import { VirtualFitPage, AutomotiveDashboardOutline } from './components/VirtualFitPage';
+import { UnboxingVideosCarousel } from './components/UnboxingVideosCarousel';
 import { CarFitmentGuidePage } from './components/CarFitmentGuidePage';
 import { FitmentIssueBlogPage } from './components/FitmentIssueBlogPage';
 import { VoeuxBlogIndexPage } from './components/VoeuxBlogIndexPage';
@@ -462,6 +463,9 @@ const MainContent = () => {
                 </div>
               </div>
             </section>
+
+            {/* ========== OFFICIAL VOEUX® 3D CIRCULAR UNBOXING VIDEOS CAROUSEL ========== */}
+            <UnboxingVideosCarousel />
 
             {/* VOEUX – Built for Your Drive (About Us Homepage Section) */}
             <AboutUs />

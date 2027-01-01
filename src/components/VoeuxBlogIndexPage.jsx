@@ -2,6 +2,7 @@ import React, { useState, useMemo } from 'react';
 import { useShop } from '../context/ShopContext';
 import { CAR_FITMENT_GUIDES } from '../data/carGuides';
 import { FITMENT_ISSUE_BLOGS } from '../data/fitmentIssueBlogs';
+import { UnboxingVideosCarousel } from './UnboxingVideosCarousel';
 import { Search, ArrowRight, Sparkles } from 'lucide-react';
 
 export const VoeuxBlogIndexPage = () => {
@@ -133,6 +134,9 @@ export const VoeuxBlogIndexPage = () => {
           </div>
         </div>
       </header>
+
+      {/* Circular 3D Swipeable Unboxing Videos Showcase on Voeux.Blog Index */}
+      <UnboxingVideosCarousel compact />
 
       {/* Editorial Category Tabs + Search & Brand Filter Strip (Unboxed Editorial Style) */}
       <div className="max-w-6xl mx-auto px-5 sm:px-8 pt-10">

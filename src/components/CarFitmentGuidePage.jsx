@@ -4,6 +4,7 @@ import { PRODUCTS } from '../data/products';
 import { CAR_FITMENT_GUIDES, getCarGuideBySlug } from '../data/carGuides';
 import { FITMENT_ISSUE_BLOGS } from '../data/fitmentIssueBlogs';
 import { DiwaliPriceDisplay } from './DiwaliPriceDisplay';
+import { UnboxingVideosCarousel } from './UnboxingVideosCarousel';
 import { isProductOutOfStock, isProductLowStockUrgent } from '../utils/eoySale';
 import {
   ArrowLeft,
@@ -315,6 +316,9 @@ export const CarFitmentGuidePage = ({ slug }) => {
             <span>Launch Virtual Fit</span>
           </button>
         </section>
+
+        {/* Circular 3D Swipeable Unboxing Videos Showcase */}
+        <UnboxingVideosCarousel key={guide.slug} compact />
 
         {/* Section 4: Honest Brand Reliability (Strictly Factual — Zero Exaggeration) */}
         <section className="py-12 border-b border-gray-200">
