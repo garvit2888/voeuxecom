@@ -261,6 +261,10 @@ export const CarFitmentGuidePage = ({ slug }) => {
                       <button
                         type="button"
                         onClick={() => {
+                          if (product.isBundle) {
+                            setSelectedProductModal(product);
+                            return;
+                          }
                           const added = addToCart(product);
                           if (added) setIsCartOpen(true);
                         }}

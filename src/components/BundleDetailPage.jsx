@@ -2,14 +2,14 @@ import React, { useState, useEffect } from 'react';
 import { useShop } from '../context/ShopContext';
 import { ArrowLeft, ShoppingCart, MessageSquare, ShieldCheck, RefreshCw, Truck, ChevronDown, Package } from 'lucide-react';
 import { DiwaliPriceDisplay } from './DiwaliPriceDisplay';
-import { getEoyPricing, getEoySalePhase, getEffectiveUnitPrice } from '../utils/eoySale';
+import { getEoyPricing, getEoySalePhase, getEffectiveUnitPrice, isProductOutOfStock } from '../utils/eoySale';
 import { ProductImageGallery } from './ProductImageGallery';
 
 export const BundleDetailPage = ({ bundle }) => {
   const { setActivePage, addToCart, setIsCartOpen, productsList, user, setIsAuthModalOpen, buyNowCheckout, addToast } = useShop();
   
   const [activeTab, setActiveTab] = useState('overview');
-  const [speakerVariant, setSpeakerVariant] = useState('all-6'); // 'all-6', 'all-6.5', 'mix'
+  const [speakerVariant, setSpeakerVariant] = useState('all-6.5'); // 'all-6', 'all-6.5', 'mix'
   const [carMake, setCarMake] = useState('');
   const [carModel, setCarModel] = useState('');
   const [carYear, setCarYear] = useState('2026');
@@ -23,6 +23,7 @@ export const BundleDetailPage = ({ bundle }) => {
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
+    setSpeakerVariant('all-6.5');
   }, [bundle]);
 
   if (!bundle) return null;
@@ -30,6 +31,9 @@ export const BundleDetailPage = ({ bundle }) => {
   const playerProduct = productsList.find(p => p.id === bundle.bundleConfig.player) || {};
   const speaker6 = productsList.find(p => p.id === 'voeux-svx001-6inch-speakers') || {};
   const speaker65 = productsList.find(p => p.id === 'voeux-svx005-6-5inch-speakers') || {};
+  const is6InchOutOfStock = isProductOutOfStock(speaker6);
+  const isVariantOutOfStock = (variant) =>
+    is6InchOutOfStock && (variant === 'all-6' || variant === 'mix');
 
   // Calculate pricing based on speaker variant
   const playerMrp = playerProduct.originalPrice || 0;
@@ -78,6 +82,10 @@ export const BundleDetailPage = ({ bundle }) => {
   const finalPrice = basePrice;
 
   const handleAddToCart = () => {
+    if (isVariantOutOfStock(speakerVariant)) {
+      addToast('Options with 6-Inch Speakers are currently out of stock. Please choose 4x 6.5-Inch Speakers.', 'warning');
+      return;
+    }
     if (!carMake.trim() || !carModel.trim()) {
       addToast('Please enter your car Make and Model for the custom fitting frame.', 'error');
       return;
@@ -97,6 +105,10 @@ export const BundleDetailPage = ({ bundle }) => {
   };
 
   const handleBuyNowCheckout = () => {
+    if (isVariantOutOfStock(speakerVariant)) {
+      addToast('Options with 6-Inch Speakers are currently out of stock. Please choose 4x 6.5-Inch Speakers.', 'warning');
+      return;
+    }
     if (!carMake.trim() || !carModel.trim()) {
       addToast('Please enter your car Make and Model for the custom fitting frame.', 'error');
       return;
@@ -202,30 +214,51 @@ export const BundleDetailPage = ({ bundle }) => {
               <label className="block text-sm font-bold text-gray-900">Select Speaker Variant</label>
               <div className="grid grid-cols-1 gap-2">
                 {[
-                  { value: 'all-6', label: '4x 6-Inch Speakers' },
                   { value: 'all-6.5', label: '4x 6.5-Inch Speakers' },
+                  { value: 'all-6', label: '4x 6-Inch Speakers' },
                   { value: 'mix', label: '2x 6-Inch + 2x 6.5-Inch Speakers' },
                 ].map((opt) => {
                   const vPrice = getPriceForVariant(opt.value);
+                  const variantOos = isVariantOutOfStock(opt.value);
                   const { salePrice: vAfterSale, hasSaleDiscount } = getEoyPricing(bundle, vPrice, salePhase);
                   return (
                     <label
                       key={opt.value}
-                      className={`flex items-center justify-between gap-3 p-3 rounded-lg border cursor-pointer transition ${speakerVariant === opt.value ? 'bg-indigo-50 border-[#3B429F]' : 'bg-white border-gray-200'}`}
+                      className={`flex items-center justify-between gap-2 sm:gap-3 p-3 rounded-lg border transition ${
+                        variantOos
+                          ? 'bg-gray-100/80 border-gray-200 opacity-65 cursor-not-allowed select-none'
+                          : speakerVariant === opt.value
+                          ? 'bg-indigo-50 border-[#3B429F] cursor-pointer'
+                          : 'bg-white border-gray-200 cursor-pointer hover:border-gray-300'
+                      }`}
                     >
-                      <span className="flex items-center gap-3">
+                      <span className="flex items-center gap-2.5 sm:gap-3 min-w-0">
                         <input
                           type="radio"
                           name="speaker"
                           value={opt.value}
+                          disabled={variantOos}
                           checked={speakerVariant === opt.value}
-                          onChange={(e) => setSpeakerVariant(e.target.value)}
-                          className="text-[#3B429F]"
+                          onChange={(e) => {
+                            if (!variantOos) setSpeakerVariant(e.target.value);
+                          }}
+                          className="text-[#3B429F] disabled:opacity-40 shrink-0"
                         />
-                        <span className="text-sm font-semibold text-gray-800">{opt.label}</span>
+                        <span
+                          className={`text-xs sm:text-sm font-semibold ${
+                            variantOos ? 'text-gray-400 line-through' : 'text-gray-800'
+                          }`}
+                        >
+                          {opt.label}
+                        </span>
                       </span>
-                      <span className="text-xs sm:text-sm font-bold whitespace-nowrap">
-                        {hasSaleDiscount ? (
+
+                      <span className="text-xs sm:text-sm font-bold whitespace-nowrap shrink-0 flex items-center gap-2">
+                        {variantOos ? (
+                          <span className="bg-black text-white text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.16em] px-2 py-0.5">
+                            OUT OF STOCK
+                          </span>
+                        ) : hasSaleDiscount ? (
                           <span className="inline-flex items-baseline gap-1.5">
                             <span className="text-gray-400 line-through font-medium">₹{vPrice.toLocaleString('en-IN')}</span>
                             <span className="text-gray-900 font-extrabold">₹{vAfterSale.toLocaleString('en-IN')}</span>
